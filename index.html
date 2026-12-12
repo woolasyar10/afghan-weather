@@ -2,8 +2,9 @@
 <html lang="ps" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071b32"><meta name="description" content="Afghan Weather — د افغانستان او نړۍ د ښارونو د هوا تازه معلومات، باران، واوره او لس ورځنۍ وړاندوینه.">
-<link rel="manifest" href="./manifest.webmanifest"><title>Afghan Weather | د افغانستان هوا</title>
+<meta name="theme-color" content="#f5fbfd"><meta name="description" content="افغان موسم — د افغانستان د ښارونو تازه هوا او وړاندوینه.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.webmanifest"><title>افغان موسم | Afghan Weather</title>
 <style>:root{--ink:#12263a;--muted:#65788b;--line:#e4ebf1;--blue:#0b3558;--cyan:#20a6c7;--shadow:0 12px 35px #17344d12}
 *{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24px 22px 36px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:4px 0 20px;border-bottom:1px solid var(--line)}.brand{font-weight:850;font-size:25px;letter-spacing:-.6px;color:#17344d}.brand span{color:#1595b5}.brand small{display:block;color:#71869a;font-size:10px;font-weight:700;letter-spacing:2px;margin-top:2px}.actions,.search{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
@@ -70,6 +71,23 @@ button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 .top-alerts .alert-item{border-radius:17px}.notice{background:#f0f8fa;border-color:#e0edf1;border-radius:15px}
 .search input,.search select,.actions select{border-radius:14px;min-height:46px}.search button,.actions button{border-radius:14px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Unified, readable Afghan Weather design */
+:root{--ink:#172f43;--muted:#718294;--line:#e5edf2;--blue:#174b68;--cyan:#168eae;--shadow:0 8px 26px #173b520b;--bg:#f6fafc;--card:#fff}
+html{scroll-behavior:smooth}body{font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;background:linear-gradient(180deg,#f5fbfd 0%,#f7f9fb 100%);line-height:1.75;color:var(--ink)}
+button,input,select,textarea{font-family:inherit}button{font-weight:650;letter-spacing:0}
+.wrap{max-width:1040px;padding-top:20px}.brand{font-family:"Vazirmatn",sans-serif;font-size:23px;letter-spacing:0}.brand small{letter-spacing:.5px;font-size:11px}
+.quick-title,.section-head h2,.panel h3,.community-card h2,.admin h2,.contact h3{font-family:"Vazirmatn",sans-serif;letter-spacing:0;line-height:1.6}
+.overview{gap:12px}.overview-card{border-radius:17px;padding:14px 10px;min-height:112px}.overview-card strong{font-size:15px}.overview-card small{font-size:12px}.overview-card .ico{font-size:25px;margin:6px}
+.hero{background:linear-gradient(130deg,#174760 0%,#246b83 62%,#5795a2 100%);border:0;border-radius:25px;box-shadow:0 16px 38px #17476018;padding:30px 32px}.hero:after{background:radial-gradient(circle,#ffffff1b,transparent 70%)}.temp{letter-spacing:-2px}.condition{line-height:1.8}
+.metrics{gap:11px}.metric{border-radius:15px;padding:14px 13px}.metric span{font-size:12px}.metric strong{font-size:18px}
+.section-head{margin:30px 0 14px}.section-head h2{font-size:19px}.section-head p{font-size:13px}.days{gap:12px}.daycard{border-radius:17px;min-height:158px;padding:15px 9px;box-shadow:0 5px 18px #173b5208}.daycard small{font-size:12px}.daycard .ico{font-size:30px}.daycard.selected{background:#f0fafd;border-color:#83cbd9;box-shadow:0 0 0 3px #83cbd91b}
+.panel,.community-card,.contact{border-radius:19px;padding:21px;box-shadow:0 7px 24px #173b5208}.detailgrid{gap:11px}.detail{padding:15px;border-radius:14px}.detail span{font-size:12px}.detail strong{font-size:17px}.hours{gap:10px}.hour{border-radius:15px;padding:13px 7px}.hour small{font-size:12px}
+.notice{border-radius:15px;padding:15px 17px;font-size:13px;line-height:1.95}.contact p{line-height:1.9;font-size:14px}
+.search input,.field input,.field textarea,.field select,select{border-radius:13px;min-height:46px}.field{gap:8px;margin:13px 0}.field label{font-size:13px}.field textarea{line-height:1.8}.community-card h2,.admin h2{font-size:19px}
+.media-item{border-radius:15px;padding:11px}.comment-item{border-radius:13px;padding:14px}.admin{border-radius:20px;padding:22px}
+@media(max-width:600px){.wrap{padding:13px 12px 26px}.hero{padding:21px 17px;border-radius:20px}.section-head{margin:24px 0 12px}.panel,.community-card,.contact{padding:16px}.daycard{min-height:146px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>Afghan</span> Weather<small>WEATHER • FORECAST • AFGHANISTAN</small></div><div class="actions"><select id="lang" aria-label="Language"><option value="ps">پښتو</option><option value="fa">دری</option><option value="en">English</option></select><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button></div></header>
