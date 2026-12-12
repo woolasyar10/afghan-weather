@@ -187,9 +187,34 @@ async function loadPending(){
  $("pendingComments").innerHTML=error?'<p class="muted">د تبصرو لوستل ناکام شول.</p>':(data.length?data.map(c=>'<article class="comment-item"><strong>'+safe(c.display_name)+'</strong><p>'+safe(c.message)+'</p><div class="admin-actions"><button class="small-btn" data-comment="'+c.id+'" data-status="approved">تایید</button><button class="secondary small-btn" data-comment="'+c.id+'" data-status="rejected">رد</button></div></article>').join(""):'<p class="muted">د ارزونې لپاره نوې تبصره نشته.</p>');
  $("pendingComments").querySelectorAll("button[data-comment]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await sb.from("site_comments").update({status:b.dataset.status}).eq("id",b.dataset.comment);if(error){alert("بدلون ونه شو؛ د پالیسۍ تنظیمات وګورئ.");return}await loadPending();await loadPublicContent()}));
 }
-$("adminLogin").addEventListener("submit",async e=>{e.preventDefault();setNote("loginStatus","د ننوتلو معلومات تاییدېږي...");const {error}=await sb.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});if(error){setNote("loginStatus","ننوتل ناکام شول: "+error.message);return}await refreshAdmin();if($("adminPanel").classList.contains("authenticated")){$("adminPassword").value="";setNote("loginStatus","");$("adminPanel").scrollIntoView({behavior:"smooth",block:"start"})}});if(error){setNote("loginStatus","ننوتل ناکام شول؛ ایمیل، پاسورډ او د مدیر اجازه وګورئ.");return}await refreshAdmin();if($("adminLogin").classList.contains("hidden")===false)setNote("loginStatus","دا حساب لا د مدیرانو په جدول کې نه دی ثبت شوی.")});
-$("adminLogout").addEventListener("click",async()=>{await sb.auth.signOut();$("adminPanel").classList.remove("authenticated");document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");$("adminPassword").value="";});
-$("mediaForm").addEventListener("submit",async e=>{e.preventDefault();setNote("mediaStatus","انځور پورته کېږي...");const file=$("mediaFile").files[0];if(!file||!file.type.startsWith("image/")){setNote("mediaStatus","مهرباني وکړئ یو انځور وټاکئ.");return}if(file.size>5*1024*1024){setNote("mediaStatus","انځور باید تر ۵ MB کم وي.");return}const path=Date.now()+"-"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"-");const up=await sb.storage.from("weather-media").upload(path,file,{upsert:false,contentType:file.type});if(up.error){setNote("mediaStatus","انځور پورته نه شو؛ Storage اجازه وګورئ.");return}const row={title:$("mediaTitle").value.trim(),description:$("mediaDescription").value.trim(),image_path:path,target_scope:$("mediaScope").value,target_name:$("mediaScope").value==="all"?null:$("mediaTarget").value.trim(),active_from:iso($("mediaFrom").value),active_until:iso($("mediaUntil").value),is_published:true};const {error}=await sb.from("weather_media").insert(row);if(error){await sb.storage.from("weather-media").remove([path]);setNote("mediaStatus","د انځور معلومات ثبت نه شول؛ د جدول پالیسۍ وګورئ.");return}$("mediaForm").reset();setNote("mediaStatus","انځور په بریالیتوب خپور شو.");await loadPublicContent()});
+$("adminLogin").addEventListener("submit",async e=>{
+ e.preventDefault();setNote("loginStatus","د ننوتلو معلومات تاییدېږي...");
+ const {error}=await sb.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+ if(error){setNote("loginStatus","ننوتل ناکام شول: "+error.message);return}
+ await refreshAdmin();
+ if($("adminPanel").classList.contains("authenticated")){$("adminPassword").value="";setNote("loginStatus","");$("adminPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+});
+$("adminLogout").addEventListener("click",async()=>{
+ await sb.auth.signOut();$("adminPanel").classList.remove("authenticated");
+ document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));
+ $("adminLogin").classList.remove("hidden");$("adminPassword").value="";
+});
+$("mediaForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!$("adminPanel").classList.contains("authenticated")){setNote("mediaStatus","لومړی د مدیر په توګه ننوځئ.");return}
+ setNote("mediaStatus","انځور پورته کېږي...");
+ const file=$("mediaFile").files[0];
+ if(!file||!file.type.startsWith("image/")){setNote("mediaStatus","مهرباني وکړئ یو انځور وټاکئ.");return}
+ if(file.size>5*1024*1024){setNote("mediaStatus","انځور باید تر ۵ MB کم وي.");return}
+ const scope=$("mediaScope").value,target=$("mediaTarget").value.trim();
+ if(scope!=="all"&&!target){setNote("mediaStatus","د ټاکل شوي ولایت یا ښار نوم ولیکئ.");return}
+ const path=Date.now()+"-"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+ const up=await sb.storage.from("weather-media").upload(path,file,{upsert:false,contentType:file.type});
+ if(up.error){setNote("mediaStatus","انځور پورته نه شو: "+up.error.message);return}
+ const row={title:$("mediaTitle").value.trim(),description:$("mediaDescription").value.trim(),image_path:path,target_scope:scope,target_name:scope==="all"?null:target,active_from:iso($("mediaFrom").value),active_until:iso($("mediaUntil").value),is_published:true};
+ const {error}=await sb.from("weather_media").insert(row);
+ if(error){await sb.storage.from("weather-media").remove([path]);setNote("mediaStatus","د انځور معلومات ثبت نه شول: "+error.message);return}
+ $("mediaForm").reset();await loadPublicContent();setNote("mediaStatus","انځور په بریالیتوب ثبت او خپور شو.");
+});
 $("alertForm").addEventListener("submit",async e=>{
  e.preventDefault();
  if(!$("adminPanel").classList.contains("authenticated")){setNote("alertStatus","لومړی د مدیر په توګه ننوځئ.");return}
@@ -201,15 +226,18 @@ $("alertForm").addEventListener("submit",async e=>{
  const {data,error}=await sb.from("weather_alerts").insert(row).select("id,title").single();
  if(error){setNote("alertStatus","خبرتیا ثبت نه شوه ("+(error.code||"DB")+"): "+error.message);return}
  $("alertForm").reset();await loadPublicContent();setNote("alertStatus","خبرتیا په ډیټابېس کې ثبت او خپره شوه. د ثبت شمېره: "+data.id);
-});if(error){setNote("alertStatus","خبرتیا خپره نه شوه؛ د جدول پالیسۍ وګورئ.");return}$("alertForm").reset();setNote("alertStatus","خبرتیا خپره شوه.");await loadPublicContent()});
+});
 let weatherTapCount=0,weatherTapTimer=null;
 async function toggleAdminPanel(){
  const panel=$("adminPanel");
  if(location.hash==="#admin"){
   history.replaceState(null,"",location.pathname+location.search);panel.classList.remove("admin-mode","authenticated");
   if(sb)await sb.auth.signOut();$("adminPassword").value="";
-  document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
- }else{location.hash="admin";syncAdminVisibility();panel.scrollIntoView({behavior:"smooth",block:"start"});$("adminEmail").focus({preventScroll:true})}
+  document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+ }else{
+  location.hash="admin";syncAdminVisibility();panel.scrollIntoView({behavior:"smooth",block:"start"});$("adminEmail").focus({preventScroll:true});
+ }
 }
 function countWeatherTap(){weatherTapCount++;clearTimeout(weatherTapTimer);if(weatherTapCount>=3){weatherTapCount=0;toggleAdminPanel()}else{weatherTapTimer=setTimeout(()=>{weatherTapCount=0},1400)}}
 $("adminWeatherTrigger").addEventListener("click",countWeatherTap);
