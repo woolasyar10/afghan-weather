@@ -33,10 +33,17 @@ grant execute on function public.record_site_visit() to anon, authenticated;
 revoke all on function public.get_site_visit_stats() from public, anon;
 grant execute on function public.get_site_visit_stats() to authenticated;
 
+create or replace function public.is_site_owner()
+returns boolean language sql stable security definer set search_path = public as $
+  select exists (select 1 from public.site_admins where user_id = auth.uid() and role = 'owner');
+$;
+revoke all on function public.is_site_owner() from public;
+grant execute on function public.is_site_owner() to authenticated;
+
 drop policy if exists "Owner can manage admin records" on public.site_admins;
 create policy "Owner can manage admin records" on public.site_admins for all to authenticated
-using (exists (select 1 from public.site_admins me where me.user_id = auth.uid() and me.role = 'owner'))
-with check (exists (select 1 from public.site_admins me where me.user_id = auth.uid() and me.role = 'owner'));
+using (public.is_site_owner())
+with check (public.is_site_owner());
 
 drop policy if exists "Admins can read own admin record" on public.site_admins;
 create policy "Admins can read own admin record" on public.site_admins for select to authenticated
