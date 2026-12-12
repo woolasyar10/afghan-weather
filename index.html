@@ -17,7 +17,7 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
 @media(max-width:760px){.wrap{padding:15px 13px 28px}.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:22px 18px;grid-template-columns:1fr .45fr;border-radius:18px}.hero-art{grid-column:2;grid-row:1;font-size:72px}.hero-main{grid-column:1;grid-row:1}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.days{grid-template-columns:repeat(2,minmax(0,1fr))}.hours{grid-template-columns:repeat(3,minmax(0,1fr))}.detailgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{align-items:start;flex-direction:column}.brand{font-size:22px}}
 @media(max-width:390px){.actions{width:100%}.actions>*{flex:1}.hero{grid-template-columns:1fr .35fr}.temp{font-size:62px}.hours{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Community, alerts and administration */
-.community-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.community-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
 .community-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow);min-width:0}
 .community-card h2,.admin h2{margin:0 0 8px;color:#173b56;font-size:19px}
 .muted{color:var(--muted);font-size:12px;line-height:1.7}
@@ -78,11 +78,6 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
 <section class="contact"><h3 id="contactTitle">د جوړوونکي او اړیکې معلومات</h3><p>جوړوونکی: <strong>محمدشاه ولس يار</strong></p><p>برېښنالیک: <a href="mailto:mshahwoolasyar@gmail.com">mshahwoolasyar@gmail.com</a></p><p>د اړیکې شمېره: <a href="tel:0764848687" dir="ltr">0764848687</a></p></section>
 
 <section class="community-grid" aria-label="ټولنیز معلومات">
-  <article class="community-card">
-    <h2>د هوا خبرتیاوې</h2>
-    <p class="muted">د باران، واورې، توپان او نورو مهمو خبرتیاوو تازه معلومات.</p>
-    <div id="publicAlerts" class="alert-list"><p class="muted">خبرتیاوې بارېږي...</p></div>
-  </article>
   <article class="community-card">
     <h2>د هوا انځورونه او راپورونه</h2>
     <p class="muted">د افغانستان له بېلابېلو سیمو څخه خپاره شوي انځورونه.</p>
@@ -211,7 +206,6 @@ async function loadPublicContent(){
  const visibleAlerts=forCurrentArea(alerts.data);
  const visibleMedia=forCurrentArea(media.data);
  const alertMarkup=visibleAlerts.map(a=>{const level=a.severity==="danger"?"جدي خطر":a.severity==="warning"?"خبرداری":"معلومات";return '<article class="alert-item '+safe(a.severity||"info")+'"><div class="alert-top"><strong>'+safe(a.title)+'</strong><span class="alert-level">'+level+'</span></div><p>'+safe(a.message)+'</p><div class="alert-meta"><span>ساحه: '+safe(a.target_name||"ټول افغانستان")+'</span><span>خپور شوی: '+new Date(a.created_at).toLocaleString("ps-AF")+'</span>'+(a.active_until?'<span>تر: '+new Date(a.active_until).toLocaleString("ps-AF")+'</span>':'')+'</div></article>'}).join("");
- $("publicAlerts").innerHTML=alerts.error?'<p class="muted">خبرتیاوې اوس نه شي بارېدای. د ډیټابېس اجازه وګورئ.</p>':(alertMarkup||'<p class="muted">اوس مهال فعاله خبرتیا نشته.</p>');
  $("topAlerts").innerHTML=alerts.error?"":alertMarkup;$("topAlerts").classList.toggle("hidden",!alertMarkup);
  $("publicMedia").innerHTML=media.error?'<p class="muted">انځورونه اوس نه شي بارېدای.</p>':(visibleMedia.length?visibleMedia.map(m=>{const u=sb.storage.from("weather-media").getPublicUrl(m.image_path).data.publicUrl;return '<article class="media-item"><img loading="lazy" src="'+safe(u)+'" alt="'+safe(m.title)+'"><div><strong>'+safe(m.title)+'</strong><p class="muted">'+safe(m.description||"")+'</p><small class="muted">'+safe(m.target_name||"ټول افغانستان")+'</small></div></article>'}).join(""):'<p class="muted">تر اوسه انځور نه دی خپور شوی.</p>');
  $("publicComments").innerHTML=comments.error?'<p class="muted">نظرونه اوس نه شي بارېدای.</p>':(comments.data.length?comments.data.map(c=>'<article class="comment-item"><strong>'+safe(c.display_name)+'</strong><div>'+safe(c.message)+'</div></article>').join(""):'<p class="muted">تر اوسه تایید شوی نظر نشته.</p>');
