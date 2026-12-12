@@ -32,7 +32,7 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
 .media-item img{width:112px;height:84px;object-fit:cover;border-radius:9px;background:#edf3f6}
 .comment-item{padding:11px;border:1px solid var(--line);border-radius:11px;background:#fbfdff}
 .comment-item strong{display:block;margin-bottom:4px}
-.admin{margin-top:22px;padding:20px;border:1px solid #c9dce7;border-radius:17px;background:#f7fbfd}.admin-secure{display:none}.admin.authenticated .admin-secure{display:block}
+.admin{margin-top:22px;padding:20px;border:1px solid #c9dce7;border-radius:17px;background:#f7fbfd}#adminWeatherTrigger{cursor:pointer;display:inline-block;touch-action:manipulation}.admin-secure{display:none}.admin.authenticated .admin-secure{display:block}
 /* Keep the admin area out of the public page; open only with the private page fragment. */
 #adminPanel{display:none}
 #adminPanel.admin-mode{display:block}
@@ -223,9 +223,9 @@ $("alertForm").addEventListener("submit",async e=>{
  if(from&&until&&new Date(from)>new Date(until)){setNote("alertStatus","د پای نېټه باید د پیل له نېټې وروسته وي.");return}
  setNote("alertStatus","خبرتیا ډیټابېس ته لېږل کېږي...");
  const row={title:$("alertTitle").value.trim(),message:$("alertMessage").value.trim(),severity:$("alertSeverity").value,target_scope:scope,target_name:scope==="all"?null:target,active_from:iso(from),active_until:iso(until),is_published:true};
- const {data,error}=await sb.from("weather_alerts").insert(row).select("id,title").single();
+ const {error}=await sb.from("weather_alerts").insert(row);
  if(error){setNote("alertStatus","خبرتیا ثبت نه شوه ("+(error.code||"DB")+"): "+error.message);return}
- $("alertForm").reset();await loadPublicContent();setNote("alertStatus","خبرتیا په ډیټابېس کې ثبت او خپره شوه. د ثبت شمېره: "+data.id);
+ $("alertForm").reset();await loadPublicContent();setNote("alertStatus","خبرتیا په ډیټابېس کې ثبت شوه او د خپرېدو لپاره چمتو ده.");
 });
 let weatherTapCount=0,weatherTapTimer=null;
 async function toggleAdminPanel(){
