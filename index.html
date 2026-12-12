@@ -111,6 +111,29 @@ button,input,select,textarea{font-family:inherit}button{font-weight:650;letter-s
   .daycard:hover,.hour:hover{transform:translateY(-2px);box-shadow:0 9px 22px #173b5214}
 }
 
+
+/* Google-style horizontal hourly forecast */
+.hours{
+  display:flex;flex-direction:row;gap:11px;overflow-x:auto;overflow-y:hidden;
+  padding:8px 3px 16px;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:#b8ccd8 transparent
+}
+.hour{
+  flex:0 0 92px;width:92px;min-height:142px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  gap:6px;padding:13px 8px;scroll-snap-align:start
+}
+.hours::-webkit-scrollbar{height:6px}
+.hours::-webkit-scrollbar-thumb{background:#b8ccd8;border-radius:10px}
+.hours::-webkit-scrollbar-track{background:transparent}
+.alert-item p{color:#263f52;font-weight:500}
+.alert-meta{color:#526b7e}
+.contact p{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#commentForm button[type="submit"]{transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+#commentForm button[type="submit"]:hover{background:#087f9f;box-shadow:0 9px 22px #168eae40;transform:translateY(-2px)}
+@media(max-width:760px){.hours{display:flex;grid-template-columns:none}.hour{flex-basis:88px;width:88px}}
+
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>Afghan</span> Weather<small>WEATHER • FORECAST • AFGHANISTAN</small></div><div class="actions"><select id="lang" aria-label="Language"><option value="ps">پښتو</option><option value="fa">دری</option><option value="en">English</option></select><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button></div></header>
@@ -127,7 +150,7 @@ button,input,select,textarea{font-family:inherit}button{font-weight:650;letter-s
 <section class="panel"><h3 id="detailTitle">د ورځې تفصیلي معلومات</h3><p class="panel-sub" id="detailDesc">د یوې ورځې کارت وټاکئ.</p><div class="detailgrid" id="detailGrid"></div></section>
 <div class="section-head"><h2 id="hourTitle">د ټاکل شوې ورځې د ساعتونو هوا</h2><p id="hourHint">د تودوخې، باد او اورښت چانس</p></div><section class="hours" id="hours"></section>
 <div class="notice" id="disclaimer">یادونه: دا د هوا د ماډلونو پر بنسټ وړاندوینه ده، نه د هوا پېژندنې د محلي سټېشن ژوندۍ اندازه. د غرنیو سیمو او ناڅاپي بدلونونو پر مهال وړاندوینه توپیر لرلای شي. سرچینه: Open‑Meteo.</div>
-<section class="contact"><h3 id="contactTitle">د جوړوونکي او اړیکې معلومات</h3><p>جوړوونکی: <strong>محمدشاه ولس يار</strong></p><p>برېښنالیک: <a href="mailto:mshahwoolasyar@gmail.com">mshahwoolasyar@gmail.com</a></p><p>د اړیکې شمېره: <a href="tel:0764848687" dir="ltr">0764848687</a></p></section>
+<section class="contact"><h3 id="contactTitle">د جوړوونکي او اړیکې معلومات</h3><p>جوړوونکی: <strong>محمدشاه ولس يار</strong></p><p><span aria-hidden="true">📧</span> برېښنالیک: <a href="mailto:mshahwoolasyar@gmail.com">mshahwoolasyar@gmail.com</a></p><p><span aria-hidden="true">📞</span> د اړیکې شمېره: <a href="tel:0764848687" dir="ltr">0764848687</a></p></section>
 
 <section class="community-grid" aria-label="ټولنیز معلومات">
   <article class="community-card">
