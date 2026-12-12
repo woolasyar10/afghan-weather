@@ -46,7 +46,7 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
 @media(max-width:700px){.community-grid,.admin-grid{grid-template-columns:1fr}.media-item{grid-template-columns:90px 1fr}.media-item img{width:90px;height:76px}.inline-fields{grid-template-columns:1fr}}
 
 /* Modern public alerts and expanded administration */
-.alert-item{position:relative;padding:18px 18px 16px 18px;border-radius:16px;box-shadow:0 8px 24px #18364f0b;line-height:1.85}
+.top-alerts{display:grid;gap:9px;margin:14px 0 4px}.top-alerts .alert-item{margin:0}.top-alerts .alert-item:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:#2995bd;border-radius:16px 0 0 16px}.top-alerts .alert-item.warning:before{background:#d99a20}.top-alerts .alert-item.danger:before{background:#d33b3b}.alert-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.alert-admin-actions button{padding:7px 11px;font-size:12px}.alert-item{position:relative;padding:18px 18px 16px 18px;border-radius:16px;box-shadow:0 8px 24px #18364f0b;line-height:1.85}
 .alert-item.info{border:1px solid #b9dceb;background:linear-gradient(135deg,#f0faff,#fff)}
 .alert-item.warning{border:1px solid #f0d18a;background:linear-gradient(135deg,#fff8e8,#fff)}
 .alert-item.danger{border:1px solid #efb2b2;background:linear-gradient(135deg,#fff0f0,#fff)}
@@ -62,6 +62,7 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>Afghan</span> Weather<small>WEATHER • FORECAST • AFGHANISTAN</small></div><div class="actions"><select id="lang" aria-label="Language"><option value="ps">پښتو</option><option value="fa">دری</option><option value="en">English</option></select><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button></div></header>
+<section id="topAlerts" class="top-alerts hidden" aria-live="polite"></section>
 <div class="search"><input id="city" placeholder="ښار ولیکئ، لکه کابل یا خوست" autocomplete="off"><button id="find">ښار ولټوئ</button></div><div id="status" class="status" role="status" aria-live="polite"></div><div class="quick-title" id="overviewTitle">د افغانستان د ښارونو لنډ وضعیت</div><section class="overview" id="overview"></section>
 <section class="hero"><div class="hero-main"><div class="eyebrow" id="liveLabel">اوسنی وضعیت</div><div id="place" class="city">خوست، افغانستان</div><div class="temp-line"><div id="temp" class="temp">--°</div></div><div id="desc" class="condition">د هوا معلومات راځي...</div><div class="metrics">
 <div class="metric"><span id="humidityLabel">💧 رطوبت</span><strong id="humidity">--%</strong></div>
@@ -140,6 +141,7 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
         <div class="inline-fields"><div class="field"><label>له نېټې</label><input id="alertFrom" type="datetime-local"></div><div class="field"><label>تر نېټې</label><input id="alertUntil" type="datetime-local"></div></div>
         <button type="submit">خبرتیا خپره کړه</button><div id="alertStatus" class="status-note"></div>
       </form>
+      <h3 style="margin-top:18px">ثبت شوې خبرتیاوې</h3><p class="muted">خبرتیاوې دلته حذف یا له خپرېدو بندولای شې.</p><div id="adminAlertList" class="comment-list"><p class="muted">خبرتیاوې بارېږي...</p></div>
     </div>
     <div class="admin-box admin-login-box">
        <h3>د مدیر ننوتل</h3>
@@ -206,7 +208,9 @@ async function loadPublicContent(){
   sb.from("site_comments").select("id,display_name,message,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(12)
  ]);
  const visibleAlerts=forCurrentArea(alerts.data);
- $("publicAlerts").innerHTML=alerts.error?'<p class="muted">خبرتیاوې اوس نه شي بارېدای. د ډیټابېس اجازه وګورئ.</p>':(visibleAlerts.length?visibleAlerts.map(a=>{const level=a.severity==="danger"?"جدي خطر":a.severity==="warning"?"خبرداری":"معلومات";return '<article class="alert-item '+safe(a.severity||"info")+'"><div class="alert-top"><strong>'+safe(a.title)+'</strong><span class="alert-level">'+level+'</span></div><p>'+safe(a.message)+'</p><div class="alert-meta"><span>ساحه: '+safe(a.target_name||"ټول افغانستان")+'</span><span>خپور شوی: '+new Date(a.created_at).toLocaleString("ps-AF")+'</span>'+(a.active_until?'<span>تر: '+new Date(a.active_until).toLocaleString("ps-AF")+'</span>':'')+'</div></article>'}).join(""):'<p class="muted">اوس مهال فعاله خبرتیا نشته.</p>');
+ const alertMarkup=visibleAlerts.map(a=>{const level=a.severity==="danger"?"جدي خطر":a.severity==="warning"?"خبرداری":"معلومات";return '<article class="alert-item '+safe(a.severity||"info")+'"><div class="alert-top"><strong>'+safe(a.title)+'</strong><span class="alert-level">'+level+'</span></div><p>'+safe(a.message)+'</p><div class="alert-meta"><span>ساحه: '+safe(a.target_name||"ټول افغانستان")+'</span><span>خپور شوی: '+new Date(a.created_at).toLocaleString("ps-AF")+'</span>'+(a.active_until?'<span>تر: '+new Date(a.active_until).toLocaleString("ps-AF")+'</span>':'')+'</div></article>'}).join("");
+ $("publicAlerts").innerHTML=alerts.error?'<p class="muted">خبرتیاوې اوس نه شي بارېدای. د ډیټابېس اجازه وګورئ.</p>':(alertMarkup||'<p class="muted">اوس مهال فعاله خبرتیا نشته.</p>');
+ $("topAlerts").innerHTML=alerts.error?"":alertMarkup;$("topAlerts").classList.toggle("hidden",!alertMarkup);
  $("publicMedia").innerHTML=media.error?'<p class="muted">انځورونه اوس نه شي بارېدای.</p>':(forCurrentArea(media.data).length?forCurrentArea(media.data).map(m=>{const u=sb.storage.from("weather-media").getPublicUrl(m.image_path).data.publicUrl;return '<article class="media-item"><img loading="lazy" src="'+safe(u)+'" alt="'+safe(m.title)+'"><div><strong>'+safe(m.title)+'</strong><p class="muted">'+safe(m.description||"")+'</p><small class="muted">'+safe(m.target_name||"ټول افغانستان")+'</small></div></article>'}).join(""):'<p class="muted">تر اوسه انځور نه دی خپور شوی.</p>');
  $("publicComments").innerHTML=comments.error?'<p class="muted">نظرونه اوس نه شي بارېدای.</p>':(comments.data.length?comments.data.map(c=>'<article class="comment-item"><strong>'+safe(c.display_name)+'</strong><div>'+safe(c.message)+'</div></article>').join(""):'<p class="muted">تر اوسه تایید شوی نظر نشته.</p>');
 }
@@ -217,7 +221,15 @@ async function refreshAdmin(){
  if(userError||!user){panel.classList.remove("authenticated");document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");return}
  const {data:role,error}=await sb.from("site_admins").select("role").eq("user_id",user.id).maybeSingle();
  if(error||!role){panel.classList.remove("authenticated");document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");setNote("loginStatus",error?"د مدیر د اجازې لوستل ناکام شول: "+error.message:"دا ایمیل د مدیرانو په لېست کې نشته.");return}
- panel.classList.add("authenticated");window.currentAdminRole=role.role;document.querySelectorAll(".admin-only").forEach(x=>x.classList.remove("hidden"));$("adminLogin").classList.add("hidden");await loadPending();await loadAdminTools();
+ panel.classList.add("authenticated");window.currentAdminRole=role.role;document.querySelectorAll(".admin-only").forEach(x=>x.classList.remove("hidden"));$("adminLogin").classList.add("hidden");await loadPending();await loadAdminTools();await loadAdminAlerts();
+}
+async function loadAdminAlerts(){
+ const {data,error}=await sb.from("weather_alerts").select("id,title,severity,is_published,created_at").order("created_at",{ascending:false}).limit(50);
+ const box=$("adminAlertList");if(!box)return;
+ if(error){box.innerHTML='<p class="muted">د خبرتیاوو لېست نه لوستل کېږي: '+safe(error.message)+'</p>';return}
+ box.innerHTML=data.length?data.map(a=>'<article class="comment-item"><strong>'+safe(a.title)+'</strong><p class="muted">'+(a.is_published?"خپر شوې":"ناخپر شوې")+' · '+safe(a.severity||"info")+'</p><div class="alert-admin-actions"><button class="secondary small-btn" data-alert-hide="'+a.id+'">له خپرېدو بندول</button><button class="small-btn" style="background:#b83232" data-alert-delete="'+a.id+'">حذفول</button></div></article>').join(""):'<p class="muted">ثبت شوې خبرتیا نشته.</p>';
+ box.querySelectorAll("[data-alert-hide]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("دا خبرتیا له عامه پاڼې پټه شي؟"))return;const {error}=await sb.from("weather_alerts").update({is_published:false}).eq("id",b.dataset.alertHide);if(error){alert("بدلون ونه شو: "+error.message);return}await loadAdminAlerts();await loadPublicContent()}));
+ box.querySelectorAll("[data-alert-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("دا خبرتیا د تل لپاره حذف شي؟ دا کار بېرته نه راګرځي."))return;const {error}=await sb.from("weather_alerts").delete().eq("id",b.dataset.alertDelete);if(error){alert("حذف ونه شو. د ډیټابېس DELETE اجازه وګورئ: "+error.message);return}await loadAdminAlerts();await loadPublicContent()}));
 }
 async function loadAdminTools(){
  const stats=await sb.rpc("get_site_visit_stats");
@@ -283,7 +295,7 @@ $("alertForm").addEventListener("submit",async e=>{
  const row={title:$("alertTitle").value.trim(),message:$("alertMessage").value.trim(),severity:$("alertSeverity").value,target_scope:scope,target_name:scope==="all"?null:target,active_from:iso(from),active_until:iso(until),is_published:true};
  const {error}=await sb.from("weather_alerts").insert(row);
  if(error){setNote("alertStatus","خبرتیا ثبت نه شوه ("+(error.code||"DB")+"): "+error.message);return}
- $("alertForm").reset();await loadPublicContent();setNote("alertStatus","خبرتیا په ډیټابېس کې ثبت شوه او د خپرېدو لپاره چمتو ده.");
+ $("alertForm").reset();await loadPublicContent();await loadAdminAlerts();setNote("alertStatus","خبرتیا ثبت او خپره شوه؛ که د نېټې له مخې فعاله وي، د پاڼې په سر کې ښکاري.");
 });
 let weatherTapCount=0,weatherTapTimer=null;
 async function toggleAdminPanel(){
