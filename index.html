@@ -81,7 +81,7 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
   </form>
   <div id="publicComments" class="comment-list"><p class="muted">تایید شوي نظرونه بارېږي...</p></div>
 </section>
-<section class="admin hidden" id="adminPanel">
+<section class="admin" id="adminPanel">
   <div class="admin-head"><div><h2>د ادارې کنټرول‌پانل</h2><p class="muted">د تبصرو ارزونه، د هوا انځورونه او خبرتیاوې اداره کړئ.</p></div><button class="secondary small-btn" id="adminLogout">وتل</button></div>
   <div class="admin-grid">
     <div class="admin-box">
@@ -173,18 +173,18 @@ async function loadPublicContent(){
 $("commentForm").addEventListener("submit",async e=>{e.preventDefault();setNote("commentStatus","نظر لېږل کېږي...");const name=$("commentName").value.trim(),message=$("commentMessage").value.trim();const {error}=await sb.from("site_comments").insert({display_name:name,message,status:"pending"});if(error){setNote("commentStatus","نظر ونه لېږل شو. د ډیټابېس تنظیمات وګورئ.");return}$("commentForm").reset();setNote("commentStatus","مننه! نظر دې ترلاسه شو او تر ارزونې وروسته به خپور شي.")});
 async function refreshAdmin(){
  const {data:{user}}=await sb.auth.getUser();
- if(!user){$("adminPanel").classList.add("hidden");return}
+ if(!user){document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");return}
  const {data:role,error}=await sb.from("site_admins").select("role").eq("user_id",user.id).maybeSingle();
- if(error||!role){$("adminPanel").classList.add("hidden");return}
- $("adminPanel").classList.remove("hidden");$("adminLogin").classList.add("hidden");await loadPending();
+ if(error||!role){document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");return}
+ document.querySelectorAll(".admin-only").forEach(x=>x.classList.remove("hidden"));$("adminLogin").classList.add("hidden");await loadPending();
 }
 async function loadPending(){
  const {data,error}=await sb.from("site_comments").select("id,display_name,message,created_at").eq("status","pending").order("created_at",{ascending:true}).limit(50);
  $("pendingComments").innerHTML=error?'<p class="muted">د تبصرو لوستل ناکام شول.</p>':(data.length?data.map(c=>'<article class="comment-item"><strong>'+safe(c.display_name)+'</strong><p>'+safe(c.message)+'</p><div class="admin-actions"><button class="small-btn" data-comment="'+c.id+'" data-status="approved">تایید</button><button class="secondary small-btn" data-comment="'+c.id+'" data-status="rejected">رد</button></div></article>').join(""):'<p class="muted">د ارزونې لپاره نوې تبصره نشته.</p>');
  $("pendingComments").querySelectorAll("button[data-comment]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await sb.from("site_comments").update({status:b.dataset.status}).eq("id",b.dataset.comment);if(error){alert("بدلون ونه شو؛ د پالیسۍ تنظیمات وګورئ.");return}await loadPending();await loadPublicContent()}));
 }
-$("adminLogin").addEventListener("submit",async e=>{e.preventDefault();setNote("loginStatus","ننوتل...");const {error}=await sb.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});if(error){setNote("loginStatus","ننوتل ناکام شول؛ ایمیل، پاسورډ او د مدیر اجازه وګورئ.");return}await refreshAdmin();if($("adminPanel").classList.contains("hidden"))setNote("loginStatus","دا حساب لا د مدیرانو په جدول کې نه دی ثبت شوی.")});
-$("adminLogout").addEventListener("click",async()=>{await sb.auth.signOut();$("adminLogin").classList.remove("hidden");$("adminPanel").classList.add("hidden")});
+$("adminLogin").addEventListener("submit",async e=>{e.preventDefault();setNote("loginStatus","ننوتل...");const {error}=await sb.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});if(error){setNote("loginStatus","ننوتل ناکام شول؛ ایمیل، پاسورډ او د مدیر اجازه وګورئ.");return}await refreshAdmin();if($("adminLogin").classList.contains("hidden")===false)setNote("loginStatus","دا حساب لا د مدیرانو په جدول کې نه دی ثبت شوی.")});
+$("adminLogout").addEventListener("click",async()=>{await sb.auth.signOut();document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden")});
 $("mediaForm").addEventListener("submit",async e=>{e.preventDefault();setNote("mediaStatus","انځور پورته کېږي...");const file=$("mediaFile").files[0];if(!file||!file.type.startsWith("image/")){setNote("mediaStatus","مهرباني وکړئ یو انځور وټاکئ.");return}if(file.size>5*1024*1024){setNote("mediaStatus","انځور باید تر ۵ MB کم وي.");return}const path=Date.now()+"-"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"-");const up=await sb.storage.from("weather-media").upload(path,file,{upsert:false,contentType:file.type});if(up.error){setNote("mediaStatus","انځور پورته نه شو؛ Storage اجازه وګورئ.");return}const row={title:$("mediaTitle").value.trim(),description:$("mediaDescription").value.trim(),image_path:path,target_scope:$("mediaScope").value,target_name:$("mediaScope").value==="all"?null:$("mediaTarget").value.trim(),active_from:iso($("mediaFrom").value),active_until:iso($("mediaUntil").value),is_published:true};const {error}=await sb.from("weather_media").insert(row);if(error){await sb.storage.from("weather-media").remove([path]);setNote("mediaStatus","د انځور معلومات ثبت نه شول؛ د جدول پالیسۍ وګورئ.");return}$("mediaForm").reset();setNote("mediaStatus","انځور په بریالیتوب خپور شو.");await loadPublicContent()});
 $("alertForm").addEventListener("submit",async e=>{e.preventDefault();setNote("alertStatus","خبرتیا خپرېږي...");const scope=$("alertScope").value;const {error}=await sb.from("weather_alerts").insert({title:$("alertTitle").value.trim(),message:$("alertMessage").value.trim(),severity:$("alertSeverity").value,target_scope:scope,target_name:scope==="all"?null:$("alertTarget").value.trim(),active_from:iso($("alertFrom").value),active_until:iso($("alertUntil").value),is_published:true});if(error){setNote("alertStatus","خبرتیا خپره نه شوه؛ د جدول پالیسۍ وګورئ.");return}$("alertForm").reset();setNote("alertStatus","خبرتیا خپره شوه.");await loadPublicContent()});
 if(sb){loadPublicContent();refreshAdmin();sb.auth.onAuthStateChange(()=>setTimeout(refreshAdmin,0))}
