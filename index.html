@@ -152,6 +152,47 @@ button,input,select,textarea{font-family:inherit}button{font-weight:650;letter-s
 .daycard{width:100%;min-width:0}
 @media(min-width:900px){.days{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:600px){.hero{padding:20px 17px}.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Accessibility and final layout refinements */
+.hero{max-width:900px;margin:20px auto;border-radius:20px}
+.today-card{border-color:#159bbd!important}
+.daycard.rainy-day:not(.selected){background:#fff;border-color:#dce8ee;box-shadow:0 3px 12px #17344d08}
+.daycard.rainy-day:not(.selected) .snowline{color:#287da0}
+#commentForm{padding:16px;border:1px solid var(--line);border-radius:15px;background:#f8fbfd}
+#commentForm .inline-fields{grid-template-columns:1fr;gap:2px}
+#commentForm .field{margin:8px 0 12px}
+#commentForm .field input,#commentForm .field textarea{
+ width:100%;padding:12px 15px;border:1px solid #cbd5e1;border-radius:10px;
+ background:#f8fafc;font-family:"Vazirmatn",sans-serif;margin-bottom:4px;
+ transition:border-color .2s,box-shadow .2s
+}
+#commentForm .field input:focus,#commentForm .field textarea:focus{
+ outline:none;border-color:#0ea5e9;box-shadow:0 0 0 3px #0ea5e91a
+}
+#commentForm button[type="submit"]{width:100%;background:#0ea5e9;color:#fff;padding:12px 24px;border:0;border-radius:10px;font-size:1rem;font-weight:750}
+.hours{scrollbar-width:none; padding-bottom:10px}
+.hours::-webkit-scrollbar{height:0}
+body.night-theme{background:linear-gradient(180deg,#0b1424 0%,#111e31 100%);color:#e7eef8}
+body.night-theme .top{border-color:#26364b}
+body.night-theme .brand,body.night-theme .section-head h2,body.night-theme .panel h3,
+body.night-theme .community-card h2,body.night-theme .contact h3{color:#e7eef8}
+body.night-theme .brand small,body.night-theme .section-head p,body.night-theme .quick-title,
+body.night-theme .muted,body.night-theme .contact p{color:#b2c2d4}
+body.night-theme .panel,body.night-theme .contact,body.night-theme .community-card,
+body.night-theme .overview-card,body.night-theme .daycard,body.night-theme .hour,
+body.night-theme .comment-item,body.night-theme #commentForm{background:#17263a;border-color:#2b4059;color:#e7eef8}
+body.night-theme .overview-card small,body.night-theme .daycard small,
+body.night-theme .hour small,body.night-theme .detail span{color:#b2c2d4}
+body.night-theme .detail{background:#1d3048;border-color:#304761}
+body.night-theme .detail strong,body.night-theme .hour b{color:#f0f5fb}
+body.night-theme .daycard.selected,body.night-theme .overview-card.active{background:#203b53;border-color:#55bad2}
+body.night-theme .daycard.rainy-day:not(.selected){background:#17263a;border-color:#2b4059}
+body.night-theme #commentForm .field input,body.night-theme #commentForm .field textarea,
+body.night-theme .field input,body.night-theme .field textarea,body.night-theme .field select,
+body.night-theme select,body.night-theme input{background:#102035;color:#edf4fc;border-color:#344a63}
+body.night-theme .notice{background:#1b3044;border-color:#304b61;color:#c5d5e4}
+body.night-theme .hours::-webkit-scrollbar-thumb{background:#40566e}
+
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>Afghan</span> Weather<small>WEATHER • FORECAST • AFGHANISTAN</small></div><div class="actions"><select id="lang" aria-label="Language"><option value="ps">پښتو</option><option value="fa">دری</option><option value="en">English</option></select><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button></div></header>
@@ -261,8 +302,8 @@ function applyLanguage(){document.documentElement.lang=lang;document.documentEle
 
 async function loadOverview(){const box=document.getElementById("overview");box.innerHTML="";const entries=Object.entries(cities);try{const lat=entries.map(x=>x[1][0]).join(","),lon=entries.map(x=>x[1][1]).join(",");const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,weather_code,is_day&timezone=auto");if(!r.ok)throw Error();const data=await r.json(),all=Array.isArray(data)?data:[data];entries.forEach(([name,c],i)=>{const current=all[i]?.current,b=document.createElement("button");b.type="button";b.className="overview-card";if(!current){b.innerHTML="<strong>"+name+"</strong><small>"+tr("nochance")+"</small>"}else{const x=dayNightWx(current.weather_code,current.is_day);b.innerHTML='<strong>'+name+'</strong><div class="ico">'+x[0]+'</div><strong>'+Math.round(current.temperature_2m)+'°</strong><small>'+tr(x[1])+'</small>'}b.addEventListener("click",()=>load(c[0],c[1],name+", افغانستان"));b.dataset.city=name;box.appendChild(b)})}catch{entries.forEach(([name,c])=>{const b=document.createElement("button");b.type="button";b.className="overview-card";b.innerHTML="<strong>"+name+"</strong><small>"+tr("nochance")+"</small>";b.addEventListener("click",()=>load(c[0],c[1],name+", افغانستان"));b.dataset.city=name;box.appendChild(b)})}}
 function highlightSelectedCity(){document.querySelectorAll(".overview-card").forEach(b=>b.classList.toggle("active",b.dataset.city&&activeLocation.name.startsWith(b.dataset.city)))}
-function renderCurrent(){const c=weatherData.current,x=wx(c.weather_code);setText("place",activeLocation.name);setText("temp",Math.round(c.temperature_2m)+"°");setText("desc",tr(x[1]));setText("icon",dayNightWx(c.weather_code,c.is_day)[0]);document.querySelector(".hero")?.classList.toggle("night-mode",Number(c.is_day)===0);setText("humidity",fmt(c.relative_humidity_2m,"%"));setText("wind",fmt(c.wind_speed_10m," km/h"));setText("feels",fmt(c.apparent_temperature,"°"));setText("snow",fmt(c.snowfall," cm",1));setText("updated",tr("updated")+": "+(c.time?.replace("T"," ")??"—"));}
-function renderDays(){const d=weatherData,el=document.getElementById("days");el.innerHTML="";d.daily.time.forEach((date,i)=>{const x=wx(d.daily.weather_code[i]),dt=new Date(date+"T12:00:00"),day=i===0?tr("today"):T[lang].week[dt.getDay()],snow=d.daily.snowfall_sum?.[i];const b=document.createElement("button");b.className="daycard"+(i===selectedDay?" selected":"")+((Number(d.daily.precipitation_probability_max?.[i]||0)>=50||[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(d.daily.weather_code[i]))?" rainy-day":"");b.innerHTML='<small>'+day+' · '+date.slice(5)+'</small><div class="ico">'+x[0]+'</div><b>'+Math.round(d.daily.temperature_2m_max[i])+'° / '+Math.round(d.daily.temperature_2m_min[i])+'°</b><small>'+tr(x[1])+'</small><div class="snowline">❄️ '+fmt(snow," cm",1)+'</div>';b.addEventListener("click",()=>selectDay(i));el.appendChild(b)})}
+function renderCurrent(){const c=weatherData.current,x=wx(c.weather_code);setText("place",activeLocation.name);setText("temp",Math.round(c.temperature_2m)+"°");setText("desc",tr(x[1]));setText("icon",dayNightWx(c.weather_code,c.is_day)[0]);document.querySelector(".hero")?.classList.toggle("night-mode",Number(c.is_day)===0);document.body.classList.toggle("night-theme",Number(c.is_day)===0);setText("humidity",fmt(c.relative_humidity_2m,"%"));setText("wind",fmt(c.wind_speed_10m," km/h"));setText("feels",fmt(c.apparent_temperature,"°"));setText("snow",fmt(c.snowfall," cm",1));setText("updated",tr("updated")+": "+(c.time?.replace("T"," ")??"—"));}
+function renderDays(){const d=weatherData,el=document.getElementById("days");el.innerHTML="";d.daily.time.forEach((date,i)=>{const x=wx(d.daily.weather_code[i]),dt=new Date(date+"T12:00:00"),day=i===0?tr("today"):T[lang].week[dt.getDay()],snow=d.daily.snowfall_sum?.[i];const b=document.createElement("button");b.className="daycard"+(i===selectedDay?" selected":"")+(i===0?" today-card":"")+((Number(d.daily.precipitation_probability_max?.[i]||0)>=50||[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(d.daily.weather_code[i]))?" rainy-day":"");b.innerHTML='<small>'+day+' · '+date.slice(5)+'</small><div class="ico">'+x[0]+'</div><b>'+Math.round(d.daily.temperature_2m_max[i])+'° / '+Math.round(d.daily.temperature_2m_min[i])+'°</b><small>'+tr(x[1])+'</small><div class="snowline">❄️ '+fmt(snow," cm",1)+'</div>';b.addEventListener("click",()=>selectDay(i));el.appendChild(b)})}
 function selectDay(i){if(!weatherData)return;selectedDay=i;const d=weatherData,x=wx(d.daily.weather_code[i]),date=d.daily.time[i],dt=new Date(date+"T12:00:00");document.querySelectorAll(".daycard").forEach((e,j)=>e.classList.toggle("selected",i===j));setText("detailTitle",(i===0?tr("today"):T[lang].week[dt.getDay()])+" · "+date);setText("detailDesc",x[0]+" "+tr(x[1]));const fields=[[tr("high"),fmt(d.daily.temperature_2m_max[i],"°")],[tr("low"),fmt(d.daily.temperature_2m_min[i],"°")],[tr("rain"),fmt(d.daily.precipitation_probability_max[i],"%")],[tr("snowfall"),fmt(d.daily.snowfall_sum?.[i]," cm",1)],[tr("wind"),fmt(d.daily.wind_speed_10m_max[i]," km/h")],[tr("windgust"),fmt(d.daily.wind_gusts_10m_max?.[i]," km/h")],[tr("sunrise"),d.daily.sunrise[i].slice(11,16)],[tr("sunset"),d.daily.sunset[i].slice(11,16)]];document.getElementById("detailGrid").innerHTML=fields.map(a=>'<div class="detail"><span>'+a[0]+'</span><strong>'+a[1]+'</strong></div>').join("");renderHours(i)}
 function renderHours(i){const d=weatherData,date=d.daily.time[i],el=document.getElementById("hours");el.innerHTML="";d.hourly.time.forEach((t,j)=>{if(!t.startsWith(date))return;const x=dayNightWx(d.hourly.weather_code[j],d.hourly.is_day?.[j]),p=d.hourly.precipitation_probability?.[j],sn=d.hourly.snowfall?.[j];const div=document.createElement("div");div.className="hour";div.innerHTML='<small>'+t.slice(11,16)+'</small><div class="ico">'+x[0]+'</div><b>'+Math.round(d.hourly.temperature_2m[j])+'°</b><small>'+tr(x[1])+'</small><div class="chance">💧 '+fmt(p,"%")+'</div>'+(sn>0?'<div class="chance">❄️ '+fmt(sn," cm",1)+'</div>':"");el.appendChild(div)})}
 async function load(lat,lon,name){setText("status",tr("loading"));try{const params=new URLSearchParams({latitude:lat,longitude:lon,current:"temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m,snowfall",hourly:"temperature_2m,weather_code,is_day,precipitation_probability,wind_speed_10m,snowfall",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,snowfall_sum,sunrise,sunset",timezone:"auto",forecast_days:"10"});const res=await fetch("https://api.open-meteo.com/v1/forecast?"+params);if(!res.ok)throw Error("weather api");const data=await res.json();if(!data.current||!data.daily||!data.hourly)throw Error("incomplete weather data");activeLocation={lat,lon,name};weatherData=data;selectedDay=0;try{localStorage.setItem("afghanWeatherSelectedCity",JSON.stringify(activeLocation))}catch{}renderCurrent();renderDays();selectDay(0);highlightSelectedCity();if(sb)loadPublicContent();setText("status","")}catch(e){setText("status",tr("error"))}}
