@@ -33,6 +33,9 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
 .comment-item{padding:11px;border:1px solid var(--line);border-radius:11px;background:#fbfdff}
 .comment-item strong{display:block;margin-bottom:4px}
 .admin{margin-top:22px;padding:20px;border:1px solid #c9dce7;border-radius:17px;background:#f7fbfd}
+/* Keep the admin area out of the public page; open only with the private page fragment. */
+#adminPanel{display:none}
+#adminPanel.admin-mode{display:block}
 .admin-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
 .admin-box{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
@@ -187,6 +190,6 @@ $("adminLogin").addEventListener("submit",async e=>{e.preventDefault();setNote("
 $("adminLogout").addEventListener("click",async()=>{await sb.auth.signOut();document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden")});
 $("mediaForm").addEventListener("submit",async e=>{e.preventDefault();setNote("mediaStatus","انځور پورته کېږي...");const file=$("mediaFile").files[0];if(!file||!file.type.startsWith("image/")){setNote("mediaStatus","مهرباني وکړئ یو انځور وټاکئ.");return}if(file.size>5*1024*1024){setNote("mediaStatus","انځور باید تر ۵ MB کم وي.");return}const path=Date.now()+"-"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"-");const up=await sb.storage.from("weather-media").upload(path,file,{upsert:false,contentType:file.type});if(up.error){setNote("mediaStatus","انځور پورته نه شو؛ Storage اجازه وګورئ.");return}const row={title:$("mediaTitle").value.trim(),description:$("mediaDescription").value.trim(),image_path:path,target_scope:$("mediaScope").value,target_name:$("mediaScope").value==="all"?null:$("mediaTarget").value.trim(),active_from:iso($("mediaFrom").value),active_until:iso($("mediaUntil").value),is_published:true};const {error}=await sb.from("weather_media").insert(row);if(error){await sb.storage.from("weather-media").remove([path]);setNote("mediaStatus","د انځور معلومات ثبت نه شول؛ د جدول پالیسۍ وګورئ.");return}$("mediaForm").reset();setNote("mediaStatus","انځور په بریالیتوب خپور شو.");await loadPublicContent()});
 $("alertForm").addEventListener("submit",async e=>{e.preventDefault();setNote("alertStatus","خبرتیا خپرېږي...");const scope=$("alertScope").value;const {error}=await sb.from("weather_alerts").insert({title:$("alertTitle").value.trim(),message:$("alertMessage").value.trim(),severity:$("alertSeverity").value,target_scope:scope,target_name:scope==="all"?null:$("alertTarget").value.trim(),active_from:iso($("alertFrom").value),active_until:iso($("alertUntil").value),is_published:true});if(error){setNote("alertStatus","خبرتیا خپره نه شوه؛ د جدول پالیسۍ وګورئ.");return}$("alertForm").reset();setNote("alertStatus","خبرتیا خپره شوه.");await loadPublicContent()});
-if(sb){loadPublicContent();refreshAdmin();sb.auth.onAuthStateChange(()=>setTimeout(refreshAdmin,0))}
+function syncAdminVisibility(){const panel=$("adminPanel");if(panel)panel.classList.toggle("admin-mode",location.hash==="#admin")}\nwindow.addEventListener("hashchange",syncAdminVisibility);syncAdminVisibility();\nif(sb){loadPublicContent();refreshAdmin();sb.auth.onAuthStateChange(()=>setTimeout(refreshAdmin,0))}
 </script>
 </body></html>
