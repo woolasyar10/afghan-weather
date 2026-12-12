@@ -46,7 +46,7 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
 @media(max-width:700px){.community-grid,.admin-grid{grid-template-columns:1fr}.inline-fields{grid-template-columns:1fr}.media-list{grid-template-columns:repeat(2,minmax(0,1fr))}.media-item img{height:95px}}
 
 /* Modern public alerts and expanded administration */
-.top-alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin:14px 0 4px}.top-alerts .alert-item{padding:12px 13px;font-size:13px}.top-alerts .alert-item p{font-size:12px;margin:5px 0}.visitor-notify-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;color:#557084;font-size:12px}.visitor-toast{position:fixed;z-index:50;bottom:18px;right:18px;left:18px;max-width:460px;margin-inline:auto;background:#103b58;color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 12px 35px #001b2c44;font-size:13px;line-height:1.7}.visitor-toast strong{display:block;color:#a9ecf6;margin-bottom:3px}.top-alerts .alert-item{margin:0}.top-alerts .alert-item:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:#2995bd;border-radius:16px 0 0 16px}.top-alerts .alert-item.warning:before{background:#d99a20}.top-alerts .alert-item.danger:before{background:#d33b3b}.alert-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.alert-admin-actions button{padding:7px 11px;font-size:12px}.alert-item{position:relative;padding:18px 18px 16px 18px;border-radius:16px;box-shadow:0 8px 24px #18364f0b;line-height:1.85}
+.top-alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin:14px 0 4px}.top-alerts .alert-item{padding:17px 18px;font-size:14px;border-width:2px;min-height:112px}.top-alerts .alert-item p{font-size:12px;margin:5px 0}.visitor-notify-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;color:#557084;font-size:12px}.visitor-toast{position:fixed;z-index:50;bottom:18px;right:18px;left:18px;max-width:460px;margin-inline:auto;background:linear-gradient(135deg,#103b58,#176b83);color:#fff;padding:18px 20px;border:2px solid #72c6d7;border-radius:18px;box-shadow:0 14px 38px #001b2c55;font-size:14px;line-height:1.85}.visitor-toast strong{display:block;color:#a9ecf6;margin-bottom:3px}.top-alerts .alert-item{margin:0}.top-alerts .alert-item:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:#2995bd;border-radius:16px 0 0 16px}.top-alerts .alert-item.warning:before{background:#d99a20}.top-alerts .alert-item.danger:before{background:#d33b3b}.alert-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.alert-admin-actions button{padding:7px 11px;font-size:12px}.alert-item{position:relative;padding:20px 20px 18px 20px;border-radius:18px;box-shadow:0 10px 28px #18364f16;line-height:1.9;border-width:2px}
 .alert-item.info{border:1px solid #b9dceb;background:linear-gradient(135deg,#f0faff,#fff)}
 .alert-item.warning{border:1px solid #f0d18a;background:linear-gradient(135deg,#fff8e8,#fff)}
 .alert-item.danger{border:1px solid #efb2b2;background:linear-gradient(135deg,#fff0f0,#fff)}
@@ -322,7 +322,7 @@ function visitorToast(title,message){
  const box=$("visitorToast");if(!box)return;
  box.innerHTML='<strong>'+safe(title)+'</strong>'+safe(message||"نوې خبرتیا خپره شوه.");
  box.classList.remove("hidden");clearTimeout(window.visitorToastTimer);
- window.visitorToastTimer=setTimeout(()=>box.classList.add("hidden"),9000);
+ window.visitorToastTimer=setTimeout(()=>box.classList.add("hidden"),60000);
 }
 $("enableVisitorNotifications").addEventListener("click",async()=>{
  if(!("Notification" in window)){visitorToast("خبرتیاوې","دا براوزر د خبرتیاوو ملاتړ نه کوي.");return}
@@ -336,13 +336,11 @@ function subscribeVisitorUpdates(){
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"weather_alerts"},payload=>{
    const a=payload.new||{};if(a.is_published!==true)return;
    visitorToast("نوې هوايي خبرتیا: "+(a.title||""),a.message||"");
-   if("Notification" in window&&Notification.permission==="granted")new Notification("Afghan Weather — "+(a.title||"نوې خبرتیا"),{body:a.message||"نوې هوايي خبرتیا خپره شوه."});
    loadPublicContent();
  })
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"weather_media"},payload=>{
    const m=payload.new||{};if(m.is_published!==true)return;
    visitorToast("نوی انځور/راپور: "+(m.title||""),m.description||"نوی راپور خپور شو.");
-   if("Notification" in window&&Notification.permission==="granted")new Notification("Afghan Weather — "+(m.title||"نوی راپور"),{body:m.description||"نوی انځور خپور شو."});
    loadPublicContent();
  }).subscribe();
 }
