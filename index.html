@@ -244,6 +244,47 @@ body.night-theme .daycard .snowline{
   color:#f1f5f9!important;
 }
 
+
+/* Horizontal swipeable 10-day forecast, matching province cards */
+.days{
+  display:flex!important;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  gap:11px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:8px 3px 16px;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#b8ccd8 transparent;
+}
+.daycard{
+  flex:0 0 112px!important;
+  width:112px!important;
+  min-width:112px!important;
+  max-width:112px;
+  min-height:158px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+  padding:14px 9px;
+  scroll-snap-align:start;
+  text-align:center;
+}
+.days::-webkit-scrollbar{height:6px}
+.days::-webkit-scrollbar-thumb{background:#b8ccd8;border-radius:10px}
+.days::-webkit-scrollbar-track{background:transparent}
+body.night-theme .days::-webkit-scrollbar-thumb{background:#40566e}
+body.night-theme .daycard{background:#17263a;border-color:#2b4059;color:#e7eef8}
+body.night-theme .daycard small{color:#b2c2d4}
+body.night-theme .daycard b{color:#f1f5f9!important}
+body.night-theme .daycard.selected{background:#203b53;border-color:#55bad2}
+@media(max-width:760px){.days{display:flex!important;grid-template-columns:none}.daycard{flex-basis:108px!important;width:108px!important;min-width:108px!important}}
+
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>Afghan</span> Weather<small>WEATHER • FORECAST • AFGHANISTAN</small></div><div class="actions"><select id="lang" aria-label="Language"><option value="ps">پښتو</option><option value="fa">دری</option><option value="en">English</option></select><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button></div></header>
