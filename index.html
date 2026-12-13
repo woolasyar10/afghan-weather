@@ -311,6 +311,20 @@ body.night-theme .detail span{color:#cbd5e1!important}
 .status.loading:before{content:"";width:16px;height:16px;border:3px solid #b9dce7;border-top-color:#168eae;border-radius:50%;animation:weather-spin .8s linear infinite;flex:0 0 16px}
 @keyframes weather-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.status.loading:before{animation:none}}
+
+/* Ensure alert/information card title is readable in night mode */
+body.night-theme .top-alerts .alert-item .alert-top strong,
+body.night-theme .top-alerts .alert-item h1,
+body.night-theme .top-alerts .alert-item h2,
+body.night-theme .top-alerts .alert-item h3,
+body.night-theme .top-alerts .alert-item h4,
+body.night-theme .top-alerts .alert-item .alert-title,
+body.night-theme .top-alerts .alert-item>strong{
+  color:#f8fafc!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>Afghan</span> Weather<small>WEATHER • FORECAST • AFGHANISTAN</small></div><div class="actions"><select id="lang" aria-label="Language"><option value="ps">پښتو</option><option value="fa">دری</option><option value="en">English</option></select><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button></div></header>
