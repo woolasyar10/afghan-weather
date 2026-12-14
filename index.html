@@ -396,7 +396,7 @@ body.night-theme .top-alerts .alert-item>strong{
           <div class="field"><label for="designAlert">د خبرتیا رنګ</label><input id="designAlert" type="color" value="#d99a20"></div>
         </div>
         <div class="field"><label for="designLogoUrl">د لوګو د انځور HTTPS لینک</label><input id="designLogoUrl" type="url" maxlength="1000" placeholder="https://example.com/logo.png"></div>
-        <button type="submit">د بڼې بدلونونه خوندي کړه</button><div id="designStatus" class="status-note"></div>
+        <div class="admin-actions"><button type="submit">د بڼې بدلونونه خوندي کړه</button><button type="button" class="secondary" id="designPreview">موقتي کتنه</button><button type="button" class="secondary" id="designRestore">اصلي رنګونه بېرته راوله</button></div><div id="designStatus" class="status-note"></div>
       </form>
     </div>
     <div class="admin-box admin-secure" style="grid-column:1/-1">
@@ -537,12 +537,12 @@ function forCurrentArea(rows){
 }
 function savePublicSnapshot(rows){try{localStorage.setItem("afghanWeatherPublicSnapshot",JSON.stringify({savedAt:Date.now(),alerts:rows.alerts||[],media:rows.media||[],comments:rows.comments||[]}))}catch(e){console.warn("Offline public content could not be saved",e)}}
 function readPublicSnapshot(){try{return JSON.parse(localStorage.getItem("afghanWeatherPublicSnapshot")||"null")}catch{return null}}
-function applyDesignSettings(v){
- const root=document.documentElement;
- if(v.primary)root.style.setProperty("--blue",v.primary);
- if(v.accent){root.style.setProperty("--cyan",v.accent);document.querySelectorAll("button:not(.secondary)").forEach(b=>b.style.backgroundColor=v.accent)}
- if(v.background)document.body.style.background=v.background;
- if(v.alert)root.style.setProperty("--alert-color",v.alert);
+const DEFAULT_DESIGN={primary:"#0b3558",accent:"#20a6c7",background:"#f3f7fa",alert:"#d99a20",logo_url:""};
+function applyDesignSettings(v={}){
+ const root=document.documentElement,primary=v.primary||DEFAULT_DESIGN.primary,accent=v.accent||DEFAULT_DESIGN.accent,background=v.background||DEFAULT_DESIGN.background,alert=v.alert||DEFAULT_DESIGN.alert;
+ root.style.setProperty("--blue",primary);root.style.setProperty("--cyan",accent);root.style.setProperty("--alert-color",alert);
+ document.body.style.background=background;
+ document.querySelectorAll("button:not(.secondary)").forEach(b=>b.style.backgroundColor=v.accent?accent:"");
  const brand=document.querySelector(".brand");
  if(brand&&v.logo_url){let img=brand.querySelector("img.site-custom-logo");if(!img){img=document.createElement("img");img.className="site-custom-logo";img.alt="لوګو";img.style.cssText="width:42px;height:42px;object-fit:contain;vertical-align:middle;margin-inline-end:8px";brand.prepend(img)}img.src=v.logo_url}
  else{const img=brand?.querySelector("img.site-custom-logo");if(img)img.remove()}
@@ -569,6 +569,22 @@ $("designSettingsForm").addEventListener("submit",async e=>{
  const {error}=await sb.from("site_design_settings").upsert({id:"public",settings,updated_at:new Date().toISOString(),updated_by:userData?.user?.id||null},{onConflict:"id"});
  if(error){setNote("designStatus","بدلونونه خوندي نه شول: "+error.message+" — د SQL تنظیمات وګورئ.");return}
  applyDesignSettings(settings);setNote("designStatus","د وېبپاڼې بڼه په بریالیتوب خوندي شوه.");
+});
+$("designPreview").addEventListener("click",()=>{
+ const logo=$("designLogoUrl").value.trim();
+ if(logo&&!/^https:\/\//i.test(logo)){setNote("designStatus","د لوګو لینک باید په HTTPS پیل شي.");return}
+ applyDesignSettings({primary:$("designPrimary").value,accent:$("designAccent").value,background:$("designBackground").value,alert:$("designAlert").value,logo_url:logo});
+ setNote("designStatus","دا یوازې موقتي کتنه ده؛ د خوندي کولو لپاره د بدلونونو تڼۍ کېکاږئ.");
+});
+$("designRestore").addEventListener("click",async()=>{
+ if(!confirm("ایا د وېبپاڼې اصلي رنګونه او د لوګو پخوانی حالت بېرته فعالول غواړئ؟"))return;
+ if(!document.getElementById("adminPanel").classList.contains("authenticated"))return;
+ const settings={...DEFAULT_DESIGN};
+ const {data:userData}=await sb.auth.getUser();
+ const {error}=await sb.from("site_design_settings").upsert({id:"public",settings,updated_at:new Date().toISOString(),updated_by:userData?.user?.id||null},{onConflict:"id"});
+ if(error){setNote("designStatus","اصلي بڼه بېرته ونه ګرځېده: "+error.message);return}
+ $("designPrimary").value=settings.primary;$("designAccent").value=settings.accent;$("designBackground").value=settings.background;$("designAlert").value=settings.alert;$("designLogoUrl").value="";
+ applyDesignSettings(settings);setNote("designStatus","اصلي رنګونه او د لوګو پخوانی حالت بېرته فعال شول.");
 });
 async function loadAdminCities(){
  const box=$("adminCityList");if(!box)return;
