@@ -36,7 +36,7 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
 .admin{margin-top:22px;padding:20px;border:1px solid #c9dce7;border-radius:17px;background:#f7fbfd}#adminWeatherTrigger{cursor:pointer;display:inline-block;touch-action:manipulation}#desc{cursor:pointer;touch-action:manipulation}.admin-secure{display:none}.admin.authenticated .admin-secure{display:block}
 /* Keep the admin area out of the public page; open only with the private page fragment. */
 #adminPanel{display:none}
-#adminPanel.admin-mode{display:block}
+#adminPanel.admin-mode{display:block!important}
 .admin-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
 .admin-box{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
@@ -610,9 +610,11 @@ function countWeatherTap(){
  else weatherTapTimer=setTimeout(()=>{weatherTapCount=0},2500);
 }
 $("adminWeatherTrigger").addEventListener("click",countWeatherTap);
- $("desc").addEventListener("click",countWeatherTap);
+ document.querySelector(".hero").addEventListener("click",countWeatherTap);
+
 $("adminWeatherTrigger").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();countWeatherTap()}});
- $("desc").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();countWeatherTap()}});
+ document.querySelector(".hero").setAttribute("role","button");document.querySelector(".hero").setAttribute("aria-label","د اډمین پینل لپاره درې ځله کلیک");
+
 function syncAdminVisibility(){const panel=$("adminPanel");if(panel){const open=location.hash==="#admin";panel.classList.toggle("admin-mode",open);if(!open)panel.classList.remove("authenticated")}}
 window.addEventListener("hashchange",syncAdminVisibility);syncAdminVisibility();
 
