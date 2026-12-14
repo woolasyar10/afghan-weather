@@ -475,7 +475,8 @@ const SUPABASE_ANON_KEY="sb_publishable_5t-iuyKa58pViQ97nv2Wfg_yVtoyWzG";
 const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const iso=v=>v?new Date(v).toISOString():null;\nconst kabulDateTime=v=>v?new Intl.DateTimeFormat("ps-AF-u-nu-arabext",{timeZone:"Asia/Kabul",year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(v)):"";
+const iso=v=>v?new Date(v).toISOString():null;
+const kabulDateTime=v=>v?new Intl.DateTimeFormat("ps-AF-u-nu-arabext",{timeZone:"Asia/Kabul",year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(v)):"";
 function setNote(id,msg){if($(id))$(id).textContent=msg}
 function forCurrentArea(rows){
  const now=Date.now(),name=(activeLocation?.name||"").toLocaleLowerCase();
