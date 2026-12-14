@@ -400,6 +400,37 @@ body.night-theme .top-alerts .alert-item>strong{
       </form>
     </div>
     <div class="admin-box admin-secure" style="grid-column:1/-1">
+      <h3>د ښارونو مدیریت</h3>
+      <p class="muted">ښارونه ورزیات، پټ یا بېرته ښکاره کړئ. مختصات د نقشې له مخې ولیکئ.</p>
+      <form id="weatherCityForm">
+        <div class="inline-fields">
+          <div class="field"><label for="cityName">د ښار نوم</label><input id="cityName" maxlength="80" required></div>
+          <div class="field"><label for="cityIcon">نښه/ایموجي</label><input id="cityIcon" maxlength="12" value="🌤️"></div>
+        </div>
+        <div class="inline-fields">
+          <div class="field"><label for="cityLatitude">Latitude</label><input id="cityLatitude" type="number" min="-90" max="90" step="any" required></div>
+          <div class="field"><label for="cityLongitude">Longitude</label><input id="cityLongitude" type="number" min="-180" max="180" step="any" required></div>
+        </div>
+        <button type="submit">ښار ورزیات کړه</button><div id="cityStatus" class="status-note"></div>
+      </form>
+      <div id="adminCityList" class="comment-list"><p class="muted">ښارونه بارېږي...</p></div>
+    </div>
+    <div class="admin-box admin-secure" style="grid-column:1/-1">
+      <h3>د لارو او سړکونو مدیریت</h3>
+      <p class="muted">د لارې حالت ثبت کړئ؛ د سرچینې او تازه معلوماتو یادونه هم ولیکئ.</p>
+      <form id="roadConditionForm">
+        <div class="field"><label for="roadName">د لارې/سړک نوم</label><input id="roadName" maxlength="160" required></div>
+        <div class="inline-fields">
+          <div class="field"><label for="roadStatus">حالت</label><select id="roadStatus"><option value="open">خلاص</option><option value="closed">بند</option><option value="danger">خطرناک</option><option value="unknown">نامعلوم</option></select></div>
+          <div class="field"><label for="roadCause">د ستونزې علت</label><input id="roadCause" maxlength="300"></div>
+        </div>
+        <div class="field"><label for="roadDetails">تفصیل</label><textarea id="roadDetails" rows="3" maxlength="1500"></textarea></div>
+        <div class="field"><label for="roadSource">د معلوماتو سرچینه</label><input id="roadSource" maxlength="500" placeholder="د رسمي ادارې یا باوري راپور نوم"></div>
+        <button type="submit">د لارې حالت ثبت کړه</button><div id="roadStatusNote" class="status-note"></div>
+      </form>
+      <div id="adminRoadList" class="comment-list"><p class="muted">د لارو معلومات بارېږي...</p></div>
+    </div>
+    <div class="admin-box admin-secure" style="grid-column:1/-1">
       <h3>د مدیرانو مدیریت</h3>
       <p class="muted">نوی مدیر باید لومړی په Supabase Authentication کې خپل حساب جوړ کړي. وروسته یې د کارن UUID دلته ورزیات کړه. د بل مدیر پاسورډ مه غواړه او مه یې ساته.</p>
       <form id="managerForm"><div class="field"><label for="managerUuid">د نوي مدیر User UID</label><input id="managerUuid" required placeholder="د Supabase Auth د کارن UUID"></div><div class="field"><label for="managerRole">صلاحیت</label><select id="managerRole"><option value="admin">مدیر — عادي مدیریت</option><option value="editor">مرستیال مدیر — د محتوا مدیریت</option></select></div><button type="submit">مدیر ورزیات کړه</button><div id="managerStatus" class="status-note"></div></form>
@@ -539,6 +570,25 @@ $("designSettingsForm").addEventListener("submit",async e=>{
  if(error){setNote("designStatus","بدلونونه خوندي نه شول: "+error.message+" — د SQL تنظیمات وګورئ.");return}
  applyDesignSettings(settings);setNote("designStatus","د وېبپاڼې بڼه په بریالیتوب خوندي شوه.");
 });
+async function loadAdminCities(){
+ const box=$("adminCityList");if(!box)return;
+ const {data,error}=await sb.from("weather_cities").select("id,name,icon,is_visible,latitude,longitude").order("sort_order").order("name");
+ if(error){box.innerHTML='<p class="muted">د ښارونو جدول نه لوستل کېږي. expanded-admin.sql اجرا کړئ. '+safe(error.message)+'</p>';return}
+ box.innerHTML=data.length?data.map(c=>'<article class="comment-item"><strong>'+safe(c.icon||"🌤️")+' '+safe(c.name)+'</strong><p class="muted">'+Number(c.latitude).toFixed(4)+', '+Number(c.longitude).toFixed(4)+' · '+(c.is_visible?"ښکاره":"پټ")+'</p><div class="admin-actions"><button type="button" class="small-btn" data-city-toggle="'+c.id+'" data-visible="'+(!c.is_visible)+'">'+(c.is_visible?"پټ یې کړه":"ښکاره یې کړه")+'</button><button type="button" class="small-btn" data-city-delete="'+c.id+'">حذف</button></div></article>').join(""):'<p class="muted">تر اوسه ښار نه دی ثبت شوی.</p>';
+ box.querySelectorAll("[data-city-toggle]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await sb.from("weather_cities").update({is_visible:b.dataset.visible==="true",updated_at:new Date().toISOString()}).eq("id",b.dataset.cityToggle);if(error){setNote("cityStatus","بدلون ناکام شو: "+error.message);return}await loadAdminCities()}));
+ box.querySelectorAll("[data-city-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("دا ښار حذف شي؟"))return;const {error}=await sb.from("weather_cities").delete().eq("id",b.dataset.cityDelete);if(error){setNote("cityStatus","حذف ناکام شو: "+error.message);return}await loadAdminCities()}));
+}
+$("weatherCityForm").addEventListener("submit",async e=>{e.preventDefault();if(!document.getElementById("adminPanel").classList.contains("authenticated"))return;const row={name:$("cityName").value.trim(),icon:$("cityIcon").value.trim()||"🌤️",latitude:Number($("cityLatitude").value),longitude:Number($("cityLongitude").value)};const {error}=await sb.from("weather_cities").insert(row);if(error){setNote("cityStatus","ښار ثبت نه شو: "+error.message);return}$("weatherCityForm").reset();$("cityIcon").value="🌤️";setNote("cityStatus","ښار ثبت شو.");await loadAdminCities()});
+async function loadAdminRoads(){
+ const box=$("adminRoadList");if(!box)return;
+ const {data,error}=await sb.from("road_conditions").select("id,road_name,status,cause,details,source,is_published,updated_at").order("updated_at",{ascending:false}).limit(100);
+ if(error){box.innerHTML='<p class="muted">د لارو جدول نه لوستل کېږي. expanded-admin.sql اجرا کړئ. '+safe(error.message)+'</p>';return}
+ const labels={open:"خلاص",closed:"بند",danger:"خطرناک",unknown:"نامعلوم"};
+ box.innerHTML=data.length?data.map(r=>'<article class="comment-item"><strong>'+safe(r.road_name)+'</strong><p>'+safe(labels[r.status]||r.status)+' · '+(r.is_published?"خپر شوی":"ناخپر شوی")+'</p><p class="muted">'+safe(r.cause||"")+' '+safe(r.details||"")+'</p><p class="muted">سرچینه: '+safe(r.source||"نه ده لیکل شوې")+'</p><div class="admin-actions"><button type="button" class="small-btn" data-road-toggle="'+r.id+'" data-published="'+(!r.is_published)+'">'+(r.is_published?"له خپرېدو یې وباسه":"خپور یې کړه")+'</button><button type="button" class="small-btn" data-road-delete="'+r.id+'">حذف</button></div></article>').join(""):'<p class="muted">تر اوسه د لارو معلومات نه دي ثبت شوي.</p>';
+ box.querySelectorAll("[data-road-toggle]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await sb.from("road_conditions").update({is_published:b.dataset.published==="true",updated_at:new Date().toISOString()}).eq("id",b.dataset.roadToggle);if(error){setNote("roadStatusNote","بدلون ناکام شو: "+error.message);return}await loadAdminRoads()}));
+ box.querySelectorAll("[data-road-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("د دې لارې ثبت حذف شي؟"))return;const {error}=await sb.from("road_conditions").delete().eq("id",b.dataset.roadDelete);if(error){setNote("roadStatusNote","حذف ناکام شو: "+error.message);return}await loadAdminRoads()}));
+}
+$("roadConditionForm").addEventListener("submit",async e=>{e.preventDefault();if(!document.getElementById("adminPanel").classList.contains("authenticated"))return;const row={road_name:$("roadName").value.trim(),status:$("roadStatus").value,cause:$("roadCause").value.trim(),details:$("roadDetails").value.trim(),source:$("roadSource").value.trim(),is_published:true,updated_at:new Date().toISOString()};const {data:{user}}=await sb.auth.getUser();row.updated_by=user?.id||null;const {error}=await sb.from("road_conditions").insert(row);if(error){setNote("roadStatusNote","معلومات ثبت نه شول: "+error.message);return}$("roadConditionForm").reset();setNote("roadStatusNote","د لارې معلومات ثبت شول.");await loadAdminRoads()});
 async function loadSiteSettings(){if(!sb)return;const fallback={creator:"محمدشاه ولس يار",email:"mshahwoolasyar@gmail.com",phone:"0764848687",notice:"یادونه: دا د هوا د ماډلونو پر بنسټ وړاندوینه ده، نه د محلي سټېشن ژوندۍ اندازه. وړاندوینه توپیر لرلای شي. سرچینه: Open-Meteo."};const {data,error}=await sb.from("site_settings").select("id,creator,email,phone,notice").eq("id","public").maybeSingle();const v=!error&&data?data:fallback;$("contactCreator").textContent=v.creator||fallback.creator;$("contactEmail").textContent=v.email||fallback.email;$("contactEmail").href="mailto:"+(v.email||fallback.email);$("contactPhone").textContent=v.phone||fallback.phone;$("contactPhone").href="tel:"+(v.phone||fallback.phone).replace(/[^+0-9]/g,"");$("forecastNotice").textContent=v.notice||fallback.notice}
 async function loadSiteSettingsAdmin(){const {data,error}=await sb.from("site_settings").select("id,creator,email,phone,notice").eq("id","public").maybeSingle();if(error){setNote("settingsStatus","د تنظیماتو جدول لا نه دی جوړ شوی؛ د SQL جوړولو اړتیا لري.");return}const v=data||{creator:"محمدشاه ولس يار",email:"mshahwoolasyar@gmail.com",phone:"0764848687",notice:$("forecastNotice").textContent};$("settingCreator").value=v.creator||"";$("settingEmail").value=v.email||"";$("settingPhone").value=v.phone||"";$("settingNotice").value=v.notice||""}
 $("siteSettingsForm").addEventListener("submit",async e=>{e.preventDefault();if(!$("adminPanel").classList.contains("authenticated"))return;const row={id:"public",creator:$("settingCreator").value.trim(),email:$("settingEmail").value.trim(),phone:$("settingPhone").value.trim(),notice:$("settingNotice").value.trim(),updated_at:new Date().toISOString()};const {error}=await sb.from("site_settings").upsert(row,{onConflict:"id"});if(error){setNote("settingsStatus","بدلون خوندي نه شو: "+error.message);return}setNote("settingsStatus","بدلونونه خوندي شول.");await loadSiteSettings()});
@@ -565,7 +615,7 @@ async function refreshAdmin(){
  if(userError||!user){panel.classList.remove("authenticated");document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");return}
  const {data:role,error}=await sb.from("site_admins").select("role").eq("user_id",user.id).maybeSingle();
  if(error||!role){panel.classList.remove("authenticated");document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");setNote("loginStatus",error?"د مدیر د اجازې لوستل ناکام شول: "+error.message:"دا ایمیل د مدیرانو په لېست کې نشته.");return}
- panel.classList.add("authenticated");window.currentAdminRole=role.role;document.querySelectorAll(".admin-only").forEach(x=>x.classList.remove("hidden"));$("adminLogin").classList.add("hidden");await loadPending();await loadAdminTools();await loadAdminAlerts();await loadSiteSettingsAdmin();await loadDesignSettingsAdmin();
+ panel.classList.add("authenticated");window.currentAdminRole=role.role;document.querySelectorAll(".admin-only").forEach(x=>x.classList.remove("hidden"));$("adminLogin").classList.add("hidden");await loadPending();await loadAdminTools();await loadAdminAlerts();await loadSiteSettingsAdmin();await loadDesignSettingsAdmin();await loadAdminCities();await loadAdminRoads();
 }
 async function loadAdminAlerts(){
  const {data,error}=await sb.from("weather_alerts").select("id,title,severity,is_published,created_at").order("created_at",{ascending:false}).limit(50);
