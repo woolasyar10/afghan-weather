@@ -33,7 +33,7 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
 .media-item img{width:112px;height:84px;object-fit:cover;border-radius:9px;background:#edf3f6}
 .comment-item{padding:11px;border:1px solid var(--line);border-radius:11px;background:#fbfdff}
 .comment-item strong{display:block;margin-bottom:4px}
-.admin{margin-top:22px;padding:20px;border:1px solid #c9dce7;border-radius:17px;background:#f7fbfd}#adminWeatherTrigger{cursor:pointer;display:inline-block;touch-action:manipulation}.admin-secure{display:none}.admin.authenticated .admin-secure{display:block}
+.admin{margin-top:22px;padding:20px;border:1px solid #c9dce7;border-radius:17px;background:#f7fbfd}#adminWeatherTrigger{cursor:pointer;display:inline-block;touch-action:manipulation}#desc{cursor:pointer;touch-action:manipulation}.admin-secure{display:none}.admin.authenticated .admin-secure{display:block}
 /* Keep the admin area out of the public page; open only with the private page fragment. */
 #adminPanel{display:none}
 #adminPanel.admin-mode{display:block}
@@ -610,7 +610,9 @@ function countWeatherTap(){
  else weatherTapTimer=setTimeout(()=>{weatherTapCount=0},2500);
 }
 $("adminWeatherTrigger").addEventListener("click",countWeatherTap);
+ $("desc").addEventListener("click",countWeatherTap);
 $("adminWeatherTrigger").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();countWeatherTap()}});
+ $("desc").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();countWeatherTap()}});
 function syncAdminVisibility(){const panel=$("adminPanel");if(panel){const open=location.hash==="#admin";panel.classList.toggle("admin-mode",open);if(!open)panel.classList.remove("authenticated")}}
 window.addEventListener("hashchange",syncAdminVisibility);syncAdminVisibility();
 
