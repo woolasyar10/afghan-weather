@@ -34,9 +34,7 @@ revoke all on function public.get_site_visit_stats() from public, anon;
 grant execute on function public.get_site_visit_stats() to authenticated;
 
 create or replace function public.is_site_owner()
-returns boolean language sql stable security definer set search_path = public as $
-  select exists (select 1 from public.site_admins where user_id = auth.uid() and role = 'owner');
-$;
+returns boolean language sql stable security definer set search_path = public as $$2$;
 revoke all on function public.is_site_owner() from public;
 grant execute on function public.is_site_owner() to authenticated;
 
