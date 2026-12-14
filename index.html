@@ -593,17 +593,22 @@ $("alertForm").addEventListener("submit",async e=>{
 });
 let weatherTapCount=0,weatherTapTimer=null;
 async function toggleAdminPanel(){
- const panel=$("adminPanel");
- if(location.hash==="#admin"){
-  history.replaceState(null,"",location.pathname+location.search);panel.classList.remove("admin-mode","authenticated");
+ const panel=$("adminPanel"),open=!panel.classList.contains("admin-mode");
+ if(open){
+  panel.classList.add("admin-mode");if(location.hash!=="#admin")history.replaceState(null,"",location.pathname+location.search+"#admin");
+  panel.scrollIntoView({behavior:"smooth",block:"start"});$("adminEmail").focus({preventScroll:true});
+ }else{
+  panel.classList.remove("admin-mode","authenticated");history.replaceState(null,"",location.pathname+location.search);
   if(sb)await sb.auth.signOut();$("adminPassword").value="";
   document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
- }else{
-  location.hash="admin";syncAdminVisibility();panel.scrollIntoView({behavior:"smooth",block:"start"});$("adminEmail").focus({preventScroll:true});
  }
 }
-function countWeatherTap(){weatherTapCount++;clearTimeout(weatherTapTimer);if(weatherTapCount>=3){weatherTapCount=0;toggleAdminPanel()}else{weatherTapTimer=setTimeout(()=>{weatherTapCount=0},1400)}}
+function countWeatherTap(){
+ weatherTapCount++;clearTimeout(weatherTapTimer);
+ if(weatherTapCount>=3){weatherTapCount=0;toggleAdminPanel()}
+ else weatherTapTimer=setTimeout(()=>{weatherTapCount=0},2500);
+}
 $("adminWeatherTrigger").addEventListener("click",countWeatherTap);
 $("adminWeatherTrigger").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();countWeatherTap()}});
 function syncAdminVisibility(){const panel=$("adminPanel");if(panel){const open=location.hash==="#admin";panel.classList.toggle("admin-mode",open);if(!open)panel.classList.remove("authenticated")}}
