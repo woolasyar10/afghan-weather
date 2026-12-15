@@ -338,9 +338,50 @@ body.night-theme .top-alerts .alert-item>strong{
  .actions select{max-width:116px}
  .actions #locate{font-size:12px;padding:9px 10px}
 }
-\nbody.night-theme .community-card,body.night-theme .community-card h2,body.night-theme .community-card p,body.night-theme .community-card label,body.night-theme .community-card .muted,body.night-theme .comment-item,body.night-theme .comment-item strong,body.night-theme .comment-item div{color:#f1f5f9!important}body.night-theme .community-card input,body.night-theme .community-card textarea{background:#102238!important;color:#f8fafc!important;border-color:#52647a!important;caret-color:#fff}body.night-theme .community-card input::placeholder,body.night-theme .community-card textarea::placeholder{color:#bdc9d8!important;opacity:1}body.night-theme .community-card .field label{color:#e7eef8!important}</style></head>
+\nbody.night-theme .community-card,body.night-theme .community-card h2,body.night-theme .community-card p,body.night-theme .community-card label,body.night-theme .community-card .muted,body.night-theme .comment-item,body.night-theme .comment-item strong,body.night-theme .comment-item div{color:#f1f5f9!important}body.night-theme .community-card input,body.night-theme .community-card textarea{background:#102238!important;color:#f8fafc!important;border-color:#52647a!important;caret-color:#fff}body.night-theme .community-card input::placeholder,body.night-theme .community-card textarea::placeholder{color:#bdc9d8!important;opacity:1}body.night-theme .community-card .field label{color:#e7eef8!important}
+/* Weather information guide */
+.guide-btn{min-width:42px;height:42px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.guide-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(5,20,34,.68);padding:18px;align-items:center;justify-content:center}
+.guide-overlay.open{display:flex}
+.guide-dialog{position:relative;width:min(620px,100%);max-height:min(86vh,760px);overflow:auto;background:#fff;color:#17344d;border:1px solid #dce7ee;border-radius:20px;padding:22px;box-shadow:0 24px 70px #00152355}
+.guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+.guide-heading h2{font-size:20px;margin:0;color:#123b59}
+.guide-close{width:38px;height:38px;min-width:38px;padding:0;border-radius:11px;background:#edf4f7;color:#29465f;box-shadow:none;font-size:22px}
+.guide-intro{margin:0 0 16px;color:#60778a;font-size:13px;line-height:1.8}
+.guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.guide-entry{padding:12px;background:#f4f8fa;border:1px solid #e5edf2;border-radius:13px;min-width:0}
+.guide-entry strong{display:block;color:#12617e;font-size:14px;margin-bottom:5px}
+.guide-entry p{margin:0;color:#405b70;font-size:12px;line-height:1.8}
+body.night-theme .guide-dialog{background:#10283c;color:#e8f1f7;border-color:#31536b}
+body.night-theme .guide-heading h2{color:#dff5ff}
+body.night-theme .guide-intro,body.night-theme .guide-entry p{color:#c2d4e1}
+body.night-theme .guide-entry{background:#17364d;border-color:#31536b}
+body.night-theme .guide-entry strong{color:#8eddf0}
+body.night-theme .guide-close{background:#24465d;color:#e8f1f7}
+@media(max-width:520px){.guide-overlay{padding:10px}.guide-dialog{padding:17px;border-radius:16px}.guide-list{grid-template-columns:1fr}.guide-heading h2{font-size:18px}}
+</style></head>
 <body><main class="wrap">
-<header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button></div></header>
+<header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
+<section class="guide-overlay" id="weatherGuide" aria-hidden="true">
+ <div class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="guide-heading"><h2 id="guideTitle">د هوا د معلوماتو لارښود</h2><button type="button" class="guide-close" id="guideClose" aria-label="بندول">×</button></div>
+  <p class="guide-intro">لاندې د هوا د وړاندوینې د اصطلاحاتو لنډې او ساده ماناوې دي.</p>
+  <div class="guide-list">
+   <article class="guide-entry"><strong>💨 د باد عادي سرعت</strong><p>د باد هغه منځنی سرعت دی چې په ټاکلي وخت کې روان وي. اندازه یې په کیلومتره په ساعت (km/h) ښودل کېږي.</p></article>
+   <article class="guide-entry"><strong>🌬️ د باد تېزه څپه</strong><p>د باد لنډمهاله لوړه چټکتیا ده؛ کېدای شي د عادي باد له سرعت څخه زیاته وي.</p></article>
+   <article class="guide-entry"><strong>💧 رطوبت</strong><p>په هوا کې د اوبو د بخار اندازه ده. لوړه سلنه د زیات لندبل معنا لري.</p></article>
+   <article class="guide-entry"><strong>🌡️ احساس کېدونکې تودوخه</strong><p>هغه تودوخه ده چې بدن یې احساسوي؛ باد او رطوبت یې له واقعي تودوخې سره توپیر رامنځته کولای شي.</p></article>
+   <article class="guide-entry"><strong>🌧️ باران</strong><p>د باران وړاندوینه او اندازه ښيي. د اورښت اندازه عموماً په ملي‌مترو (mm) حسابېږي.</p></article>
+   <article class="guide-entry"><strong>☔ د باران احتمال</strong><p>په سلنه کې ښيي چې په ټاکلي ځای او وخت کې د اورښت امکان څومره دی؛ دا د باران د اندازې معنا نه لري.</p></article>
+   <article class="guide-entry"><strong>❄️ واوره</strong><p>د واورې د ورېدو یا اټکل شوې اندازې معلومات دي؛ اندازه یې د سانتي‌مترو (cm) په بڼه ښودل کېدای شي.</p></article>
+   <article class="guide-entry"><strong>☁️ ورېځ</strong><p>د اسمان د ورېځو پوښښ ښيي. زیات پوښښ د اسمان د ډېرو ورېځو معنا لري.</p></article>
+   <article class="guide-entry"><strong>☀️ لمر خاته</strong><p>هغه وخت دی چې لمر د افق له شا راڅرګندېږي.</p></article>
+   <article class="guide-entry"><strong>🌇 لمر لوېده</strong><p>هغه وخت دی چې لمر د افق لاندې پټېږي.</p></article>
+   <article class="guide-entry"><strong>🌡️ لږ تر لږه او ډېره تودوخه</strong><p>د ورځې د تودوخې اټکلي ټیټه او لوړه درجه ښيي.</p></article>
+   <article class="guide-entry"><strong>📊 د وړاندوینې احتمال</strong><p>د هوا د حالت د پېښېدو اټکلي امکان دی؛ سلنه یې د یقین معنا نه لري.</p></article>
+  </div>
+ </div>
+</section>
 <section id="topAlerts" class="top-alerts hidden" aria-live="polite"></section>
 <div class="visitor-notify-row"><span>د نوو خبرتیاوو او راپورونو خبر ترلاسه کړه</span><button type="button" class="secondary small-btn" id="enableVisitorNotifications">خبرتیاوې فعالې کړه</button></div><div id="visitorToast" class="visitor-toast hidden" role="status" aria-live="polite"></div>
 <div class="search"><input id="city" placeholder="ښار ولیکئ، لکه کابل یا خوست" autocomplete="off"><button id="find">ښار ولټوئ</button></div><div id="status" class="status" role="status" aria-live="polite"></div><div class="quick-title" id="overviewTitle">د افغانستان د ښارونو لنډ وضعیت</div><section class="overview" id="overview"></section>
@@ -845,5 +886,8 @@ async function recordVisit(){
 }
 setText("year",new Date().getFullYear());applyLanguage();let savedCity=null;try{savedCity=JSON.parse(localStorage.getItem("afghanWeatherSelectedCity")||"null")}catch{}if(savedCity&&Number.isFinite(savedCity.lat)&&Number.isFinite(savedCity.lon)&&savedCity.name){activeLocation=savedCity;load(savedCity.lat,savedCity.lon,savedCity.name)}else{load(cities["کابل"][0],cities["کابل"][1],"کابل، افغانستان")}
 if(sb){recordVisit();loadDesignSettings();refreshAdmin();subscribeVisitorUpdates();sb.auth.onAuthStateChange(()=>setTimeout(refreshAdmin,0))}
+
+/* Toggle the weather guide with the header button or close controls. */
+(()=>{const toggle=document.getElementById("guideToggle"),overlay=document.getElementById("weatherGuide"),close=document.getElementById("guideClose");if(!toggle||!overlay||!close)return;const setOpen=open=>{overlay.classList.toggle("open",open);overlay.setAttribute("aria-hidden",String(!open));toggle.setAttribute("aria-expanded",String(open));if(open)close.focus();else toggle.focus()};toggle.addEventListener("click",()=>setOpen(!overlay.classList.contains("open")));close.addEventListener("click",()=>setOpen(false));overlay.addEventListener("click",e=>{if(e.target===overlay)setOpen(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("open"))setOpen(false)})})();
 </script>
 </body></html>
