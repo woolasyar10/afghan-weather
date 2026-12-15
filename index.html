@@ -1,32 +1,833 @@
 <!doctype html>
-<html lang="ps">
+<html lang="ps" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,follow">
-<title>افغان موسم — نوې پاڼه</title>
-<link rel="canonical" href="https://woolasyar10.github.io/afghan-weather.github.io/">
-<meta http-equiv="refresh" content="0;url=https://woolasyar10.github.io/afghan-weather.github.io/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5fbfd"><meta name="description" content="افغان موسم — د افغانستان د ښارونو تازه هوا او وړاندوینه.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.webmanifest"><title>افغان موسم</title>
+<style>:root{--ink:#12263a;--muted:#65788b;--line:#e4ebf1;--blue:#0b3558;--cyan:#20a6c7;--shadow:0 12px 35px #17344d12}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24px 22px 36px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:4px 0 20px;border-bottom:1px solid var(--line)}.brand{font-weight:850;font-size:25px;letter-spacing:-.6px;color:#17344d}.brand span{color:#1595b5}.brand small{display:block;color:#71869a;font-size:10px;font-weight:700;letter-spacing:2px;margin-top:2px}.actions,.search{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radius:11px;padding:12px 14px;min-width:0}button{border:0;border-radius:11px;padding:12px 17px;font-weight:750;background:#159bbd;color:#fff;box-shadow:0 5px 13px #159bbd22}button.secondary{background:#fff;border:1px solid #d8e2eb;color:#29465f;box-shadow:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0bd59;outline-offset:3px}#install{display:none}
+.search{margin:22px 0 7px}.search input{flex:1;min-width:160px;background:#fff}.status{min-height:24px;color:#a36c12;font-size:13px}.quick-title{font-size:13px;color:#637b90;font-weight:750;margin:14px 0 9px}.quick-cities{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.quick-cities button{padding:7px 12px;font-size:12px;background:#fff;border:1px solid #dce6ed;color:#35536c;box-shadow:none}.quick-cities button.active{background:#e5f5fa;border-color:#74c9dd;color:#087b9a}.overview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:10px 0 22px}.overview-card{padding:12px 8px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:13px;cursor:pointer;color:var(--ink);box-shadow:0 3px 12px #17344d08}.overview-card strong{display:block;font-size:15px}.overview-card small{display:block;color:var(--muted);font-size:11px}.overview-card .ico{font-size:20px;margin:4px}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center;padding:32px 36px;border:1px solid #214e6e;border-radius:23px;background:linear-gradient(120deg,#0b3558,#155477 68%,#1a6682);color:#fff;box-shadow:0 18px 42px #123b5a24}.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#ffffff0b;left:-100px;top:-180px}.hero-main,.hero-art{position:relative;z-index:1}.eyebrow{color:#9fe7f3;font-size:11px;font-weight:800;letter-spacing:1.5px}.city{font-size:19px;color:#d8e8f2;margin-top:9px}.temp-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.temp{font-size:clamp(72px,11vw,104px);font-weight:800;line-height:1.1;letter-spacing:-5px;margin:8px 0}.condition{font-size:18px;color:#e5f2f8}.hero-art{text-align:center;font-size:clamp(80px,12vw,130px);filter:drop-shadow(0 12px 20px #00101e55)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:24px}.metric{padding:13px;background:#ffffff12;border:1px solid #ffffff20;border-radius:13px}.metric span{display:block;color:#c4dce8;font-size:11px}.metric strong{display:block;font-size:17px;margin-top:6px}.updated{color:#c4dce8;font-size:11px;margin-top:15px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 0 12px}.section-head h2{font-size:19px;margin:0;color:#18364f}.section-head p{font-size:12px;color:var(--muted);margin:0}.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.daycard{min-width:0;min-height:150px;padding:14px 8px;background:#fff;border:1px solid var(--line);border-radius:15px;color:var(--ink);box-shadow:0 3px 12px #17344d08}.daycard.selected{border:1.5px solid #1ba2c1;background:#f0fbfd;box-shadow:0 0 0 3px #1ba2c114}.daycard small{display:block;color:var(--muted);font-size:11px}.daycard .ico{font-size:28px;margin:9px 0}.daycard b{font-size:16px;display:block}.daycard .snowline{font-size:11px;color:#1686a7;margin-top:6px}
+.panel{margin-top:14px;padding:19px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.panel h3{margin:0 0 5px;font-size:16px;color:#193a55}.panel-sub{color:var(--muted);font-size:12px;margin:0 0 14px}.detailgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.detail{padding:13px;background:#f5f8fa;border:1px solid #eaf0f4;border-radius:12px}.detail span{display:block;color:var(--muted);font-size:11px}.detail strong{display:block;font-size:16px;margin-top:5px;color:#18364f}
+.hours{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.hour{padding:12px 5px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:13px;min-width:0}.hour small{display:block;color:var(--muted);font-size:11px}.hour .ico{font-size:23px;margin:7px 0}.hour b{display:block;font-size:16px;color:#18364f}.hour .chance{color:#1686a7;font-size:10px;margin-top:5px}
+.notice{padding:13px 16px;border:1px solid #d8eaf1;background:#edf7fa;border-radius:12px;color:#456579;font-size:12px;line-height:1.8;margin-top:19px}.contact{margin-top:20px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:15px}.contact h3{margin:0 0 9px;color:#193a55}.contact p{margin:7px 0;color:#496277;font-size:13px}.contact a{color:#0788a8;text-decoration:none}.footer{text-align:center;color:#8093a4;font-size:11px;padding:23px 8px}
+@media(max-width:760px){.wrap{padding:15px 13px 28px}.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:22px 18px;grid-template-columns:1fr .45fr;border-radius:18px}.hero-art{grid-column:2;grid-row:1;font-size:72px}.hero-main{grid-column:1;grid-row:1}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.days{grid-template-columns:repeat(2,minmax(0,1fr))}.hours{grid-template-columns:repeat(3,minmax(0,1fr))}.detailgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{align-items:start;flex-direction:column}.brand{font-size:22px}}
+@media(max-width:390px){.actions{width:100%}.actions>*{flex:1}.hero{grid-template-columns:1fr .35fr}.temp{font-size:62px}.hours{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Community, alerts and administration */
+.community-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+.community-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow);min-width:0}
+.community-card h2,.admin h2{margin:0 0 8px;color:#173b56;font-size:19px}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;font-weight:750;color:#38556b}
+.field input,.field textarea,.field select{width:100%;border:1px solid #d8e2eb;border-radius:10px;padding:11px;background:#fbfdff}
+.field textarea{min-height:92px;resize:vertical}
+.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.alert-list,.media-list,.comment-list{display:grid;gap:10px;margin-top:12px}
+.alert-item{border:1px solid #f0d8aa;background:#fffaf0;border-radius:12px;padding:13px}
+.alert-item.danger{border-color:#f0bcbc;background:#fff5f5}
+.media-item{display:grid;grid-template-columns:1fr;gap:8px;padding:9px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 5px 16px #17344d0b;min-width:0}.media-list{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));align-items:stretch}.media-item>div{min-width:0}.media-item strong{font-size:13px;line-height:1.5}.media-item .muted{margin:4px 0}.media-item img{width:100%;height:112px;object-fit:cover;border-radius:9px;background:#edf3f6}
+.media-item img{width:112px;height:84px;object-fit:cover;border-radius:9px;background:#edf3f6}
+.comment-item{padding:11px;border:1px solid var(--line);border-radius:11px;background:#fbfdff}
+.comment-item strong{display:block;margin-bottom:4px}
+.admin{margin-top:22px;padding:20px;border:1px solid #c9dce7;border-radius:17px;background:#f7fbfd}#adminWeatherTrigger{cursor:pointer;display:inline-block;touch-action:manipulation}#desc{cursor:pointer;touch-action:manipulation}.admin-secure{display:none}.admin.authenticated .admin-secure{display:block}
+/* Keep the admin area out of the public page; open only with the private page fragment. */
+#adminPanel{display:none}
+#adminPanel.admin-mode{display:block!important}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
+.admin-box{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{padding:7px 10px;font-size:12px}
+.hidden{display:none!important}
+.status-note{font-size:12px;min-height:18px;color:#9a6814;margin-top:6px}
+@media(max-width:700px){.community-grid,.admin-grid{grid-template-columns:1fr}.inline-fields{grid-template-columns:1fr}.media-list{grid-template-columns:repeat(2,minmax(0,1fr))}.media-item img{height:95px}}
+
+/* Modern public alerts and expanded administration */
+.top-alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin:14px 0 4px}.top-alerts .alert-item{padding:17px 18px;font-size:14px;border-width:2px;min-height:112px}.top-alerts .alert-item p{font-size:12px;margin:5px 0}.visitor-notify-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;color:#557084;font-size:12px}.visitor-toast{position:fixed;z-index:50;bottom:18px;right:18px;left:18px;max-width:460px;margin-inline:auto;background:linear-gradient(135deg,#103b58,#176b83);color:#fff;padding:18px 20px;border:2px solid #72c6d7;border-radius:18px;box-shadow:0 14px 38px #001b2c55;font-size:14px;line-height:1.85}.visitor-toast strong{display:block;color:#a9ecf6;margin-bottom:3px}.top-alerts .alert-item{margin:0}.top-alerts .alert-item:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:#2995bd;border-radius:16px 0 0 16px}.top-alerts .alert-item.warning:before{background:#d99a20}.top-alerts .alert-item.danger:before{background:#d33b3b}.alert-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.alert-admin-actions button{padding:7px 11px;font-size:12px}.alert-item{position:relative;padding:20px 20px 18px 20px;border-radius:18px;box-shadow:0 10px 28px #18364f16;line-height:1.9;border-width:2px}
+.alert-item.info{border:1px solid #b9dceb;background:linear-gradient(135deg,#f0faff,#fff)}
+.alert-item.warning{border:1px solid #f0d18a;background:linear-gradient(135deg,#fff8e8,#fff)}
+.alert-item.danger{border:1px solid #efb2b2;background:linear-gradient(135deg,#fff0f0,#fff)}
+.alert-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.alert-level{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;background:#dceff7;color:#17617d}
+.warning .alert-level{background:#ffedc2;color:#865700}.danger .alert-level{background:#ffdada;color:#a32626}
+.alert-item p{margin:8px 0;color:#29465c;white-space:pre-wrap}
+.alert-meta{display:flex;gap:12px;flex-wrap:wrap;color:#6c8091;font-size:11px}
+.admin-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.admin-stat{padding:15px;border-radius:13px;background:#f2f8fb;border:1px solid #dfebf1}
+.admin-stat strong{display:block;font-size:27px;color:#0d6b89}.admin-stat span{font-size:12px;color:#62798b}
+@media(max-width:520px){.admin-stat-grid{grid-template-columns:1fr}}
+/* Calm, Google-inspired weather interface and accessible city selection */
+:root{--ink:#18364b;--muted:#708395;--line:#e7eef2;--shadow:0 10px 30px #31536b0c}
+body{background:linear-gradient(180deg,#f5fbfd 0%,#f7f9fb 55%,#f3f7f9 100%);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px}.top{border-bottom-color:#e6eef2}.brand{color:#21445b}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}button:hover{transform:translateY(-1px);box-shadow:0 7px 18px #159bbd20}button:active{transform:translateY(0)}
+.overview-card{border-radius:17px;padding:15px 9px;transition:border-color .2s,background .2s,transform .2s}.overview-card.active{border:1.5px solid #63c3d6;background:linear-gradient(145deg,#eaf9fc,#fff);box-shadow:0 0 0 3px #8ad8e51c}.overview-card .ico{font-size:25px}
+.hero{background:linear-gradient(125deg,#164b69 0%,#246d83 55%,#5595a3 100%);border-color:#316f83;box-shadow:0 16px 40px #164b6918}.hero:after{background:radial-gradient(circle,#ffffff18,transparent 70%)}
+.panel,.community-card,.contact,.daycard,.hour,.overview-card{box-shadow:0 5px 22px #23465b09}.panel,.community-card,.contact{border-radius:19px}.daycard{border-radius:17px}.daycard.selected{background:#effafd;border-color:#70c8d9}.metric{background:#ffffff16;border-color:#ffffff25;border-radius:15px}
+.top-alerts .alert-item{border-radius:17px}.notice{background:#f0f8fa;border-color:#e0edf1;border-radius:15px}
+.search input,.search select,.actions select{border-radius:14px;min-height:46px}.search button,.actions button{border-radius:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Unified, readable Afghan Weather design */
+:root{--ink:#172f43;--muted:#718294;--line:#e5edf2;--blue:#174b68;--cyan:#168eae;--shadow:0 8px 26px #173b520b;--bg:#f6fafc;--card:#fff}
+html{scroll-behavior:smooth}body{font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;background:linear-gradient(180deg,#f5fbfd 0%,#f7f9fb 100%);line-height:1.75;color:var(--ink)}
+button,input,select,textarea{font-family:inherit}button{font-weight:650;letter-spacing:0}
+.wrap{max-width:1040px;padding-top:20px}.brand{font-family:"Vazirmatn",sans-serif;font-size:23px;letter-spacing:0}.brand small{letter-spacing:.5px;font-size:11px}
+.quick-title,.section-head h2,.panel h3,.community-card h2,.admin h2,.contact h3{font-family:"Vazirmatn",sans-serif;letter-spacing:0;line-height:1.6}
+.overview{gap:12px}.overview-card{border-radius:17px;padding:14px 10px;min-height:112px}.overview-card strong{font-size:15px}.overview-card small{font-size:12px}.overview-card .ico{font-size:25px;margin:6px}
+.hero{background:linear-gradient(130deg,#174760 0%,#246b83 62%,#5795a2 100%);border:0;border-radius:25px;box-shadow:0 16px 38px #17476018;padding:30px 32px}.hero:after{background:radial-gradient(circle,#ffffff1b,transparent 70%)}.temp{letter-spacing:-2px}.condition{line-height:1.8}
+.metrics{gap:11px}.metric{border-radius:15px;padding:14px 13px}.metric span{font-size:12px}.metric strong{font-size:18px}
+.section-head{margin:30px 0 14px}.section-head h2{font-size:19px}.section-head p{font-size:13px}.days{gap:12px}.daycard{border-radius:17px;min-height:158px;padding:15px 9px;box-shadow:0 5px 18px #173b5208}.daycard small{font-size:12px}.daycard .ico{font-size:30px}.daycard.selected{background:#f0fafd;border-color:#83cbd9;box-shadow:0 0 0 3px #83cbd91b}
+.panel,.community-card,.contact{border-radius:19px;padding:21px;box-shadow:0 7px 24px #173b5208}.detailgrid{gap:11px}.detail{padding:15px;border-radius:14px}.detail span{font-size:12px}.detail strong{font-size:17px}.hours{gap:10px}.hour{border-radius:15px;padding:13px 7px}.hour small{font-size:12px}
+.notice{border-radius:15px;padding:15px 17px;font-size:13px;line-height:1.95}.contact p{line-height:1.9;font-size:14px}
+.search input,.field input,.field textarea,.field select,select{border-radius:13px;min-height:46px}.field{gap:8px;margin:13px 0}.field label{font-size:13px}.field textarea{line-height:1.8}.community-card h2,.admin h2{font-size:19px}
+.media-item{border-radius:15px;padding:11px}.comment-item{border-radius:13px;padding:14px}.admin{border-radius:20px;padding:22px}
+@media(max-width:600px){.wrap{padding:13px 12px 26px}.hero{padding:21px 17px;border-radius:20px}.section-head{margin:24px 0 12px}.panel,.community-card,.contact{padding:16px}.daycard{min-height:146px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Final polish: stronger date/time labels, rain-day distinction and feedback button */
+.daycard>small:first-child,.hour>small:first-child{
+  color:#40596d;font-weight:700;font-size:12px;letter-spacing:.1px
+}
+.daycard.rainy-day{
+  background:linear-gradient(160deg,#edf7fc 0%,#fff 88%);
+  border-color:#c9e1ed
+}
+.daycard.rainy-day .ico{filter:saturate(1.12)}
+.daycard.rainy-day .snowline{color:#287da0}
+#commentForm button[type="submit"]{
+  padding:13px 22px;min-height:48px;border-radius:14px;
+  box-shadow:0 7px 18px #168eae30
+}
+#commentForm button[type="submit"]:hover{
+  box-shadow:0 9px 22px #168eae40;transform:translateY(-2px)
+}
+@media(hover:hover){
+  .daycard,.hour{transition:transform .2s ease,box-shadow .2s ease}
+  .daycard:hover,.hour:hover{transform:translateY(-2px);box-shadow:0 9px 22px #173b5214}
+}
+
+
+/* Google-style horizontal hourly forecast */
+.hours{
+  display:flex;flex-direction:row;gap:11px;overflow-x:auto;overflow-y:hidden;
+  padding:8px 3px 16px;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:#b8ccd8 transparent
+}
+.hour{
+  flex:0 0 92px;width:92px;min-height:142px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  gap:6px;padding:13px 8px;scroll-snap-align:start
+}
+.hours::-webkit-scrollbar{height:6px}
+.hours::-webkit-scrollbar-thumb{background:#b8ccd8;border-radius:10px}
+.hours::-webkit-scrollbar-track{background:transparent}
+.alert-item p{color:#263f52;font-weight:500}
+.alert-meta{color:#526b7e}
+.contact p{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#commentForm button[type="submit"]{transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+#commentForm button[type="submit"]:hover{background:#087f9f;box-shadow:0 9px 22px #168eae40;transform:translateY(-2px)}
+@media(max-width:760px){.hours{display:flex;grid-template-columns:none}.hour{flex-basis:88px;width:88px}}
+
+/* Google-style horizontal province cards */
+.overview{display:flex;flex-direction:row;gap:11px;overflow-x:auto;overflow-y:hidden;padding:8px 3px 16px;margin:10px 0 22px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b8ccd8 transparent}
+.overview-card{flex:0 0 112px;width:112px;min-height:118px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.overview::-webkit-scrollbar{height:6px}.overview::-webkit-scrollbar-thumb{background:#b8ccd8;border-radius:10px}.overview::-webkit-scrollbar-track{background:transparent}
+@media(max-width:760px){.overview{display:flex;grid-template-columns:none}.overview-card{flex-basis:104px;width:104px}}
+
+/* Night appearance, balanced main weather panel, and tidy 10-day grid */
+.hero{padding:24px 27px;min-height:0;transition:background .35s ease,box-shadow .35s ease}
+.hero .temp{font-size:clamp(3.2rem,7vw,4.5rem)}
+.hero-art{filter:drop-shadow(0 0 13px #ffffff55)}
+.hero.night-mode{background:linear-gradient(130deg,#111c32 0%,#172b49 58%,#263c5e 100%);border-color:#263c5e;box-shadow:0 16px 38px #0b173333;color:#f5f8ff}
+.hero.night-mode .city,.hero.night-mode .temp,.hero.night-mode .condition,.hero.night-mode .eyebrow,.hero.night-mode .updated{color:#f5f8ff}
+.hero.night-mode .metric{background:#ffffff12;border-color:#ffffff24;color:#f5f8ff}
+.hero.night-mode .metric span{color:#d7e4f3}.hero.night-mode .hero-art{filter:drop-shadow(0 0 16px #d9e8ff88)}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.daycard{width:100%;min-width:0}
+@media(min-width:900px){.days{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.hero{padding:20px 17px}.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Accessibility and final layout refinements */
+.hero{max-width:900px;margin:20px auto;border-radius:20px}
+.today-card{border-color:#159bbd!important}
+.daycard.rainy-day:not(.selected){background:#fff;border-color:#dce8ee;box-shadow:0 3px 12px #17344d08}
+.daycard.rainy-day:not(.selected) .snowline{color:#287da0}
+#commentForm{padding:16px;border:1px solid var(--line);border-radius:15px;background:#f8fbfd}
+#commentForm .inline-fields{grid-template-columns:1fr;gap:2px}
+#commentForm .field{margin:8px 0 12px}
+#commentForm .field input,#commentForm .field textarea{
+ width:100%;padding:12px 15px;border:1px solid #cbd5e1;border-radius:10px;
+ background:#f8fafc;font-family:"Vazirmatn",sans-serif;margin-bottom:4px;
+ transition:border-color .2s,box-shadow .2s
+}
+#commentForm .field input:focus,#commentForm .field textarea:focus{
+ outline:none;border-color:#0ea5e9;box-shadow:0 0 0 3px #0ea5e91a
+}
+#commentForm button[type="submit"]{width:100%;background:#0ea5e9;color:#fff;padding:12px 24px;border:0;border-radius:10px;font-size:1rem;font-weight:750}
+.hours{scrollbar-width:none; padding-bottom:10px}
+.hours::-webkit-scrollbar{height:0}
+body.night-theme{background:linear-gradient(180deg,#0b1424 0%,#111e31 100%);color:#e7eef8}
+body.night-theme .top{border-color:#26364b}
+body.night-theme .brand,body.night-theme .section-head h2,body.night-theme .panel h3,
+body.night-theme .community-card h2,body.night-theme .contact h3{color:#e7eef8}
+body.night-theme .brand small,body.night-theme .section-head p,body.night-theme .quick-title,
+body.night-theme .muted,body.night-theme .contact p{color:#b2c2d4}
+body.night-theme .panel,body.night-theme .contact,body.night-theme .community-card,
+body.night-theme .overview-card,body.night-theme .daycard,body.night-theme .hour,
+body.night-theme .comment-item,body.night-theme #commentForm{background:#17263a;border-color:#2b4059;color:#e7eef8}
+body.night-theme .overview-card small,body.night-theme .daycard small,
+body.night-theme .hour small,body.night-theme .detail span{color:#b2c2d4}
+body.night-theme .detail{background:#1d3048;border-color:#304761}
+body.night-theme .detail strong,body.night-theme .hour b{color:#f0f5fb}
+body.night-theme .daycard.selected,body.night-theme .overview-card.active{background:#203b53;border-color:#55bad2}
+body.night-theme .daycard.rainy-day:not(.selected){background:#17263a;border-color:#2b4059}
+body.night-theme #commentForm .field input,body.night-theme #commentForm .field textarea,
+body.night-theme .field input,body.night-theme .field textarea,body.night-theme .field select,
+body.night-theme select,body.night-theme input{background:#102035;color:#edf4fc;border-color:#344a63}
+body.night-theme .notice{background:#1b3044;border-color:#304b61;color:#c5d5e4}
+body.night-theme .hours::-webkit-scrollbar-thumb{background:#40566e}
+
+
+/* Night-mode contrast and consistent province forecast cards */
+body.night-theme .top-alerts .alert-item,
+body.night-theme .alert-item{
+  color:#26384a!important;
+  background:#f7fbff!important;
+  border-color:#456176!important;
+}
+body.night-theme .top-alerts .alert-item strong,
+body.night-theme .alert-item strong,
+body.night-theme .alert-item p,
+body.night-theme .alert-meta{color:#26384a!important}
+body.night-theme .alert-meta{font-size:10px;line-height:1.55;overflow-wrap:anywhere;word-break:normal}
+body.night-theme #publicComments>.muted,
+body.night-theme #publicMedia>.muted{color:#c2cfdd!important}
+body.night-theme .comment-item .muted{color:#c2cfdd!important}
+.overview{align-items:stretch}
+.overview-card{
+ flex:0 0 112px!important;width:112px!important;min-width:112px;max-width:112px;
+ min-height:108px;padding:13px 9px;border-radius:16px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+ white-space:normal;overflow-wrap:anywhere
+}
+.overview-card strong{width:100%;text-align:center;line-height:1.45}
+@media(max-width:760px){
+ .overview-card{flex-basis:108px!important;width:108px!important;min-width:108px;max-width:108px;min-height:104px}
+}
+
+
+/* Offline snapshot and clear dark-mode information headings */
+body.offline-mode .status{color:#f0b45b;font-weight:700}.status.cached-info{color:#f0b45b!important;font-weight:700}.status:not(.loading):not(.cached-info){color:#d97706;font-weight:700}
+body.night-theme .panel h3,
+body.night-theme #detailTitle,
+body.night-theme #detailDesc,
+body.night-theme .detail strong,
+body.night-theme .detail span,
+body.night-theme .panel-sub,
+body.night-theme #publicComments>.muted,
+body.night-theme #publicMedia>.muted{color:#e7eef8!important}
+body.night-theme .detail{background:#1d3048!important;border-color:#40566e!important}
+body.night-theme .detail strong{font-weight:750}
+/* Final night-mode contrast fixes requested */
+body.night-theme .top-alerts .alert-item,
+body.night-theme .alert-item{
+  background:#334155!important;
+  border-color:#52647a!important;
+  color:#f1f5f9!important;
+}
+body.night-theme .alert-item.info,
+body.night-theme .alert-item.warning,
+body.night-theme .alert-item.danger{
+  background:#334155!important;
+}
+body.night-theme .alert-item strong,
+body.night-theme .alert-item p,
+body.night-theme .alert-meta{
+  color:#f1f5f9!important;
+}
+body.night-theme .daycard b,
+body.night-theme .daycard .snowline{
+  color:#f1f5f9!important;
+}
+
+
+/* Horizontal swipeable 10-day forecast, matching province cards */
+.days{
+  display:flex!important;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  gap:11px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:8px 3px 16px;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#b8ccd8 transparent;
+}
+.daycard{
+  flex:0 0 112px!important;
+  width:112px!important;
+  min-width:112px!important;
+  max-width:112px;
+  min-height:158px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+  padding:14px 9px;
+  scroll-snap-align:start;
+  text-align:center;
+}
+.days::-webkit-scrollbar{height:6px}
+.days::-webkit-scrollbar-thumb{background:#b8ccd8;border-radius:10px}
+.days::-webkit-scrollbar-track{background:transparent}
+body.night-theme .days::-webkit-scrollbar-thumb{background:#40566e}
+body.night-theme .daycard{background:#17263a;border-color:#2b4059;color:#e7eef8}
+body.night-theme .daycard small{color:#b2c2d4}
+body.night-theme .daycard b{color:#f1f5f9!important}
+body.night-theme .daycard.selected{background:#203b53;border-color:#55bad2}
+@media(max-width:760px){.days{display:flex!important;grid-template-columns:none}.daycard{flex-basis:108px!important;width:108px!important;min-width:108px!important}}
+
+/* Final readability and loading feedback */
+body.night-theme .panel,
+body.night-theme .panel h3,
+body.night-theme .panel .panel-sub,
+body.night-theme .detail,
+body.night-theme .detail h3,
+body.night-theme .detail span,
+body.night-theme .detail strong{color:#e2e8f0!important}
+body.night-theme .detail{background:#1e293b!important;border-color:#40516a!important}
+body.night-theme .detail span{color:#cbd5e1!important}
+.status.loading{display:flex;align-items:center;gap:9px;color:#168eae;font-weight:700}
+.status.loading:before{content:"";width:16px;height:16px;border:3px solid #b9dce7;border-top-color:#168eae;border-radius:50%;animation:weather-spin .8s linear infinite;flex:0 0 16px}
+@keyframes weather-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.status.loading:before{animation:none}}
+
+/* Ensure alert/information card title is readable in night mode */
+body.night-theme .top-alerts .alert-item .alert-top strong,
+body.night-theme .top-alerts .alert-item h1,
+body.night-theme .top-alerts .alert-item h2,
+body.night-theme .top-alerts .alert-item h3,
+body.night-theme .top-alerts .alert-item h4,
+body.night-theme .top-alerts .alert-item .alert-title,
+body.night-theme .top-alerts .alert-item>strong{
+  color:#f8fafc!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+
+
+/* Compact header controls and comment form spacing */
+.actions{gap:6px}
+.actions select{flex:0 1 auto;min-width:0;padding-inline:10px}
+.actions #locate{flex:0 0 auto;padding-inline:12px;white-space:nowrap}
+#commentForm .inline-fields{gap:0}
+#commentForm .field{margin:5px 0 8px;gap:4px}
+#commentForm .field input,#commentForm .field textarea{margin-bottom:0}
+@media(max-width:390px){
+ .actions{width:auto;flex-wrap:nowrap;gap:5px}
+ .actions select{max-width:116px}
+ .actions #locate{font-size:12px;padding:9px 10px}
+}
+\nbody.night-theme .community-card,body.night-theme .community-card h2,body.night-theme .community-card p,body.night-theme .community-card label,body.night-theme .community-card .muted,body.night-theme .comment-item,body.night-theme .comment-item strong,body.night-theme .comment-item div{color:#f1f5f9!important}body.night-theme .community-card input,body.night-theme .community-card textarea{background:#102238!important;color:#f8fafc!important;border-color:#52647a!important;caret-color:#fff}body.night-theme .community-card input::placeholder,body.night-theme .community-card textarea::placeholder{color:#bdc9d8!important;opacity:1}body.night-theme .community-card .field label{color:#e7eef8!important}</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button></div></header>
+<section id="topAlerts" class="top-alerts hidden" aria-live="polite"></section>
+<div class="visitor-notify-row"><span>د نوو خبرتیاوو او راپورونو خبر ترلاسه کړه</span><button type="button" class="secondary small-btn" id="enableVisitorNotifications">خبرتیاوې فعالې کړه</button></div><div id="visitorToast" class="visitor-toast hidden" role="status" aria-live="polite"></div>
+<div class="search"><input id="city" placeholder="ښار ولیکئ، لکه کابل یا خوست" autocomplete="off"><button id="find">ښار ولټوئ</button></div><div id="status" class="status" role="status" aria-live="polite"></div><div class="quick-title" id="overviewTitle">د افغانستان د ښارونو لنډ وضعیت</div><section class="overview" id="overview"></section>
+<section class="hero"><div class="hero-main"><div class="eyebrow" id="liveLabel">اوسنی وضعیت</div><div id="place" class="city">خوست، افغانستان</div><div class="temp-line"><div id="temp" class="temp">--°</div></div><div id="desc" class="condition">د هوا معلومات راځي...</div><div class="metrics">
+<div class="metric"><span id="humidityLabel">💧 رطوبت</span><strong id="humidity">--%</strong></div>
+<div class="metric"><span id="windLabel">💨 د باد سرعت</span><strong id="wind">-- km/h</strong></div>
+<div class="metric"><span id="feelsLabel">🌡️ احساس کېدونکې تودوخه</span><strong id="feels">--°</strong></div>
+<div class="metric"><span id="snowLabel">❄️ واوره</span><strong id="snow">-- cm</strong></div>
+</div><div class="updated" id="updated">د معلوماتو د تازه کېدو وخت: —</div></div><div id="icon" class="hero-art">🌤️</div></section>
+<div class="section-head"><h2 id="dayTitle">د راتلونکو ۱۰ ورځو وړاندوینه</h2><p id="dayHint">د هرې ورځې د جزیاتو لپاره کارت وټاکئ</p></div><section class="days" id="days"></section>
+<section class="panel"><h3 id="detailTitle">د ورځې تفصیلي معلومات</h3><p class="panel-sub" id="detailDesc">د یوې ورځې کارت وټاکئ.</p><div class="detailgrid" id="detailGrid"></div></section>
+<div class="section-head"><h2 id="hourTitle">د ټاکل شوې ورځې د ساعتونو هوا</h2><p id="hourHint">د تودوخې، باد او اورښت چانس</p></div><section class="hours" id="hours"></section>
+<div class="notice" id="disclaimer">یادونه: دا د هوا د ماډلونو پر بنسټ وړاندوینه ده، نه د هوا پېژندنې د محلي سټېشن ژوندۍ اندازه. د غرنیو سیمو او ناڅاپي بدلونونو پر مهال وړاندوینه توپیر لرلای شي. سرچینه: Open‑Meteo.</div>
+<section class="contact"><h3 id="contactTitle">د جوړوونکي او اړیکې معلومات</h3><p>جوړوونکی: <strong id="contactCreator">محمدشاه ولس يار</strong></p><p>📧 برېښنالیک: <a id="contactEmail" href="mailto:mshahwoolasyar@gmail.com">mshahwoolasyar@gmail.com</a></p><p>📞 د اړیکې شمېره: <a id="contactPhone" href="tel:0764848687" dir="ltr">0764848687</a></p></section>
+
+<section class="community-grid" aria-label="ټولنیز معلومات">
+  <article class="community-card">
+    <h2>د هوا انځورونه او راپورونه</h2>
+    <p class="muted">د افغانستان له بېلابېلو سیمو څخه خپاره شوي انځورونه.</p>
+    <div id="publicMedia" class="media-list"><p class="muted">انځورونه بارېږي...</p></div>
+  </article>
+</section>
+<section class="community-card" style="margin-top:16px">
+  <h2>د لیدونکو نظرونه</h2>
+  <p class="muted">خپل نوم او نظر ولیکئ. نظرونه د خپرېدو مخکې د ادارې له خوا ارزول کېږي؛ ایمیل ته اړتیا نشته.</p>
+  <form id="commentForm">
+    <div class="inline-fields">
+      <div class="field"><label for="commentName">نوم</label><input id="commentName" maxlength="60" required placeholder="ستاسو نوم"></div>
+      <div class="field"><label for="commentMessage">نظر</label><textarea id="commentMessage" maxlength="1200" required placeholder="خپل نظر ولیکئ..."></textarea></div>
+    </div>
+    <button type="submit">نظر ولېږئ</button><div id="commentStatus" class="status-note" role="status"></div>
+  </form>
+  <div id="publicComments" class="comment-list"><p class="muted">تایید شوي نظرونه بارېږي...</p></div>
+</section>
+<section class="admin" id="adminPanel">
+  <div class="admin-head"><div><h2>د ادارې کنټرول‌پانل</h2><p class="muted">د تبصرو ارزونه، د هوا انځورونه او خبرتیاوې اداره کړئ.</p></div><button class="secondary small-btn admin-only hidden" id="adminLogout">وتل</button></div>
+  <div class="admin-grid">
+    <div class="admin-box admin-secure" style="grid-column:1/-1">
+      <h3>د وېبپاڼې احصائیې</h3>
+      <div class="admin-stat-grid"><div class="admin-stat"><strong id="visitsTotal">—</strong><span>ټولې لیدنې</span></div><div class="admin-stat"><strong id="visitsToday">—</strong><span>د نن ورځې لیدنې</span></div><div class="admin-stat"><strong id="adminCount">—</strong><span>ثبت شوي مدیران</span></div></div>
+      <p id="statsStatus" class="status-note"></p>
+    </div>
+    <div class="admin-box admin-secure" style="grid-column:1/-1">
+      <h3>د وېبپاڼې بڼه او لوګو</h3>
+      <p class="muted">د رنګونو او لوګو بدلونونه د ټولو لیدونکو لپاره خوندي کېږي. د لوګو لپاره د انځور مستقیم HTTPS لینک وکاروئ.</p>
+      <form id="designSettingsForm">
+        <div class="inline-fields">
+          <div class="field"><label for="designPrimary">اصلي رنګ</label><input id="designPrimary" type="color" value="#174b68"></div>
+          <div class="field"><label for="designAccent">مرستندوی رنګ</label><input id="designAccent" type="color" value="#168eae"></div>
+        </div>
+        <div class="inline-fields">
+          <div class="field"><label for="designBackground">د پاڼې شالید</label><input id="designBackground" type="color" value="#f6fafc"></div>
+          <div class="field"><label for="designAlert">د خبرتیا رنګ</label><input id="designAlert" type="color" value="#d99a20"></div>
+        </div>
+        <div class="field"><label for="designLogoUrl">د لوګو د انځور HTTPS لینک</label><input id="designLogoUrl" type="url" maxlength="1000" placeholder="https://example.com/logo.png"></div>
+        <div class="admin-actions"><button type="submit">د بڼې بدلونونه خوندي کړه</button><button type="button" class="secondary" id="designPreview">موقتي کتنه</button><button type="button" class="secondary" id="designRestore">اصلي رنګونه بېرته راوله</button></div><div id="designStatus" class="status-note"></div>
+      </form>
+    </div>
+    <div class="admin-box admin-secure" style="grid-column:1/-1">
+      <h3>د ښارونو مدیریت</h3>
+      <p class="muted">ښارونه ورزیات، پټ یا بېرته ښکاره کړئ. مختصات د نقشې له مخې ولیکئ.</p>
+      <form id="weatherCityForm">
+        <div class="inline-fields">
+          <div class="field"><label for="cityName">د ښار نوم</label><input id="cityName" maxlength="80" required></div>
+          <div class="field"><label for="cityIcon">نښه/ایموجي</label><input id="cityIcon" maxlength="12" value="🌤️"></div>
+        </div>
+        <div class="inline-fields">
+          <div class="field"><label for="cityLatitude">Latitude</label><input id="cityLatitude" type="number" min="-90" max="90" step="any" required></div>
+          <div class="field"><label for="cityLongitude">Longitude</label><input id="cityLongitude" type="number" min="-180" max="180" step="any" required></div>
+        </div>
+        <button type="submit">ښار ورزیات کړه</button><div id="cityStatus" class="status-note"></div>
+      </form>
+      <div id="adminCityList" class="comment-list"><p class="muted">ښارونه بارېږي...</p></div>
+    </div>
+    <div class="admin-box admin-secure" style="grid-column:1/-1">
+      <h3>د لارو او سړکونو مدیریت</h3>
+      <p class="muted">د لارې حالت ثبت کړئ؛ د سرچینې او تازه معلوماتو یادونه هم ولیکئ.</p>
+      <form id="roadConditionForm">
+        <div class="field"><label for="roadName">د لارې/سړک نوم</label><input id="roadName" maxlength="160" required></div>
+        <div class="inline-fields">
+          <div class="field"><label for="roadStatus">حالت</label><select id="roadStatus"><option value="open">خلاص</option><option value="closed">بند</option><option value="danger">خطرناک</option><option value="unknown">نامعلوم</option></select></div>
+          <div class="field"><label for="roadCause">د ستونزې علت</label><input id="roadCause" maxlength="300"></div>
+        </div>
+        <div class="field"><label for="roadDetails">تفصیل</label><textarea id="roadDetails" rows="3" maxlength="1500"></textarea></div>
+        <div class="field"><label for="roadSource">د معلوماتو سرچینه</label><input id="roadSource" maxlength="500" placeholder="د رسمي ادارې یا باوري راپور نوم"></div>
+        <button type="submit">د لارې حالت ثبت کړه</button><div id="roadStatusNote" class="status-note"></div>
+      </form>
+      <div id="adminRoadList" class="comment-list"><p class="muted">د لارو معلومات بارېږي...</p></div>
+    </div>
+    <div class="admin-box admin-secure" style="grid-column:1/-1">
+      <h3>د مدیرانو مدیریت</h3>
+      <p class="muted">نوی مدیر باید لومړی په Supabase Authentication کې خپل حساب جوړ کړي. وروسته یې د کارن UUID دلته ورزیات کړه. د بل مدیر پاسورډ مه غواړه او مه یې ساته.</p>
+      <form id="managerForm"><div class="field"><label for="managerUuid">د نوي مدیر User UID</label><input id="managerUuid" required placeholder="د Supabase Auth د کارن UUID"></div><div class="field"><label for="managerRole">صلاحیت</label><select id="managerRole"><option value="admin">مدیر — عادي مدیریت</option><option value="editor">مرستیال مدیر — د محتوا مدیریت</option></select></div><button type="submit">مدیر ورزیات کړه</button><div id="managerStatus" class="status-note"></div></form>
+      <div id="managerList" class="comment-list"></div>
+    </div>
+    <div class="admin-box admin-secure" style="grid-column:1/-1"><h3>د اړیکو او یادونې سمون</h3><p class="muted">دا معلومات هر وخت بدلولای شئ.</p><form id="siteSettingsForm"><div class="field"><label for="settingCreator">د جوړوونکي نوم</label><input id="settingCreator" maxlength="120"></div><div class="inline-fields"><div class="field"><label for="settingEmail">برېښنالیک</label><input id="settingEmail" type="email" maxlength="180"></div><div class="field"><label for="settingPhone">د اړیکې شمېره</label><input id="settingPhone" maxlength="40"></div></div><div class="field"><label for="settingNotice">د هوا د وړاندوینې یادونه</label><textarea id="settingNotice" maxlength="1500" rows="4"></textarea></div><button type="submit">بدلونونه خوندي کړه</button><div id="settingsStatus" class="status-note"></div></form></div>
+    <div class="admin-box admin-secure">
+       <h3>د نوو تبصرو ارزونه</h3><div id="pendingComments" class="comment-list"><p class="muted">...</p></div><h3 style="margin-top:18px">خپرې شوې تبصرې</h3><div id="approvedComments" class="comment-list"><p class="muted">...</p></div><h3 style="margin-top:18px">پټې شوې تبصرې</h3><div id="hiddenComments" class="comment-list"><p class="muted">...</p></div>
+    </div>
+    <div class="admin-box admin-secure">
+       <h3>د هوا انځور خپرول</h3>
+      <form id="mediaForm">
+        <div class="field"><label>سرلیک</label><input id="mediaTitle" maxlength="180" required></div>
+        <div class="field"><label>تشریح</label><textarea id="mediaDescription" maxlength="1500"></textarea></div>
+        <div class="field"><label>انځور</label><input id="mediaFile" type="file" accept="image/*" required></div>
+        <div class="inline-fields">
+          <div class="field"><label>د خپرېدو ساحه</label><select id="mediaScope"><option value="all">ټول افغانستان</option><option value="province">ولایت</option><option value="city">ښار</option></select></div>
+          <div class="field"><label>د ولایت/ښار نوم</label><input id="mediaTarget" maxlength="120" placeholder="یوازې د ولایت/ښار لپاره"></div>
+        </div>
+        <div class="inline-fields"><div class="field"><label>له نېټې</label><input id="mediaFrom" type="datetime-local"></div><div class="field"><label>تر نېټې</label><input id="mediaUntil" type="datetime-local"></div></div>
+        <button type="submit">انځور خپور کړه</button><div id="mediaStatus" class="status-note"></div>
+      </form>
+    </div>
+    <div class="admin-box admin-secure">
+       <h3>د هوا خبرتیا خپرول</h3>
+      <form id="alertForm">
+        <div class="field"><label>سرلیک</label><input id="alertTitle" maxlength="180" required></div>
+        <div class="field"><label>پیغام</label><textarea id="alertMessage" maxlength="2000" required></textarea></div>
+        <div class="inline-fields"><div class="field"><label>شدت</label><select id="alertSeverity"><option value="info">معلومات</option><option value="warning">خبرداری</option><option value="danger">جدي خطر</option></select></div><div class="field"><label>ساحه</label><select id="alertScope"><option value="all">ټول افغانستان</option><option value="province">ولایت</option><option value="city">ښار</option></select></div></div>
+        <div class="field"><label>د ولایت/ښار نوم</label><input id="alertTarget" maxlength="120"></div>
+        <div class="inline-fields"><div class="field"><label>له نېټې</label><input id="alertFrom" type="datetime-local"></div><div class="field"><label>تر نېټې</label><input id="alertUntil" type="datetime-local"></div></div>
+        <button type="submit">خبرتیا خپره کړه</button><div id="alertStatus" class="status-note"></div>
+      </form>
+      <h3 style="margin-top:18px">ثبت شوې خبرتیاوې</h3><p class="muted">خبرتیاوې دلته حذف یا له خپرېدو بندولای شې.</p><div id="adminAlertList" class="comment-list"><p class="muted">خبرتیاوې بارېږي...</p></div>
+    </div>
+    <div class="admin-box admin-login-box">
+       <h3>د مدیر ننوتل</h3>
+      <form id="adminLogin">
+        <div class="field"><label>ایمیل</label><input id="adminEmail" type="email" autocomplete="username" required></div>
+        <div class="field"><label>پاسورډ</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
+        <button type="submit">ننوتل</button><div id="loginStatus" class="status-note"></div>
+      </form>
+      <p class="muted">د مدیر حساب باید لومړی د Supabase Auth له لارې جوړ او د مالک له خوا د مدیرانو په جدول کې ثبت شي.</p>
+    </div>
+  </div>
+</section>
+<footer class="footer">Afghan Weather © <span id="year"></span> · Weather data by Open‑Meteo</footer></main>
 <script>
-(function(){
-  var target="https://woolasyar10.github.io/afghan-weather.github.io/";
-  if("serviceWorker" in navigator){
-    navigator.serviceWorker.getRegistrations().then(function(regs){
-      return Promise.all(regs.map(function(reg){return reg.unregister();}));
-    }).then(function(){
-      if("caches" in window) return caches.keys().then(function(keys){
-        return Promise.all(keys.map(function(key){return caches.delete(key);}));
-      });
-    }).finally(function(){ location.replace(target); });
-  } else {
-    location.replace(target);
+const cities={"خوست":[33.3395,69.9204],"کابل":[34.5553,69.2075],"کندهار":[31.6289,65.7372],"هرات":[34.3529,62.204],"مزارشریف":[36.709,67.1109],"جلال‌آباد":[34.4342,70.4478],"غزني":[33.5539,68.4269],"بامیان":[34.8216,67.8273],"فیض‌آباد":[37.1211,70.5792],"لشکرګاه":[31.5938,64.3716],"بدخشان":[36.728,70.811],"بادغیس":[34.985,63.128],"بغلان":[36.130,68.708],"دایکندي":[33.750,66.250],"فراه":[32.374,62.116],"فاریاب":[36.083,64.850],"غور":[34.521,65.250],"جوزجان":[36.667,65.750],"کاپیسا":[35.018,69.333],"کنړ":[35.000,71.000],"کندز":[36.728,68.868],"لغمان":[34.671,70.209],"لوګر":[33.999,69.027],"میدان وردګ":[34.395,68.866],"نیمروز":[30.963,61.866],"نورستان":[35.325,70.907],"پکتیکا":[32.264,68.524],"پکتیا":[33.600,69.225],"پنجشېر":[35.300,69.500],"پروان":[35.000,69.000],"سمنګان":[36.000,67.683],"سرپل":[36.215,65.932],"تخار":[36.736,69.534],"ارزګان":[32.629,65.878],"زابل":[32.125,66.900]};
+const T={
+ps:{ago:"مخکې",refresh:"تازه کول",gpsUnsupported:"ستاسو براوزر د موقعیت موندلو ملاتړ نه کوي.",locationDenied:"د موقعیت اجازه ورنه کړل شوه یا موقعیت ونه موندل شو.",installHelp:"په براوزر کې درې ټکي ⋮ ووهئ او «اپلېکېشن نصب کړئ» یا «Add to Home screen» وټاکئ.",humidity:"رطوبت",wind:"د باد سرعت",feels:"احساس کېدونکې تودوخه",snow:"واوره",quick:"د افغانستان ښارونه — د چټک انتخاب لپاره",overview:"د افغانستان د ښارونو لنډ وضعیت",days:"د راتلونکو ۱۰ ورځو وړاندوینه",dayHint:"د هرې ورځې د جزیاتو لپاره کارت وټاکئ",hours:"د ټاکل شوې ورځې د ساعتونو هوا",hourHint:"د تودوخې، باد او اورښت چانس",loading:"د هوا معلومات ترلاسه کېږي...",search:"ښار ولټوئ",placeholder:"ښار ولیکئ، لکه کابل یا خوست",locate:"📍 زما موقعیت",install:"＋ نصب",live:"اوسنی وضعیت",updated:"د معلوماتو د تازه کېدو وخت",high:"د ورځې لوړه تودوخه",low:"د شپې/ورځې ټیټه تودوخه",rain:"د اورښت چانس",snowfall:"د واورې اندازه",windgust:"د باد تېزه څپه",winddir:"د باد لوری",sunrise:"لمر خاته",sunset:"لمر لوېده",clear:"لمرینه / صافه",nightclear:"روښانه / صافه",mostly:"لږه ورېځ",cloud:"وریځ",fog:"غبار / لړه",drizzle:"څاڅکي باران",rainy:"باران",snowy:"واوره",storm:"تالنده او برېښنا",unknown:"د هوا حالت نامعلوم",today:"نن",week:["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"],error:"د هوا معلومات ترلاسه نه شول. انټرنېټ وګورئ او بیا هڅه وکړئ.",notfound:"دا ښار ونه موندل شو.",choose:"ښار وټاکئ",nochance:"معلومات نشته",contact:"د جوړوونکي او اړیکې معلومات",notifyText:"د نوو خبرتیاوو او راپورونو خبر ترلاسه کړه",notifyButton:"خبرتیاوې فعالې کړه",detailTitle:"د ورځې تفصیلي معلومات",detailDesc:"د یوې ورځې کارت وټاکئ.",disclaimer:"یادونه: دا د هوا د ماډلونو پر بنسټ وړاندوینه ده، نه د هوا پېژندنې د محلي سټېشن ژوندۍ اندازه. د غرنیو سیمو او ناڅاپي بدلونونو پر مهال وړاندوینه توپیر لرلای شي. سرچینه: Open‑Meteo.",mediaTitle:"د هوا انځورونه او راپورونه",mediaDesc:"د افغانستان له بېلابېلو سیمو څخه خپاره شوي انځورونه.",mediaEmpty:"تر اوسه انځور نه دی خپور شوی.",commentsTitle:"د لیدونکو نظرونه",commentsDesc:"خپل نوم او نظر ولیکئ. نظرونه د خپرېدو مخکې د ادارې له خوا ارزول کېږي؛ ایمیل ته اړتیا نشته.",name:"نوم",comment:"نظر",sendComment:"نظر ولېږئ",namePlaceholder:"ستاسو نوم",commentPlaceholder:"خپل نظر ولیکئ...",noComments:"تر اوسه تایید شوی نظر نشته.",area:"ساحه",published:"خپور شوی",until:"تر",danger:"جدي خطر",warning:"خبرداری",info:"معلومات",allAfghanistan:"ټول افغانستان"},
+fa:{ago:"قبل",refresh:"تازه‌سازی",gpsUnsupported:"مرورگر شما از موقعیت‌یابی پشتیبانی نمی‌کند.",locationDenied:"اجازهٔ موقعیت داده نشد یا موقعیت پیدا نشد.",installHelp:"در مرورگر روی سه نقطه ⋮ بزنید و «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را انتخاب کنید.",humidity:"رطوبت",wind:"سرعت باد",feels:"دمای احساسی",snow:"برف",quick:"شهرهای افغانستان — انتخاب سریع",overview:"وضعیت شهرهای افغانستان",days:"پیش‌بینی ۱۰ روز آینده",dayHint:"برای جزئیات، یک روز را انتخاب کنید",hours:"پیش‌بینی ساعتی روز انتخاب‌شده",hourHint:"دما، باد و احتمال بارندگی",loading:"دریافت اطلاعات هوا...",search:"جستجوی شهر",placeholder:"نام شهر را بنویسید",locate:"📍 موقعیت من",install:"＋ نصب",live:"وضعیت فعلی",updated:"زمان به‌روزرسانی",high:"بیشینه دمای روز",low:"کمینه دمای روز",rain:"احتمال بارندگی",snowfall:"مقدار برف",windgust:"تندباد",winddir:"جهت باد",sunrise:"طلوع آفتاب",sunset:"غروب آفتاب",clear:"آفتابی / صاف",nightclear:"صاف و روشن",mostly:"نیمه‌ابری",cloud:"ابری",fog:"مه",drizzle:"نم‌نم باران",rainy:"بارانی",snowy:"برفی",storm:"رعد و برق",unknown:"نامشخص",today:"امروز",week:["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"],error:"دریافت اطلاعات ناموفق بود؛ اینترنت را بررسی کنید.",notfound:"شهر پیدا نشد.",choose:"انتخاب شهر",nochance:"معلومات موجود نیست",contact:"سازنده و معلومات تماس",notifyText:"از هشدارها و گزارش‌های تازه باخبر شوید",notifyButton:"فعال‌سازی اعلان‌ها",detailTitle:"جزئیات روز",detailDesc:"برای دیدن جزئیات، یک روز را انتخاب کنید.",disclaimer:"یادآوری: این پیش‌بینی بر اساس مدل‌های هواشناسی است، نه اندازه‌گیری زنده ایستگاه محلی. در مناطق کوهستانی و هنگام تغییرات ناگهانی، پیش‌بینی ممکن است متفاوت باشد. منبع: Open‑Meteo.",mediaTitle:"تصاویر و گزارش‌های هواشناسی",mediaDesc:"تصاویر منتشرشده از مناطق گوناگون افغانستان.",mediaEmpty:"هنوز تصویری منتشر نشده است.",commentsTitle:"دیدگاه بازدیدکنندگان",commentsDesc:"نام و دیدگاه خود را بنویسید. دیدگاه‌ها پیش از انتشار توسط مدیر بررسی می‌شوند؛ ایمیل لازم نیست.",name:"نام",comment:"دیدگاه",sendComment:"ارسال دیدگاه",namePlaceholder:"نام شما",commentPlaceholder:"دیدگاه خود را بنویسید...",noComments:"هنوز دیدگاه تأییدشده‌ای وجود ندارد.",area:"منطقه",published:"منتشرشده",until:"تا",danger:"خطر جدی",warning:"هشدار",info:"اطلاعات",allAfghanistan:"تمام افغانستان"},
+en:{ago:"ago",refresh:"Refresh",gpsUnsupported:"GPS is not supported by this browser.",locationDenied:"Location permission was denied or the location is unavailable.",installHelp:"Open the browser menu ⋮ and choose Install app or Add to Home screen.",humidity:"Humidity",wind:"Wind speed",feels:"Feels like",snow:"Snow",quick:"Afghan cities — quick select",overview:"Afghanistan city overview",days:"10-day forecast",dayHint:"Select a day to see its details",hours:"Hourly forecast for selected day",hourHint:"Temperature, wind and precipitation chance",loading:"Loading weather...",search:"Search city",placeholder:"Enter a city name",locate:"📍 My location",install:"＋ Install",live:"CURRENT CONDITIONS",updated:"Last data update",high:"Daily high",low:"Daily low",rain:"Precipitation chance",snowfall:"Snowfall amount",windgust:"Wind gusts",winddir:"Wind direction",sunrise:"Sunrise",sunset:"Sunset",clear:"Clear / sunny",nightclear:"Clear night",mostly:"Partly cloudy",cloud:"Overcast",fog:"Fog",drizzle:"Drizzle",rainy:"Rain",snowy:"Snow",storm:"Thunderstorm",unknown:"Unknown conditions",today:"Today",week:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],error:"Weather data unavailable. Check your connection.",notfound:"City not found.",choose:"Choose a city",nochance:"Not available",contact:"Creator & contact",notifyText:"Get updates about new alerts and reports",notifyButton:"Enable notifications",detailTitle:"Daily details",detailDesc:"Select a day to see its details.",disclaimer:"Note: This forecast is based on weather models, not live measurements from a local weather station. Forecasts may vary in mountainous areas and during sudden changes. Source: Open‑Meteo.",mediaTitle:"Weather photos and reports",mediaDesc:"Photos shared from different regions of Afghanistan.",mediaEmpty:"No photos have been published yet.",commentsTitle:"Visitor comments",commentsDesc:"Enter your name and comment. Comments are reviewed by an administrator before publication; no email is required.",name:"Name",comment:"Comment",sendComment:"Submit comment",namePlaceholder:"Your name",commentPlaceholder:"Write your comment...",noComments:"No approved comments yet.",area:"Area",published:"Published",until:"Until",danger:"Severe danger",warning:"Warning",info:"Information",allAfghanistan:"All Afghanistan"}
+};
+let lang="ps",tempUnit=(()=>{try{return localStorage.getItem("afghanWeatherTempUnit")==="F"?"F":"C"}catch{return "C"}})(),activeLocation={lat:cities["خوست"][0],lon:cities["خوست"][1],name:"خوست، افغانستان"},weatherData=null,selectedDay=0,overviewStarted=false;
+const tr=k=>T[lang][k]??k,fmt=(v,u="",d=0)=>v==null?tr("nochance"):new Intl.NumberFormat(lang==="ps"?"ps-AF-u-nu-arabext":lang==="fa"?"fa-IR":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d}).format(Number(v))+u;
+function localDate(v,opts={}){if(!v)return "—";const raw=String(v),match=raw.match(/^(\d{4})-(\d{2})-(\d{2})/);const d=match?new Date(Date.UTC(+match[1],+match[2]-1,+match[3],12)):new Date(v);if(lang==="ps"){const months=["جنوري","فبروري","مارچ","اپرېل","مې","جون","جولای","اګست","سپټمبر","اکټوبر","نومبر","دسمبر"];const digits=n=>String(n).replace(/\d/g,x=>"۰۱۲۳۴۵۶۷۸۹"[Number(x)]);const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Kabul",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(d);const get=k=>Number(parts.find(x=>x.type===k)?.value||0);const y=get("year"),m=get("month"),day=get("day");return Object.keys(opts).length?digits(day)+" "+months[m-1]+" "+digits(y):digits(day)+"-"+digits(m)+"-"+digits(y)}if(lang==="fa")return new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Kabul",year:"numeric",month:Object.keys(opts).length?"long":"2-digit",day:"2-digit"}).format(d);return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kabul",...(Object.keys(opts).length?opts:{year:"numeric",month:"2-digit",day:"2-digit"})}).format(d)}
+function localTime(v){if(!v)return "—";const d=new Date(v.length===16?v+":00":v);return new Intl.DateTimeFormat(lang==="ps"?"ps-AF-u-nu-arabext":lang==="fa"?"fa-IR":"en-US",{timeZone:"Asia/Kabul",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d)}
+function tempText(v){if(v==null||!Number.isFinite(Number(v)))return tr("nochance");const n=tempUnit==="F"?(Number(v)*9/5+32):Number(v);return fmt(Math.round(n),"°"+tempUnit)}
+function updateUnitButton(){const b=document.getElementById("unit-toggle");if(b){b.textContent="°"+tempUnit;b.setAttribute("aria-label",tempUnit==="C"?"Switch temperature to Fahrenheit":"Switch temperature to Celsius")}}
+function ageLabel(ms){const m=Math.max(0,Math.floor(ms/60000));if(m<1)return lang==="en"?"just now":lang==="fa"?"همین حالا":"همدا اوس";const n=m<60?m:Math.floor(m/60),unit=m<60?(lang==="en"?"minutes":lang==="fa"?"دقیقه":"دقیقې"):(lang==="en"?"hours":lang==="fa"?"ساعت":"ساعته");return fmt(n)+" "+unit+" "+tr("ago")}
+function wx(code){if(code===0)return["☀️","clear"];if([1,2].includes(code))return["🌤️","mostly"];if(code===3)return["☁️","cloud"];if([45,48].includes(code))return["🌫️","fog"];if([51,53,55,56,57].includes(code))return["🌦️","drizzle"];if([61,63,65,66,67,80,81,82].includes(code))return["🌧️","rainy"];if([71,73,75,77,85,86].includes(code))return["❄️","snowy"];if([95,96,99].includes(code))return["⛈️","storm"];return["🌥️","unknown"]}
+function dayNightWx(code,isDay){const x=wx(code);if(Number(isDay)===0){if(code===0)return["🌙","nightclear"];if([1,2].includes(code))return["🌙☁️",x[1]];}return x;}
+function windDirection(deg){if(deg==null)return tr("nochance");const names=lang==="en"?["N","NE","E","SE","S","SW","W","NW"]:lang==="fa"?["شمال","شمال‌شرق","شرق","جنوب‌شرق","جنوب","جنوب‌غرب","غرب","شمال‌غرب"]:["شمال","شمال ختیځ","ختیځ","جنوب ختیځ","جنوب","جنوب لوېدیځ","لوېدیځ","شمال لوېدیځ"];return names[Math.round(deg/45)%8]}
+function setText(id,v){const el=document.getElementById(id);if(el)el.textContent=v}
+function applyLanguage(){document.documentElement.lang=lang;document.getElementById("refresh-weather").title=tr("refresh");document.getElementById("refresh-weather").setAttribute("aria-label",tr("refresh"));document.documentElement.dir=lang==="en"?"ltr":"rtl";setText("humidityLabel","💧 "+tr("humidity"));setText("windLabel","💨 "+tr("wind"));setText("feelsLabel","🌡️ "+tr("feels"));setText("snowLabel","❄️ "+tr("snow"));setText("liveLabel",tr("live"));setText("overviewTitle",tr("overview"));setText("dayTitle",tr("days"));setText("dayHint",tr("dayHint"));setText("hourTitle",tr("hours"));setText("hourHint",tr("hourHint"));setText("find",tr("search"));setText("locate",tr("locate"));setText("install",tr("install"));document.getElementById("city").placeholder=tr("placeholder");setText("contactTitle",tr("contact"));updateUnitButton();if(weatherData){renderCurrent();renderDays();selectDay(selectedDay)}if(sb)loadPublicContent();else renderPublicSnapshot()}
+
+const cityNamesDari={"خوست":"خوست","کابل":"کابل","کندهار":"قندهار","هرات":"هرات","مزارشریف":"مزارشریف","جلال‌آباد":"جلال‌آباد","غزني":"غزنی","بامیان":"بامیان","فیض‌آباد":"فیض‌آباد","لشکرګاه":"لشکرگاه","بدخشان":"بدخشان","بادغیس":"بادغیس","بغلان":"بغلان","دایکندي":"دایکندی","فراه":"فراه","فاریاب":"فاریاب","غور":"غور","جوزجان":"جوزجان","کاپیسا":"کاپیسا","کنړ":"کنر","کندز":"کندز","لغمان":"لغمان","لوګر":"لوگر","میدان وردګ":"میدان وردک","نیمروز":"نیمروز","نورستان":"نورستان","پکتیکا":"پکتیکا","پکتیا":"پکتیا","پنجشېر":"پنجشیر","پروان":"پروان","سمنګان":"سمنگان","سرپل":"سرپل","تخار":"تخار","ارزګان":"ارزگان","زابل":"زابل"};
+const cityNamesEnglish={"خوست":"Khost","کابل":"Kabul","کندهار":"Kandahar","هرات":"Herat","مزارشریف":"Mazar-i-Sharif","جلال‌آباد":"Jalalabad","غزني":"Ghazni","بامیان":"Bamyan","فیض‌آباد":"Faizabad","لشکرګاه":"Lashkar Gah","بدخشان":"Badakhshan","بادغیس":"Badghis","بغلان":"Baghlan","دایکندي":"Daykundi","فراه":"Farah","فاریاب":"Faryab","غور":"Ghor","جوزجان":"Jowzjan","کاپیسا":"Kapisa","کنړ":"Kunar","کندز":"Kunduz","لغمان":"Laghman","لوګر":"Logar","میدان وردګ":"Maidan Wardak","نیمروز":"Nimroz","نورستان":"Nuristan","پکتیکا":"Paktika","پکتیا":"Paktia","پنجشېر":"Panjshir","پروان":"Parwan","سمنګان":"Samangan","سرپل":"Sar-e Pol","تخار":"Takhar","ارزګان":"Uruzgan","زابل":"Zabul"};
+function localizedPlaceName(name){if(lang==="ps")return Object.entries(cityNamesEnglish).find(([ps,en])=>en.toLowerCase()===String(name).toLowerCase())?.[0]||name;if(lang==="fa")return cityNamesDari[name]||name;return cityNamesEnglish[name]||name}
+async function loadOverview(){
+ const box=document.getElementById("overview");
+ box.innerHTML="";
+ const entries=Object.entries(cities);
+ const results=new Array(entries.length).fill(null);
+ const makeUrl=group=>{
+  const lat=group.map(x=>x[1][0]).join(",");
+  const lon=group.map(x=>x[1][1]).join(",");
+  return "https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,weather_code,is_day&timezone=auto";
+ };
+ for(let offset=0;offset<entries.length;offset+=5){
+  const group=entries.slice(offset,offset+5);
+  try{
+   const response=await fetch(makeUrl(group));
+   if(!response.ok)throw new Error("weather request failed");
+   const payload=await response.json();
+   const rows=Array.isArray(payload)?payload:[payload];
+   if(rows.length!==group.length)throw new Error("unexpected weather response");
+   rows.forEach((row,index)=>{if(row&&row.current)results[offset+index]=row.current});
+  }catch(error){
+   console.warn("City overview batch failed",offset,error);
   }
-  setTimeout(function(){location.replace(target);},1500);
-})();
+ }
+ entries.forEach(([name,coordinates],index)=>{
+  const displayName=localizedPlaceName(name);
+  const current=results[index],button=document.createElement("button");
+  button.type="button";
+  button.className="overview-card";
+  if(!current){
+   button.innerHTML="<strong>"+displayName+"</strong><small>"+tr("nochance")+"</small>";
+  }else{
+   const condition=dayNightWx(current.weather_code,current.is_day);
+   button.innerHTML='<strong>'+displayName+'</strong><div class="ico">'+condition[0]+'</div><strong>'+tempText(current.temperature_2m)+'</strong><small>'+tr(condition[1])+'</small>';
+  }
+  button.addEventListener("click",()=>load(coordinates[0],coordinates[1],name+", افغانستان"));
+  button.dataset.city=name;
+  if(!box.querySelector('.overview-card[data-city="'+name+'"]'))box.appendChild(button);
+ });
+}
+function highlightSelectedCity(){document.querySelectorAll(".overview-card").forEach(b=>b.classList.toggle("active",b.dataset.city&&activeLocation.name.startsWith(b.dataset.city)))}
+function renderCurrent(){const c=weatherData.current,x=dayNightWx(c.weather_code,c.is_day);setText("place",activeLocation.name.split(", ").map(localizedPlaceName).join(", "));setText("temp",tempText(c.temperature_2m));setText("desc",tr(x[1]));setText("icon",x[0]);document.querySelector(".hero")?.classList.toggle("night-mode",Number(c.is_day)===0);document.body.classList.toggle("night-theme",Number(c.is_day)===0);setText("humidity",fmt(c.relative_humidity_2m,"%"));setText("wind",fmt(c.wind_speed_10m," km/h"));setText("feels",tempText(c.apparent_temperature));setText("snow",fmt(c.snowfall," cm",1));setText("updated",tr("updated")+": "+localDate(c.time)+" · "+localTime(c.time));}
+function renderDays(){const d=weatherData,el=document.getElementById("days");el.innerHTML="";d.daily.time.forEach((date,i)=>{const x=wx(d.daily.weather_code[i]),dt=new Date(date+"T12:00:00"),day=i===0?tr("today"):T[lang].week[dt.getDay()],snow=d.daily.snowfall_sum?.[i];const b=document.createElement("button");b.className="daycard"+(i===selectedDay?" selected":"")+(i===0?" today-card":"")+((Number(d.daily.precipitation_probability_max?.[i]||0)>=50||[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(d.daily.weather_code[i]))?" rainy-day":"");b.innerHTML='<small>'+day+' · '+localDate(date,{month:'long',day:'numeric'})+'</small><div class="ico">'+x[0]+'</div><b>'+tempText(d.daily.temperature_2m_max[i])+' / '+tempText(d.daily.temperature_2m_min[i])+'</b><small>'+tr(x[1])+'</small><div class="snowline">❄️ '+fmt(snow," cm",1)+'</div>';b.addEventListener("click",()=>selectDay(i));el.appendChild(b)})}
+function selectDay(i){if(!weatherData)return;selectedDay=i;const d=weatherData,x=wx(d.daily.weather_code[i]),date=d.daily.time[i],dt=new Date(date+"T12:00:00");document.querySelectorAll(".daycard").forEach((e,j)=>e.classList.toggle("selected",i===j));setText("detailTitle",(i===0?tr("today"):T[lang].week[dt.getDay()])+" · "+localDate(date));setText("detailDesc",x[0]+" "+tr(x[1]));const fields=[[tr("high"),tempText(d.daily.temperature_2m_max[i])],[tr("low"),tempText(d.daily.temperature_2m_min[i])],[tr("rain"),fmt(d.daily.precipitation_probability_max[i],"%")],[tr("snowfall"),fmt(d.daily.snowfall_sum?.[i]," cm",1)],[tr("wind"),fmt(d.daily.wind_speed_10m_max[i]," km/h")],[tr("windgust"),fmt(d.daily.wind_gusts_10m_max?.[i]," km/h")],[tr("sunrise"),d.daily.sunrise[i].slice(11,16)],[tr("sunset"),d.daily.sunset[i].slice(11,16)]];document.getElementById("detailGrid").innerHTML=fields.map(a=>'<div class="detail"><span>'+a[0]+'</span><strong>'+a[1]+'</strong></div>').join("");renderHours(i)}
+function renderHours(i){const d=weatherData,date=d.daily.time[i],el=document.getElementById("hours");el.innerHTML="";d.hourly.time.forEach((t,j)=>{if(!t.startsWith(date))return;const x=dayNightWx(d.hourly.weather_code[j],d.hourly.is_day?.[j]),p=d.hourly.precipitation_probability?.[j],sn=d.hourly.snowfall?.[j];const div=document.createElement("div");div.className="hour";div.innerHTML='<small>'+localTime(t)+'</small><div class="ico">'+x[0]+'</div><b>'+tempText(d.hourly.temperature_2m[j])+'</b><small>'+tr(x[1])+'</small><div class="chance">💧 '+fmt(p,"%")+'</div>'+(sn>0?'<div class="chance">❄️ '+fmt(sn," cm",1)+'</div>':"");el.appendChild(div)})}
+function saveOfflineWeather(data,location){try{localStorage.setItem("afghanWeatherSnapshot",JSON.stringify({savedAt:Date.now(),location,data}))}catch(e){console.warn("Offline weather snapshot could not be saved",e)}}
+function restoreOfflineWeather(){try{const saved=JSON.parse(localStorage.getItem("afghanWeatherSnapshot")||"null");if(!saved?.data?.current||!saved?.data?.daily||!saved?.data?.hourly||!saved?.location)return false;weatherData=saved.data;activeLocation=saved.location;selectedDay=0;renderCurrent();renderDays();selectDay(0);highlightSelectedCity();const when=localDate(saved.savedAt,{month:"long",day:"numeric"})+" · "+localTime(saved.savedAt),age=ageLabel(Date.now()-saved.savedAt);$("status").classList.add("cached-info");setText("status","دا تازه ژوندۍ وړاندوینه نه ده؛ وروستي خوندي شوي معلومات ("+age+"). د معلوماتو وخت: "+when);document.body.classList.add("offline-mode");return true}catch(e){return false}}
+async function load(lat,lon,name){setText("status",tr("loading"));document.getElementById("status").classList.add("loading");try{const params=new URLSearchParams({latitude:lat,longitude:lon,current:"temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m,snowfall",hourly:"temperature_2m,weather_code,is_day,precipitation_probability,wind_speed_10m,snowfall",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,snowfall_sum,sunrise,sunset",timezone:"Asia/Kabul",forecast_days:"10"});let data=null,lastError=null;for(let attempt=0;attempt<3&&!data;attempt++){try{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);try{const res=await fetch("https://api.open-meteo.com/v1/forecast?"+params,{cache:"no-store",signal:controller.signal});if(!res.ok)throw Error("weather api "+res.status);const payload=await res.json();if(!payload.current||!payload.daily||!payload.hourly)throw Error("incomplete weather data");data=payload}catch(error){lastError=error}finally{clearTimeout(timeout)}if(!data&&attempt<2)await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)))}catch(error){lastError=error}}if(!data)throw lastError||Error("weather unavailable");activeLocation={lat,lon,name};weatherData=data;selectedDay=0;try{localStorage.setItem("afghanWeatherSelectedCity",JSON.stringify(activeLocation))}catch{}saveOfflineWeather(data,activeLocation);document.body.classList.remove("offline-mode");renderCurrent();renderDays();selectDay(0);highlightSelectedCity();if(sb)loadPublicContent();setText("status","")}catch(e){if(!restoreOfflineWeather()){document.getElementById("status").classList.remove("cached-info");setText("status","د هوا معلومات اوس نه ترلاسه کېږي؛ د انټرنېټ اړیکه وګورئ او بیا هڅه وکړئ.")}}finally{document.getElementById("status").classList.remove("loading");if(!overviewStarted){overviewStarted=true;loadOverview()}}}
+async function findCity(){const q=document.getElementById("city").value.trim();if(!q)return;const known=Object.entries(cities).find(([n])=>n===q);if(known){load(known[1][0],known[1][1],q+", افغانستان");return}setText("status",tr("loading"));try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=8&language="+(lang==="fa"?"fa":"en")+"&format=json");const data=await r.json(),results=data.results||[];if(!results.length)throw Error("not found");const choices=results.slice(0,6);if(choices.length===1){const x=choices[0];load(x.latitude,x.longitude,[x.name,x.admin1,x.country].filter(Boolean).map(localizedPlaceName).join(", "));return}const old=document.getElementById("cityChoice");if(old)old.remove();const sel=document.createElement("select");sel.id="cityChoice";sel.setAttribute("aria-label",tr("choose"));sel.innerHTML='<option value="">'+tr("choose")+'</option>'+choices.map((x,i)=>'<option value="'+i+'">'+[x.name,x.admin1,x.country].filter(Boolean).map(localizedPlaceName).join(", ")+'</option>').join("");document.querySelector(".search").appendChild(sel);sel.addEventListener("change",()=>{const x=choices[Number(sel.value)];if(x){load(x.latitude,x.longitude,[x.name,x.admin1,x.country].filter(Boolean).map(localizedPlaceName).join(", "));sel.remove()}});setText("status",tr("choose"))}catch(e){setText("status",tr("notfound"))}}
+document.getElementById("find").addEventListener("click",findCity);document.getElementById("city").addEventListener("keydown",e=>{if(e.key==="Enter")findCity()});
+document.getElementById("unit-toggle").addEventListener("click",()=>{tempUnit=tempUnit==="C"?"F":"C";try{localStorage.setItem("afghanWeatherTempUnit",tempUnit)}catch{}updateUnitButton();if(weatherData){renderCurrent();renderDays();selectDay(selectedDay)}loadOverview()});updateUnitButton();
+document.getElementById("refresh-weather").addEventListener("click",()=>{const b=document.getElementById("refresh-weather");b.disabled=true;b.textContent="…";load(activeLocation.lat,activeLocation.lon,activeLocation.name).finally(()=>{b.disabled=false;b.textContent="⟳"})});
+document.getElementById("locate").addEventListener("click",()=>{if(!navigator.geolocation){setText("status",tr("gpsUnsupported"));return}setText("status",tr("loading"));navigator.geolocation.getCurrentPosition(async pos=>{const {latitude,longitude}=pos.coords;let name=lang==="en"?"Your location":lang==="fa"?"موقعیت فعلی شما":"ستاسو اوسنی موقعیت";try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/reverse?latitude="+latitude+"&longitude="+longitude+"&language="+(lang==="fa"?"fa":"en")+"&format=json"),g=await r.json(),p=g.results?.[0];if(p)name=[p.name,p.admin1,p.country].filter(Boolean).map(localizedPlaceName).join(", ")}catch{}load(latitude,longitude,name)},()=>setText("status",tr("locationDenied")),{enableHighAccuracy:true,timeout:15000,maximumAge:300000})});
+let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("install").style.display="inline-block"});document.getElementById("install").addEventListener("click",async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else alert(tr("installHelp"))});
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script>
-</head>
-<body>
-<p>دا وېب‌سایټ نوې پاڼې ته لېږدول کېږي…</p>
-<p><a href="https://woolasyar10.github.io/afghan-weather.github.io/">افغان موسم — نوې پاڼه پرانیزئ</a></p>
-</body>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://vvqucdjgbdwjhtkxakgr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_5t-iuyKa58pViQ97nv2Wfg_yVtoyWzG";
+const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=v=>v?new Date(v).toISOString():null;
+const kabulDateTime=v=>v?new Intl.DateTimeFormat(lang==="ps"?"ps-AF-u-nu-arabext":lang==="fa"?"fa-IR-u-ca-persian":"en-GB",{timeZone:"Asia/Kabul",year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(v)):"";
+function setNote(id,msg){if($(id))$(id).textContent=msg}
+function forCurrentArea(rows){
+ const now=Date.now(),name=(activeLocation?.name||"").toLocaleLowerCase();
+ return (rows||[]).filter(x=>{
+  const start=x.active_from?new Date(x.active_from).getTime():0,end=x.active_until?new Date(x.active_until).getTime():Infinity;
+  if(start>now||end<now)return false;
+  if(x.target_scope==="all"||!x.target_scope)return true;
+  const target=(x.target_name||"").toLocaleLowerCase().trim();
+  return !!target&&name.includes(target);
+ });
+}
+function savePublicSnapshot(rows){try{localStorage.setItem("afghanWeatherPublicSnapshot",JSON.stringify({savedAt:Date.now(),alerts:rows.alerts||[],media:rows.media||[],comments:rows.comments||[]}))}catch(e){console.warn("Offline public content could not be saved",e)}}
+function readPublicSnapshot(){try{return JSON.parse(localStorage.getItem("afghanWeatherPublicSnapshot")||"null")}catch{return null}}
+function renderPublicSnapshot(){const snap=readPublicSnapshot();if(!snap)return;const aa=forCurrentArea(snap.alerts||[]),mm=forCurrentArea(snap.media||[]);$("topAlerts").innerHTML=aa.map(a=>'<article class="alert-item '+safe(a.severity||"info")+'"><div class="alert-top"><strong>'+safe(a.title)+'</strong></div><p>'+safe(a.message)+'</p></article>').join("");$("topAlerts").classList.toggle("hidden",!aa.length);$("publicMedia").innerHTML=mm.map(m=>'<article class="media-item"><strong>'+safe(m.title)+'</strong><p class="muted">'+safe(m.description||"")+'</p></article>').join("");$("publicComments").innerHTML=(snap.comments||[]).map(c=>'<article class="comment-item"><strong>'+safe(c.display_name)+'</strong><div>'+safe(c.message)+'</div></article>').join("");}
+const DEFAULT_DESIGN={primary:"#0b3558",accent:"#20a6c7",background:"#f3f7fa",alert:"#d99a20",logo_url:""};
+function applyDesignSettings(v={}){
+ const root=document.documentElement,primary=v.primary||DEFAULT_DESIGN.primary,accent=v.accent||DEFAULT_DESIGN.accent,background=v.background||DEFAULT_DESIGN.background,alert=v.alert||DEFAULT_DESIGN.alert;
+ root.style.setProperty("--blue",primary);root.style.setProperty("--cyan",accent);root.style.setProperty("--alert-color",alert);
+ document.body.style.background=background;
+ document.querySelectorAll("button:not(.secondary)").forEach(b=>b.style.backgroundColor=v.accent?accent:"");
+ const brand=document.querySelector(".brand");
+ if(brand&&v.logo_url){let img=brand.querySelector("img.site-custom-logo");if(!img){img=document.createElement("img");img.className="site-custom-logo";img.alt="لوګو";img.style.cssText="width:42px;height:42px;object-fit:contain;vertical-align:middle;margin-inline-end:8px";brand.prepend(img)}img.src=v.logo_url}
+ else{const img=brand?.querySelector("img.site-custom-logo");if(img)img.remove()}
+}
+async function loadDesignSettings(){
+ if(!sb)return;
+ const {data,error}=await sb.from("site_design_settings").select("settings").eq("id","public").maybeSingle();
+ if(!error&&data?.settings)applyDesignSettings(data.settings);
+}
+async function loadDesignSettingsAdmin(){
+ const {data,error}=await sb.from("site_design_settings").select("settings").eq("id","public").maybeSingle();
+ if(error){setNote("designStatus","د بڼې د تنظیماتو جدول نشته؛ د expanded-admin.sql فایل په Supabase SQL Editor کې اجرا کړئ.");return}
+ const v=data?.settings||{};
+ $("designPrimary").value=v.primary||"#174b68";$("designAccent").value=v.accent||"#168eae";
+ $("designBackground").value=v.background||"#f6fafc";$("designAlert").value=v.alert||"#d99a20";
+ $("designLogoUrl").value=v.logo_url||"";
+}
+$("designSettingsForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!document.getElementById("adminPanel").classList.contains("authenticated"))return;
+ const logo=$("designLogoUrl").value.trim();
+ if(logo&&!/^https:\/\//i.test(logo)){setNote("designStatus","د لوګو لینک باید په HTTPS پیل شي.");return}
+ const settings={primary:$("designPrimary").value,accent:$("designAccent").value,background:$("designBackground").value,alert:$("designAlert").value,logo_url:logo};
+ const {data:userData}=await sb.auth.getUser();
+ const {error}=await sb.from("site_design_settings").upsert({id:"public",settings,updated_at:new Date().toISOString(),updated_by:userData?.user?.id||null},{onConflict:"id"});
+ if(error){setNote("designStatus","بدلونونه خوندي نه شول: "+error.message+" — د SQL تنظیمات وګورئ.");return}
+ applyDesignSettings(settings);setNote("designStatus","د وېبپاڼې بڼه په بریالیتوب خوندي شوه.");
+});
+$("designPreview").addEventListener("click",()=>{
+ const logo=$("designLogoUrl").value.trim();
+ if(logo&&!/^https:\/\//i.test(logo)){setNote("designStatus","د لوګو لینک باید په HTTPS پیل شي.");return}
+ applyDesignSettings({primary:$("designPrimary").value,accent:$("designAccent").value,background:$("designBackground").value,alert:$("designAlert").value,logo_url:logo});
+ setNote("designStatus","دا یوازې موقتي کتنه ده؛ د خوندي کولو لپاره د بدلونونو تڼۍ کېکاږئ.");
+});
+$("designRestore").addEventListener("click",async()=>{
+ if(!confirm("ایا د وېبپاڼې اصلي رنګونه او د لوګو پخوانی حالت بېرته فعالول غواړئ؟"))return;
+ if(!document.getElementById("adminPanel").classList.contains("authenticated"))return;
+ const settings={...DEFAULT_DESIGN};
+ const {data:userData}=await sb.auth.getUser();
+ const {error}=await sb.from("site_design_settings").upsert({id:"public",settings,updated_at:new Date().toISOString(),updated_by:userData?.user?.id||null},{onConflict:"id"});
+ if(error){setNote("designStatus","اصلي بڼه بېرته ونه ګرځېده: "+error.message);return}
+ $("designPrimary").value=settings.primary;$("designAccent").value=settings.accent;$("designBackground").value=settings.background;$("designAlert").value=settings.alert;$("designLogoUrl").value="";
+ applyDesignSettings(settings);setNote("designStatus","اصلي رنګونه او د لوګو پخوانی حالت بېرته فعال شول.");
+});
+async function loadAdminCities(){
+ const box=$("adminCityList");if(!box)return;
+ const {data,error}=await sb.from("weather_cities").select("id,name,icon,is_visible,latitude,longitude").order("sort_order").order("name");
+ if(error){box.innerHTML='<p class="muted">د ښارونو جدول نه لوستل کېږي. expanded-admin.sql اجرا کړئ. '+safe(error.message)+'</p>';return}
+ box.innerHTML=data.length?data.map(c=>'<article class="comment-item"><strong>'+safe(c.icon||"🌤️")+' '+safe(c.name)+'</strong><p class="muted">'+Number(c.latitude).toFixed(4)+', '+Number(c.longitude).toFixed(4)+' · '+(c.is_visible?"ښکاره":"پټ")+'</p><div class="admin-actions"><button type="button" class="small-btn" data-city-toggle="'+c.id+'" data-visible="'+(!c.is_visible)+'">'+(c.is_visible?"پټ یې کړه":"ښکاره یې کړه")+'</button><button type="button" class="small-btn" data-city-delete="'+c.id+'">حذف</button></div></article>').join(""):'<p class="muted">تر اوسه ښار نه دی ثبت شوی.</p>';
+ box.querySelectorAll("[data-city-toggle]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await sb.from("weather_cities").update({is_visible:b.dataset.visible==="true",updated_at:new Date().toISOString()}).eq("id",b.dataset.cityToggle);if(error){setNote("cityStatus","بدلون ناکام شو: "+error.message);return}await loadAdminCities()}));
+ box.querySelectorAll("[data-city-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("دا ښار حذف شي؟"))return;const {error}=await sb.from("weather_cities").delete().eq("id",b.dataset.cityDelete);if(error){setNote("cityStatus","حذف ناکام شو: "+error.message);return}await loadAdminCities()}));
+}
+$("weatherCityForm").addEventListener("submit",async e=>{e.preventDefault();if(!document.getElementById("adminPanel").classList.contains("authenticated"))return;const row={name:$("cityName").value.trim(),icon:$("cityIcon").value.trim()||"🌤️",latitude:Number($("cityLatitude").value),longitude:Number($("cityLongitude").value)};const {error}=await sb.from("weather_cities").insert(row);if(error){setNote("cityStatus","ښار ثبت نه شو: "+error.message);return}$("weatherCityForm").reset();$("cityIcon").value="🌤️";setNote("cityStatus","ښار ثبت شو.");await loadAdminCities()});
+async function loadAdminRoads(){
+ const box=$("adminRoadList");if(!box)return;
+ const {data,error}=await sb.from("road_conditions").select("id,road_name,status,cause,details,source,is_published,updated_at").order("updated_at",{ascending:false}).limit(100);
+ if(error){box.innerHTML='<p class="muted">د لارو جدول نه لوستل کېږي. expanded-admin.sql اجرا کړئ. '+safe(error.message)+'</p>';return}
+ const labels={open:"خلاص",closed:"بند",danger:"خطرناک",unknown:"نامعلوم"};
+ box.innerHTML=data.length?data.map(r=>'<article class="comment-item"><strong>'+safe(r.road_name)+'</strong><p>'+safe(labels[r.status]||r.status)+' · '+(r.is_published?"خپر شوی":"ناخپر شوی")+'</p><p class="muted">'+safe(r.cause||"")+' '+safe(r.details||"")+'</p><p class="muted">سرچینه: '+safe(r.source||"نه ده لیکل شوې")+'</p><div class="admin-actions"><button type="button" class="small-btn" data-road-toggle="'+r.id+'" data-published="'+(!r.is_published)+'">'+(r.is_published?"له خپرېدو یې وباسه":"خپور یې کړه")+'</button><button type="button" class="small-btn" data-road-delete="'+r.id+'">حذف</button></div></article>').join(""):'<p class="muted">تر اوسه د لارو معلومات نه دي ثبت شوي.</p>';
+ box.querySelectorAll("[data-road-toggle]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await sb.from("road_conditions").update({is_published:b.dataset.published==="true",updated_at:new Date().toISOString()}).eq("id",b.dataset.roadToggle);if(error){setNote("roadStatusNote","بدلون ناکام شو: "+error.message);return}await loadAdminRoads()}));
+ box.querySelectorAll("[data-road-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("د دې لارې ثبت حذف شي؟"))return;const {error}=await sb.from("road_conditions").delete().eq("id",b.dataset.roadDelete);if(error){setNote("roadStatusNote","حذف ناکام شو: "+error.message);return}await loadAdminRoads()}));
+}
+$("roadConditionForm").addEventListener("submit",async e=>{e.preventDefault();if(!document.getElementById("adminPanel").classList.contains("authenticated"))return;const row={road_name:$("roadName").value.trim(),status:$("roadStatus").value,cause:$("roadCause").value.trim(),details:$("roadDetails").value.trim(),source:$("roadSource").value.trim(),is_published:true,updated_at:new Date().toISOString()};const {data:{user}}=await sb.auth.getUser();row.updated_by=user?.id||null;const {error}=await sb.from("road_conditions").insert(row);if(error){setNote("roadStatusNote","معلومات ثبت نه شول: "+error.message);return}$("roadConditionForm").reset();setNote("roadStatusNote","د لارې معلومات ثبت شول.");await loadAdminRoads()});
+async function loadSiteSettings(){if(!sb)return;const fallback={creator:"محمدشاه ولس يار",email:"mshahwoolasyar@gmail.com",phone:"0764848687",notice:"یادونه: دا د هوا د ماډلونو پر بنسټ وړاندوینه ده، نه د محلي سټېشن ژوندۍ اندازه. وړاندوینه توپیر لرلای شي. سرچینه: Open-Meteo."};const {data,error}=await sb.from("site_settings").select("id,creator,email,phone,notice").eq("id","public").maybeSingle();const v=!error&&data?data:fallback;$("contactCreator").textContent=v.creator||fallback.creator;$("contactEmail").textContent=v.email||fallback.email;$("contactEmail").href="mailto:"+(v.email||fallback.email);$("contactPhone").textContent=v.phone||fallback.phone;$("contactPhone").href="tel:"+(v.phone||fallback.phone).replace(/[^+0-9]/g,"");$("forecastNotice").textContent=v.notice||fallback.notice}
+async function loadSiteSettingsAdmin(){const {data,error}=await sb.from("site_settings").select("id,creator,email,phone,notice").eq("id","public").maybeSingle();if(error){setNote("settingsStatus","د تنظیماتو جدول لا نه دی جوړ شوی؛ د SQL جوړولو اړتیا لري.");return}const v=data||{creator:"محمدشاه ولس يار",email:"mshahwoolasyar@gmail.com",phone:"0764848687",notice:$("forecastNotice").textContent};$("settingCreator").value=v.creator||"";$("settingEmail").value=v.email||"";$("settingPhone").value=v.phone||"";$("settingNotice").value=v.notice||""}
+$("siteSettingsForm").addEventListener("submit",async e=>{e.preventDefault();if(!$("adminPanel").classList.contains("authenticated"))return;const row={id:"public",creator:$("settingCreator").value.trim(),email:$("settingEmail").value.trim(),phone:$("settingPhone").value.trim(),notice:$("settingNotice").value.trim(),updated_at:new Date().toISOString()};const {error}=await sb.from("site_settings").upsert(row,{onConflict:"id"});if(error){setNote("settingsStatus","بدلون خوندي نه شو: "+error.message);return}setNote("settingsStatus","بدلونونه خوندي شول.");await loadSiteSettings()});
+async function loadPublicContent(){
+ loadSiteSettings();
+ if(!sb){renderPublicSnapshot();setNote("commentStatus","افلاین حالت: وروستي خوندي شوي عام معلومات ښودل کېږي.");return}
+ const [alerts,media,comments]=await Promise.all([
+  sb.from("weather_alerts").select("id,title,message,severity,target_scope,target_name,created_at,active_from,active_until").eq("is_published",true).order("created_at",{ascending:false}).limit(30),
+  sb.from("weather_media").select("id,title,description,image_path,target_scope,target_name,created_at,active_from,active_until").eq("is_published",true).order("created_at",{ascending:false}).limit(8),
+  sb.from("site_comments").select("id,display_name,message,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(12)
+ ]);
+ if(!alerts.error&&!media.error&&!comments.error)savePublicSnapshot({alerts:alerts.data,media:media.data,comments:comments.data});else{renderPublicSnapshot();setNote("commentStatus","اوس انټرنېټ نشته؛ وروستي خوندي شوي معلومات ښودل کېږي.");}
+ const visibleAlerts=forCurrentArea(alerts.data);
+ const visibleMedia=forCurrentArea(media.data);
+ const alertMarkup=visibleAlerts.map(a=>{const level=tr(a.severity==="danger"?"danger":a.severity==="warning"?"warning":"info");return '<article class="alert-item '+safe(a.severity||"info")+'"><div class="alert-top"><strong>'+safe(a.title)+'</strong><span class="alert-level">'+level+'</span></div><p>'+safe(a.message)+'</p><div class="alert-meta"><span>'+tr("area")+": "+safe(a.target_name||tr("allAfghanistan"))+'</span><span>'+tr("published")+": "+kabulDateTime(a.created_at)+'</span>'+(a.active_until?'<span>'+tr("until")+": "+kabulDateTime(a.active_until)+'</span>':'')+'</div></article>'}).join("");
+ if(!alerts.error){$("topAlerts").innerHTML=alertMarkup;$("topAlerts").classList.toggle("hidden",!alertMarkup)}
+ if(!media.error)$("publicMedia").innerHTML=(visibleMedia.length?visibleMedia.map(m=>{const u=sb.storage.from("weather-media").getPublicUrl(m.image_path).data.publicUrl;return '<article class="media-item"><img loading="lazy" src="'+safe(u)+'" alt="'+safe(m.title)+'"><div><strong>'+safe(m.title)+'</strong><p class="muted">'+safe(m.description||"")+'</p><small class="muted">'+safe(m.target_name||"ټول افغانستان")+'</small></div></article>'}).join(""):'<p class="muted">تر اوسه انځور نه دی خپور شوی.</p>');
+ if(!comments.error)$("publicComments").innerHTML=(comments.data.length?comments.data.map(c=>'<article class="comment-item"><strong>'+safe(c.display_name)+'</strong><div>'+safe(c.message)+'</div></article>').join(""):'<p class="muted">تر اوسه تایید شوی نظر نشته.</p>');
+}
+$("commentForm").addEventListener("submit",async e=>{e.preventDefault();setNote("commentStatus","نظر لېږل کېږي...");const name=$("commentName").value.trim(),message=$("commentMessage").value.trim();const {error}=await sb.from("site_comments").insert({display_name:name,message,status:"pending"});if(error){setNote("commentStatus","نظر ونه لېږل شو. د ډیټابېس تنظیمات وګورئ.");return}$("commentForm").reset();setNote("commentStatus","مننه! نظر دې ترلاسه شو او تر ارزونې وروسته به خپور شي.")});
+async function refreshAdmin(){
+ if(!sb)return;
+ const {data:{user},error:userError}=await sb.auth.getUser(),panel=$("adminPanel");
+ if(userError||!user){panel.classList.remove("authenticated");document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");return}
+ const {data:role,error}=await sb.from("site_admins").select("role").eq("user_id",user.id).maybeSingle();
+ if(error||!role){panel.classList.remove("authenticated");document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");setNote("loginStatus",error?"د مدیر د اجازې لوستل ناکام شول: "+error.message:"دا ایمیل د مدیرانو په لېست کې نشته.");return}
+ panel.classList.add("authenticated");window.currentAdminRole=role.role;document.querySelectorAll(".admin-only").forEach(x=>x.classList.remove("hidden"));$("adminLogin").classList.add("hidden");await loadPending();await loadAdminTools();await loadAdminAlerts();await loadSiteSettingsAdmin();await loadDesignSettingsAdmin();await loadAdminCities();await loadAdminRoads();
+}
+async function loadAdminAlerts(){
+ const {data,error}=await sb.from("weather_alerts").select("id,title,severity,is_published,created_at").order("created_at",{ascending:false}).limit(50);
+ const box=$("adminAlertList");if(!box)return;
+ if(error){box.innerHTML='<p class="muted">د خبرتیاوو لېست نه لوستل کېږي: '+safe(error.message)+'</p>';return}
+ box.innerHTML=data.length?data.map(a=>'<article class="comment-item"><strong>'+safe(a.title)+'</strong><p class="muted">'+(a.is_published?"خپر شوې":"ناخپر شوې")+' · '+safe(a.severity||"info")+'</p><div class="alert-admin-actions"><button class="secondary small-btn" data-alert-hide="'+a.id+'">له خپرېدو بندول</button><button class="small-btn" style="background:#b83232" data-alert-delete="'+a.id+'">حذفول</button></div></article>').join(""):'<p class="muted">ثبت شوې خبرتیا نشته.</p>';
+ box.querySelectorAll("[data-alert-hide]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("دا خبرتیا له عامه پاڼې پټه شي؟"))return;const {error}=await sb.from("weather_alerts").update({is_published:false}).eq("id",b.dataset.alertHide);if(error){alert("بدلون ونه شو: "+error.message);return}await loadAdminAlerts();await loadPublicContent()}));
+ box.querySelectorAll("[data-alert-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("دا خبرتیا د تل لپاره حذف شي؟ دا کار بېرته نه راګرځي."))return;const {error}=await sb.from("weather_alerts").delete().eq("id",b.dataset.alertDelete);if(error){alert("حذف ونه شو. د ډیټابېس DELETE اجازه وګورئ: "+error.message);return}await loadAdminAlerts();await loadPublicContent()}));
+}
+async function loadAdminTools(){
+ const stats=await sb.rpc("get_site_visit_stats");
+ if(stats.error){setNote("statsStatus","احصائیې لا نه دي فعالې؛ د SQL د تنظیم فایل اجرا کړئ.");$("visitsTotal").textContent="—";$("visitsToday").textContent="—";}
+ else{$("visitsTotal").textContent=Number(stats.data?.total_visits||0).toLocaleString();$("visitsToday").textContent=Number(stats.data?.today_visits||0).toLocaleString();setNote("statsStatus","احصائیې تازه شوې.");}
+ const admins=await sb.from("site_admins").select("user_id,role").order("role");
+ if(admins.error){$("managerList").innerHTML='<p class="muted">د مدیرانو لېست نه لوستل کېږي. د مالک اجازه وګورئ.</p>';}
+ else{$("adminCount").textContent=admins.data.length;$("managerList").innerHTML=admins.data.map(a=>'<div class="comment-item"><strong>'+safe(a.role)+'</strong><p dir="ltr">'+safe(a.user_id)+'</p>'+(a.role!=="owner"&&window.currentAdminRole==="owner"?'<button class="secondary small-btn" data-remove-admin="'+safe(a.user_id)+'">د مدیر لاسرسی بند کړه</button>':'')+'</div>').join("");}
+ $("managerList").querySelectorAll("[data-remove-admin]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("د دې کارن د مدیر لاسرسی بند شي؟"))return;const {error}=await sb.from("site_admins").delete().eq("user_id",b.dataset.removeAdmin);setNote("managerStatus",error?"لاس رسی بند نه شو: "+error.message:"د مدیر لاسرسی بند شو.");if(!error)await loadAdminTools()}));
+}
+$("managerForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(window.currentAdminRole!=="owner"){setNote("managerStatus","یوازې مالک مدیران زیاتولای او لرې کولای شي.");return}
+ const uid=$("managerUuid").value.trim(),role=$("managerRole").value;
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uid)){setNote("managerStatus","سم User UUID ولیکئ.");return}
+ const {error}=await sb.from("site_admins").upsert({user_id:uid,role},{onConflict:"user_id"});
+ setNote("managerStatus",error?"مدیر ورزیات نه شو: "+error.message:"مدیر په بریالیتوب ورزیات شو.");
+ if(!error){$("managerForm").reset();await loadAdminTools()}
+});
+async function loadPending(){
+ const [pending,approved,hidden]=await Promise.all([
+  sb.from("site_comments").select("id,display_name,message,created_at").eq("status","pending").order("created_at",{ascending:true}).limit(100),
+  sb.from("site_comments").select("id,display_name,message,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(100),
+  sb.from("site_comments").select("id,display_name,message,created_at").eq("status","rejected").order("created_at",{ascending:false}).limit(100)
+ ]);
+ const render=(rows,error,kind)=>error?'<p class="muted">د تبصرو لوستل ناکام شول: '+safe(error.message)+'</p>':(rows.length?rows.map(c=>'<article class="comment-item"><strong>'+safe(c.display_name)+'</strong><p>'+safe(c.message)+'</p><p class="muted">'+kabulDateTime(c.created_at)+'</p><div class="admin-actions">'+(kind==="pending"?'<button class="small-btn" data-comment="'+c.id+'" data-status="approved">تایید او خپرول</button><button class="secondary small-btn" data-comment="'+c.id+'" data-status="rejected">پټول / رد</button>':kind==="approved"?'<button class="secondary small-btn" data-comment="'+c.id+'" data-status="rejected">پټول</button><button class="secondary small-btn" data-comment-delete="'+c.id+'">تل لپاره حذف</button>':'<button class="small-btn" data-comment="'+c.id+'" data-status="approved">بېرته ښکاره کول</button><button class="secondary small-btn" data-comment-delete="'+c.id+'">تل لپاره حذف</button>')+'</div></article>').join(""):'<p class="muted">'+(kind==="pending"?"د ارزونې لپاره نوې تبصره نشته.":kind==="approved"?"اوس مهال خپره شوې تبصره نشته.":"پټه شوې تبصره نشته.")+'</p>');
+ $("pendingComments").innerHTML=render(pending.data||[],pending.error,"pending");
+ $("approvedComments").innerHTML=render(approved.data||[],approved.error,"approved");
+ $("hiddenComments").innerHTML=render(hidden.data||[],hidden.error,"hidden");
+ document.querySelectorAll("#pendingComments [data-comment],#approvedComments [data-comment],#hiddenComments [data-comment]").forEach(b=>b.addEventListener("click",async()=>{
+  const {error}=await sb.from("site_comments").update({status:b.dataset.status}).eq("id",b.dataset.comment);
+  if(error){alert("د تبصرې حالت بدل نه شو: "+error.message);return}
+  await loadPending();await loadPublicContent();
+ }));
+ document.querySelectorAll("#approvedComments [data-comment-delete],#hiddenComments [data-comment-delete]").forEach(b=>b.addEventListener("click",async()=>{
+  if(!confirm("دا تبصره د تل لپاره حذف شي؟ دا کار بېرته نه راګرځي."))return;
+  const {error}=await sb.from("site_comments").delete().eq("id",b.dataset.commentDelete);
+  if(error){alert("تبصره حذف نه شوه: "+error.message);return}
+  await loadPending();await loadPublicContent();
+ }));
+}
+$("adminLogin").addEventListener("submit",async e=>{
+ e.preventDefault();setNote("loginStatus","د ننوتلو معلومات تاییدېږي...");
+ const {error}=await sb.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+ if(error){setNote("loginStatus","ننوتل ناکام شول: "+error.message);return}
+ await refreshAdmin();
+ if($("adminPanel").classList.contains("authenticated")){$("adminPassword").value="";setNote("loginStatus","");$("adminPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+});
+$("adminLogout").addEventListener("click",async()=>{
+ await sb.auth.signOut();$("adminPanel").classList.remove("authenticated");
+ document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));
+ $("adminLogin").classList.remove("hidden");$("adminPassword").value="";
+});
+$("mediaForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!$("adminPanel").classList.contains("authenticated")){setNote("mediaStatus","لومړی د مدیر په توګه ننوځئ.");return}
+ setNote("mediaStatus","انځور پورته کېږي...");
+ const file=$("mediaFile").files[0];
+ if(!file||!file.type.startsWith("image/")){setNote("mediaStatus","مهرباني وکړئ یو انځور وټاکئ.");return}
+ if(file.size>5*1024*1024){setNote("mediaStatus","انځور باید تر ۵ MB کم وي.");return}
+ const scope=$("mediaScope").value,target=$("mediaTarget").value.trim();
+ if(scope!=="all"&&!target){setNote("mediaStatus","د ټاکل شوي ولایت یا ښار نوم ولیکئ.");return}
+ const path=Date.now()+"-"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+ const up=await sb.storage.from("weather-media").upload(path,file,{upsert:false,contentType:file.type});
+ if(up.error){setNote("mediaStatus","انځور پورته نه شو: "+up.error.message);return}
+ const row={title:$("mediaTitle").value.trim(),description:$("mediaDescription").value.trim(),image_path:path,target_scope:scope,target_name:scope==="all"?null:target,active_from:iso($("mediaFrom").value),active_until:iso($("mediaUntil").value),is_published:true};
+ const {error}=await sb.from("weather_media").insert(row);
+ if(error){await sb.storage.from("weather-media").remove([path]);setNote("mediaStatus","د انځور معلومات ثبت نه شول: "+error.message);return}
+ $("mediaForm").reset();await loadPublicContent();setNote("mediaStatus","انځور په بریالیتوب ثبت او خپور شو.");
+});
+$("alertForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!$("adminPanel").classList.contains("authenticated")){setNote("alertStatus","لومړی د مدیر په توګه ننوځئ.");return}
+ const scope=$("alertScope").value,target=$("alertTarget").value.trim(),from=$("alertFrom").value,until=$("alertUntil").value;
+ if(scope!=="all"&&!target){setNote("alertStatus","د ټاکل شوي ولایت یا ښار نوم ولیکئ.");$("alertTarget").focus();return}
+ if(from&&until&&new Date(until).getTime()<=new Date(from).getTime()){setNote("alertStatus","د پای نېټه او وخت باید د پیل له وخت څخه وروسته وي.");$( "alertUntil").focus();return}
+ setNote("alertStatus","خبرتیا ډیټابېس ته لېږل کېږي...");
+ const row={title:$("alertTitle").value.trim(),message:$("alertMessage").value.trim(),severity:$("alertSeverity").value,target_scope:scope,target_name:scope==="all"?null:target,active_from:iso(from),active_until:iso(until),is_published:true};
+ const {error}=await sb.from("weather_alerts").insert(row);
+ if(error){setNote("alertStatus","خبرتیا ثبت نه شوه ("+(error.code||"DB")+"): "+error.message);return}
+ $("alertForm").reset();await loadPublicContent();await loadAdminAlerts();setNote("alertStatus","خبرتیا ثبت او خپره شوه؛ که د نېټې له مخې فعاله وي، د پاڼې په سر کې ښکاري.");
+});
+let weatherTapCount=0,weatherTapTimer=null;
+async function toggleAdminPanel(){
+ const panel=$("adminPanel"),open=!panel.classList.contains("admin-mode");
+ if(open){
+  panel.classList.add("admin-mode");if(location.hash!=="#admin")history.replaceState(null,"",location.pathname+location.search+"#admin");
+  panel.scrollIntoView({behavior:"smooth",block:"start"});$("adminEmail").focus({preventScroll:true});
+ }else{
+  panel.classList.remove("admin-mode","authenticated");history.replaceState(null,"",location.pathname+location.search);
+  if(sb)await sb.auth.signOut();$("adminPassword").value="";
+  document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+}
+function countWeatherTap(){
+ weatherTapCount++;clearTimeout(weatherTapTimer);
+ if(weatherTapCount>=3){weatherTapCount=0;toggleAdminPanel()}
+ else weatherTapTimer=setTimeout(()=>{weatherTapCount=0},2500);
+}
+$("adminWeatherTrigger").addEventListener("click",countWeatherTap);
+document.querySelector(".hero").addEventListener("click",countWeatherTap);
+
+$("adminWeatherTrigger").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();countWeatherTap()}});
+ document.querySelector(".hero").setAttribute("role","button");document.querySelector(".hero").setAttribute("aria-label","د اډمین پینل لپاره درې ځله کلیک");
+
+function syncAdminVisibility(){const panel=$("adminPanel");if(panel){const open=location.hash==="#admin";panel.classList.toggle("admin-mode",open);if(!open)panel.classList.remove("authenticated")}}
+window.addEventListener("hashchange",syncAdminVisibility);syncAdminVisibility();
+
+let visitorChannel=null;
+function visitorToast(title,message){
+ const box=$("visitorToast");if(!box)return;
+ box.innerHTML='<strong>'+safe(title)+'</strong>'+safe(message||"نوې خبرتیا خپره شوه.");
+ box.classList.remove("hidden");clearTimeout(window.visitorToastTimer);
+ window.visitorToastTimer=setTimeout(()=>box.classList.add("hidden"),60000);
+}
+$("enableVisitorNotifications").addEventListener("click",async()=>{
+ if(!("Notification" in window)){visitorToast("خبرتیاوې","دا براوزر د خبرتیاوو ملاتړ نه کوي.");return}
+ const permission=await Notification.requestPermission();
+ if(permission==="granted"){visitorToast("خبرتیاوې فعالې شوې","د نوو خپرونو پر مهال به خبر درکړل شي.");}
+ else visitorToast("اجازه بنده ده","د براوزر له تنظیماتو څخه خبرتیاوې اجازه کړه.");
+});
+function subscribeVisitorUpdates(){
+ if(!sb||visitorChannel)return;
+ visitorChannel=sb.channel("public-weather-publishing")
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"weather_alerts"},payload=>{
+   const a=payload.new||{};if(a.is_published!==true)return;
+   visitorToast("نوې هوايي خبرتیا: "+(a.title||""),a.message||"");
+   loadPublicContent();
+ })
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"weather_media"},payload=>{
+   const m=payload.new||{};if(m.is_published!==true)return;
+   visitorToast("نوی انځور/راپور: "+(m.title||""),m.description||"نوی راپور خپور شو.");
+   loadPublicContent();
+ }).subscribe();
+}
+
+async function recordVisit(){
+ if(!sb)return;
+ const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kabul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const key="afghanWeatherVisitRecorded:"+day;
+ try{if(sessionStorage.getItem(key)==="1")return}catch(e){}
+ const {error}=await sb.rpc("record_site_visit");
+ if(error){console.warn("د لیدنې ثبت ناکام شو:",error.message);return}
+ try{sessionStorage.setItem(key,"1")}catch(e){}
+}
+setText("year",new Date().getFullYear());applyLanguage();let savedCity=null;try{savedCity=JSON.parse(localStorage.getItem("afghanWeatherSelectedCity")||"null")}catch{}if(savedCity&&Number.isFinite(savedCity.lat)&&Number.isFinite(savedCity.lon)&&savedCity.name){activeLocation=savedCity;load(savedCity.lat,savedCity.lon,savedCity.name)}else{load(cities["کابل"][0],cities["کابل"][1],"کابل، افغانستان")}
+if(sb){recordVisit();loadDesignSettings();refreshAdmin();subscribeVisitorUpdates();sb.auth.onAuthStateChange(()=>setTimeout(refreshAdmin,0))}
+</script>
+</body></html>
