@@ -1,0 +1,108 @@
+name: Afghan Weather joint health check
+
+on:
+  schedule:
+    # Four checks daily: 07:30, 11:30, 15:30 and 19:30 Asia/Kabul.
+    # GitHub may delay scheduled starts during high load.
+    - cron: "0 3,7,11,15 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/health-monitor.yml"
+      - "index.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: afghan-weather-health
+  cancel-in-progress: true
+
+jobs:
+  health:
+    name: Check both GitHub repos and Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout primary website repository
+        uses: actions/checkout@v4
+
+      - name: Validate website files and key features
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s index.html
+          test -s manifest.webmanifest
+          test -s sw.js
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          required = {
+              "Pashto RTL document": '<html lang="ps" dir="rtl">',
+              "weather information guide": 'id="weatherGuide"',
+              "weather guide button": 'id="guideToggle"',
+              "visitor comments": 'site_comments',
+              "daily visit tracking": 'record_site_visit',
+              "Supabase client": 'createClient',
+          }
+          missing = [name for name, token in required.items() if token not in html]
+          if missing:
+              raise SystemExit("Missing website features: " + ", ".join(missing))
+          match = re.search(r'const SUPABASE_URL="(https://[^"]+)"', html)
+          key = re.search(r'const SUPABASE_ANON_KEY="([^"]+)"', html)
+          if not match or not key:
+              raise SystemExit("Supabase public connection settings not found in website.")
+          Path("/tmp/supabase-url").write_text(match.group(1), encoding="utf-8")
+          Path("/tmp/supabase-public-key").write_text(key.group(1), encoding="utf-8")
+          print("Website files and required UI/database hooks are present.")
+          PY
+
+      - name: Check both GitHub repositories
+        shell: bash
+        run: |
+          set -euo pipefail
+          for repo in woolasyar10/afghan-weather woolasyar10/afghan-weather.github.io; do
+            echo "Checking $repo"
+            curl --fail --silent --show-error --retry 3 \
+              "https://api.github.com/repos/$repo" -o /tmp/repo.json
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          repo = json.loads(Path("/tmp/repo.json").read_text())
+          if repo.get("archived") or repo.get("default_branch") != "main":
+              raise SystemExit("Repository archived or default branch changed.")
+          print("Repository reachable; default branch:", repo["default_branch"])
+          PY
+            curl --fail --silent --show-error --retry 3 \
+              "https://api.github.com/repos/$repo/contents/index.html?ref=main" -o /tmp/index.json
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          item = json.loads(Path("/tmp/index.json").read_text())
+          if item.get("type") != "file" or not item.get("sha"):
+              raise SystemExit("index.html missing or unreadable.")
+          print("index.html exists; blob:", item["sha"][:12])
+          PY
+          done
+
+      - name: Check Supabase Auth and database API
+        shell: bash
+        run: |
+          set -euo pipefail
+          SUPABASE_URL="$(cat /tmp/supabase-url)"
+          SUPABASE_KEY="$(cat /tmp/supabase-public-key)"
+          curl --fail --silent --show-error --retry 3 \
+            "$SUPABASE_URL/auth/v1/health" -o /tmp/supabase-auth-health.json
+          echo "Supabase Auth health endpoint responded successfully."
+          curl --fail --silent --show-error --retry 3 \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            "$SUPABASE_URL/rest/v1/site_settings?select=id&limit=1" \
+            -o /tmp/supabase-db-check.json
+          echo "Supabase REST/database read check succeeded (only the public settings row ID was requested)."
+
+      - name: Record completion
+        run: echo "Joint read-only health checks completed successfully."
