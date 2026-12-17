@@ -56,7 +56,7 @@ select,input{background:#fff;color:#19334a;border:1px solid #d8e2eb;border-radiu
 .warning .alert-level{background:#ffedc2;color:#865700}.danger .alert-level{background:#ffdada;color:#a32626}
 .alert-item p{margin:8px 0;color:#29465c;white-space:pre-wrap}
 .alert-meta{display:flex;gap:12px;flex-wrap:wrap;color:#6c8091;font-size:11px}
-.admin-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.admin-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .admin-stat{padding:15px;border-radius:13px;background:#f2f8fb;border:1px solid #dfebf1}
 .admin-stat strong{display:block;font-size:27px;color:#0d6b89}.admin-stat span{font-size:14px;font-weight:600;color:#29475b}.admin-box h3{color:#163b56;opacity:1}
 @media(max-width:520px){.admin-stat-grid{grid-template-columns:1fr}}
@@ -434,7 +434,7 @@ body.night-theme .guide-close{background:#24465d;color:#e8f1f7}
   <div class="admin-grid">
     <div class="admin-box admin-secure" style="grid-column:1/-1">
       <h3>د وېبپاڼې احصائیې</h3>
-      <div class="admin-stat-grid"><div class="admin-stat"><strong id="visitsToday">—</strong><span>د نن ورځې لیدنې</span></div><div class="admin-stat"><strong id="visitsYesterday">—</strong><span>د پرون ورځې لیدنې</span></div><div class="admin-stat"><strong id="adminCount">—</strong><span>ثبت شوي مدیران</span></div></div>
+      <div class="admin-stat-grid"><div class="admin-stat"><strong id="visitsTotal">—</strong><span>ټولې ثبت شوې لیدنې</span></div><div class="admin-stat"><strong id="visitsToday">—</strong><span>د نن ورځې لیدنې</span></div><div class="admin-stat"><strong id="visitsYesterday">—</strong><span>د پرون ورځې لیدنې</span></div><div class="admin-stat"><strong id="adminCount">—</strong><span>ثبت شوي مدیران</span></div></div>
       <p id="statsStatus" class="status-note"></p>
     </div>
     <div class="admin-box admin-secure" style="grid-column:1/-1">
@@ -795,7 +795,7 @@ async function loadAdminTools(){
  const stats=await sb.rpc("get_site_visit_stats_v2");
  const statRow=Array.isArray(stats.data)?stats.data[0]:stats.data;
  if(stats.error){setNote("statsStatus","احصائیې ونه لوستل شوې: "+stats.error.message);$("visitsToday").textContent="—";$("visitsYesterday").textContent="—";}
- else{$("visitsToday").textContent=Number(statRow?.today_visits??0).toLocaleString();$("visitsYesterday").textContent=Number(statRow?.yesterday_visits??0).toLocaleString();setNote("statsStatus","احصائیې تازه شوې.");}
+ else{$("visitsTotal").textContent=Number(statRow?.total_visits??0).toLocaleString();$("visitsToday").textContent=Number(statRow?.today_visits??0).toLocaleString();$("visitsYesterday").textContent=Number(statRow?.yesterday_visits??0).toLocaleString();setNote("statsStatus","احصائیې تازه شوې.");}
  const admins=await sb.from("site_admins").select("user_id,role").order("role");
  if(admins.error){$("managerList").innerHTML='<p class="muted">د مدیرانو لېست نه لوستل کېږي. د مالک اجازه وګورئ.</p>';}
  else{$("adminCount").textContent=admins.data.length;$("managerList").innerHTML=admins.data.map(a=>'<div class="comment-item"><strong>'+safe(a.role)+'</strong><p dir="ltr">'+safe(a.user_id)+'</p>'+(a.role!=="owner"&&window.currentAdminRole==="owner"?'<button class="secondary small-btn" data-remove-admin="'+safe(a.user_id)+'">د مدیر لاسرسی بند کړه</button>':'')+'</div>').join("");}
