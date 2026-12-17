@@ -218,7 +218,7 @@ body.night-theme .comment-item .muted{color:#c2cfdd!important}
 }
 .overview-card strong{width:100%;text-align:center;line-height:1.45}
 .current-place-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.favorite-current{padding:7px 11px;font-size:12px;min-height:36px}.favorite-current[aria-pressed="true"]{background:#fff4d9;border-color:#e7c36a;color:#8a5b00}
-.favorite-head{margin-top:16px}.favorites-overview:empty{display:none}.favorites-overview .overview-card{position:relative}.favorite-star{position:absolute;top:5px;inset-inline-end:5px;padding:2px 7px;min-width:28px;min-height:27px;background:#fff4d9;color:#9b6800;border:1px solid #f0d99a;box-shadow:none;font-size:16px;line-height:1}.favorites-empty{padding:10px 14px;color:var(--muted);font-size:13px;background:#fff;border:1px dashed var(--line);border-radius:12px}
+.favorite-head{margin-top:16px}.favorites-overview:empty{display:none}.favorites-overview .overview-card{position:relative}.favorite-open{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;height:100%;min-height:80px;padding:8px 5px;background:transparent;border:0;border-radius:0;color:inherit;box-shadow:none}.favorite-open strong{font-size:14px}.favorite-open small{font-size:11px;color:var(--muted)}.favorite-star{position:absolute;top:5px;inset-inline-end:5px;padding:2px 7px;min-width:28px;min-height:27px;background:#fff4d9;color:#9b6800;border:1px solid #f0d99a;box-shadow:none;font-size:16px;line-height:1}.favorites-empty{padding:10px 14px;color:var(--muted);font-size:13px;background:#fff;border:1px dashed var(--line);border-radius:12px}
 body.night-theme .favorites-empty{background:#17263a;border-color:#40566e;color:#c5d5e4}
 
 @media(max-width:760px){
@@ -607,7 +607,6 @@ async function loadOverview(){
    const condition=dayNightWx(current.weather_code,current.is_day);
    button.innerHTML='<strong>'+safe(displayName)+'</strong><div class="ico">'+(entries[index][2]?safe(entries[index][2]):condition[0])+'</div><strong>'+tempText(current.temperature_2m)+'</strong><small>'+tr(condition[1])+'</small>';
   }
-  const star=document.createElement("button");star.type="button";star.className="favorite-star";star.textContent=isFavoriteLocation({lat:coordinates[0],lon:coordinates[1]})?"★":"☆";star.setAttribute("aria-label",tr(isFavoriteLocation({lat:coordinates[0],lon:coordinates[1]})?"favoriteRemove":"favoriteAdd"));star.addEventListener("click",event=>{event.stopPropagation();const loc={lat:coordinates[0],lon:coordinates[1],name:name.includes(",")?name:name+", افغانستان"};toggleFavoriteLocation(loc);star.textContent=isFavoriteLocation(loc)?"★":"☆"});button.appendChild(star);
   button.addEventListener("click",()=>load(coordinates[0],coordinates[1],name.includes(",")?name:name+", افغانستان"));
   button.dataset.city=name;
   if(!box.querySelector('.overview-card[data-city="'+name+'"]'))box.appendChild(button);
@@ -621,11 +620,11 @@ function renderFavoriteCities(){
  const items=getFavoriteCities();
  if(!items.length){const empty=document.createElement("div");empty.className="favorites-empty";empty.textContent=tr("favoritesEmpty");box.appendChild(empty)}
  items.forEach(item=>{
-  const b=document.createElement("button");b.type="button";b.className="overview-card";b.dataset.favoriteCity="true";
-  const parts=item.name.split(",");b.innerHTML='<strong>'+safe(localizedPlaceName(parts[0]))+'</strong><div class="ico">⭐</div><small>'+safe(parts.slice(1).join(", ").trim())+'</small>';
-  b.addEventListener("click",()=>load(Number(item.lat),Number(item.lon),item.name));
-  const remove=document.createElement("button");remove.type="button";remove.className="favorite-star";remove.textContent="×";remove.setAttribute("aria-label",tr("favoriteRemove"));remove.addEventListener("click",e=>{e.stopPropagation();saveFavoriteCities(getFavoriteCities().filter(x=>!(Math.abs(Number(x.lat)-Number(item.lat))<0.0001&&Math.abs(Number(x.lon)-Number(item.lon))<0.0001)));renderFavoriteCities();updateCurrentFavoriteButton()});
-  b.appendChild(remove);box.appendChild(b);
+  const card=document.createElement("div");card.className="overview-card favorite-card";card.dataset.favoriteCity="true";
+  const parts=item.name.split(","),open=document.createElement("button");open.type="button";open.className="favorite-open";open.innerHTML='<strong>'+safe(localizedPlaceName(parts[0]))+'</strong><div class="ico">⭐</div><small>'+safe(parts.slice(1).join(", ").trim())+'</small>';
+  open.addEventListener("click",()=>load(Number(item.lat),Number(item.lon),item.name));
+  const remove=document.createElement("button");remove.type="button";remove.className="favorite-star";remove.textContent="×";remove.setAttribute("aria-label",tr("favoriteRemove"));remove.addEventListener("click",()=>{saveFavoriteCities(getFavoriteCities().filter(x=>!(Math.abs(Number(x.lat)-Number(item.lat))<0.0001&&Math.abs(Number(x.lon)-Number(item.lon))<0.0001)));renderFavoriteCities();updateCurrentFavoriteButton()});
+  card.appendChild(open);card.appendChild(remove);box.appendChild(card);
  });
  updateCurrentFavoriteButton();
 }
