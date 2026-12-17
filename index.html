@@ -455,10 +455,10 @@ body.night-theme .guide-close{background:#24465d;color:#e8f1f7}
     </div>
     <div class="admin-box admin-secure" style="grid-column:1/-1">
       <h3>د ښارونو مدیریت</h3>
-      <p class="muted">ښارونه ورزیات، پټ یا بېرته ښکاره کړئ. مختصات د نقشې له مخې ولیکئ.</p>
+      <p class="muted">د افغانستان او نړۍ ښارونه ورزیات کړئ. د ښار ترڅنګ هېواد هم ولیکئ؛ مختصات د نقشې له مخې ثبتېږي.</p>
       <form id="weatherCityForm">
         <div class="inline-fields">
-          <div class="field"><label for="cityName">د ښار نوم</label><input id="cityName" maxlength="80" required></div>
+          <div class="field"><label for="cityName">د ښار نوم</label><input id="cityName" maxlength="80" required placeholder="لکه لندن، دوبۍ، کابل"></div><div class="field"><label for="cityCountry">هېواد</label><input id="cityCountry" maxlength="80" required placeholder="لکه افغانستان، امارات، بریتانیا"></div>
           <div class="field"><label for="cityIcon">نښه/ایموجي</label><input id="cityIcon" maxlength="12" value="🌤️"></div>
         </div>
         <div class="inline-fields">
@@ -566,8 +566,10 @@ async function loadOverview(){
  if(sb){
   try{
    const {data,error}=await sb.from("weather_cities").select("name,latitude,longitude,icon").eq("is_visible",true).order("sort_order").order("name");
-   if(!error&&Array.isArray(data)&&data.length){
-    entries=data.map(c=>[c.name,[Number(c.latitude),Number(c.longitude)],c.icon||"🌤️"]).filter(x=>Number.isFinite(x[1][0])&&Number.isFinite(x[1][1]));
+   if(!error&&Array.isArray(data)){
+    const merged=new Map(entries.map(x=>[x[0],x]));
+    data.forEach(c=>{const item=[c.name,[Number(c.latitude),Number(c.longitude)],c.icon||"🌤️"];if(Number.isFinite(item[1][0])&&Number.isFinite(item[1][1]))merged.set(c.name,item)});
+    entries=Array.from(merged.values());
    }
   }catch(error){console.warn("Managed city list unavailable; using built-in city list",error)}
  }
@@ -601,7 +603,7 @@ async function loadOverview(){
    const condition=dayNightWx(current.weather_code,current.is_day);
    button.innerHTML='<strong>'+safe(displayName)+'</strong><div class="ico">'+(entries[index][2]?safe(entries[index][2]):condition[0])+'</div><strong>'+tempText(current.temperature_2m)+'</strong><small>'+tr(condition[1])+'</small>';
   }
-  button.addEventListener("click",()=>load(coordinates[0],coordinates[1],name+", افغانستان"));
+  button.addEventListener("click",()=>load(coordinates[0],coordinates[1],name.includes(",")?name:name+", افغانستان"));
   button.dataset.city=name;
   if(!box.querySelector('.overview-card[data-city="'+name+'"]'))box.appendChild(button);
  });
@@ -726,7 +728,7 @@ async function loadAdminCities(){
  box.querySelectorAll("[data-city-toggle]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await sb.from("weather_cities").update({is_visible:b.dataset.visible==="true",updated_at:new Date().toISOString()}).eq("id",b.dataset.cityToggle);if(error){setNote("cityStatus","بدلون ناکام شو: "+error.message);return}await loadAdminCities()}));
  box.querySelectorAll("[data-city-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("دا ښار حذف شي؟"))return;const {error}=await sb.from("weather_cities").delete().eq("id",b.dataset.cityDelete);if(error){setNote("cityStatus","حذف ناکام شو: "+error.message);return}await loadAdminCities()}));
 }
-$("weatherCityForm").addEventListener("submit",async e=>{e.preventDefault();if(!document.getElementById("adminPanel").classList.contains("authenticated"))return;const row={name:$("cityName").value.trim(),icon:$("cityIcon").value.trim()||"🌤️",latitude:Number($("cityLatitude").value),longitude:Number($("cityLongitude").value)};const {error}=await sb.from("weather_cities").insert(row);if(error){setNote("cityStatus","ښار ثبت نه شو: "+error.message);return}$("weatherCityForm").reset();$("cityIcon").value="🌤️";setNote("cityStatus","ښار ثبت شو.");await loadAdminCities()});
+$("weatherCityForm").addEventListener("submit",async e=>{e.preventDefault();if(!document.getElementById("adminPanel").classList.contains("authenticated"))return;const cityName=$("cityName").value.trim(),country=$("cityCountry").value.trim();const row={name:cityName+", "+country,icon:$("cityIcon").value.trim()||"🌤️",latitude:Number($("cityLatitude").value),longitude:Number($("cityLongitude").value)};const {error}=await sb.from("weather_cities").insert(row);if(error){setNote("cityStatus","ښار ثبت نه شو: "+error.message);return}$("weatherCityForm").reset();$("cityIcon").value="🌤️";setNote("cityStatus","ښار ثبت شو.");await loadAdminCities()});
 async function loadAdminRoads(){
  const box=$("adminRoadList");if(!box)return;
  const {data,error}=await sb.from("road_conditions").select("id,road_name,status,cause,details,source,is_published,updated_at").order("updated_at",{ascending:false}).limit(100);
