@@ -103,6 +103,7 @@ jobs:
           SUPABASE_URL="$(cat /tmp/supabase-url)"
           SUPABASE_KEY="$(cat /tmp/supabase-public-key)"
           curl --fail --silent --show-error --retry 3 \
+            -H "apikey: $SUPABASE_KEY" \
             "$SUPABASE_URL/auth/v1/health" -o /tmp/supabase-auth-health.json
           echo "Supabase Auth health endpoint responded successfully."
           curl --fail --silent --show-error --retry 3 \
