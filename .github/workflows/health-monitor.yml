@@ -66,7 +66,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for repo in woolasyar10/afghan-weather woolasyar10/afghan-weather.github.io; do
+          # The legacy duplicate repository was retired; monitor only the canonical site repository.
+          for repo in woolasyar10/afghan-weather; do
             echo "Checking $repo"
             curl --fail --silent --show-error --retry 3 \
               -H "Authorization: Bearer $GH_TOKEN" \
