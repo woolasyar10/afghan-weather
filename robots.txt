@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://woolasyar10.github.io/afghan-weather/sitemap.xml
