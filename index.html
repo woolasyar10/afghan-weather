@@ -404,6 +404,28 @@ button.secondary{color:#24465e}
 .search input{min-width:0;flex:1 1 230px;width:100%;font-size:15px;}
 #globalWeatherMap{min-height:320px;border-radius:16px;overflow:hidden;}
 @media(max-width:600px){.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.search input{grid-column:1/-1;min-height:50px}.search #find{min-height:48px}.global-map-panel{overflow:hidden}#globalWeatherMap{min-height:280px}}
+
+/* One-line responsive header controls with day/night colors */
+.top{align-items:center;flex-wrap:nowrap;gap:12px}
+.brand{flex:0 0 auto}
+.actions{display:flex;flex:1 1 auto;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:7px;min-width:0}
+.actions>*{flex:0 0 auto;white-space:nowrap;min-height:44px;padding:9px 12px;font-size:13px}
+body:not(.night-theme) .actions button.secondary{background:#fff;color:#24465e;border-color:#d5e4eb}
+body.night-theme .top{border-color:#31465e}
+body.night-theme .actions button.secondary{background:#1b2d43;color:#e7f1fb;border-color:#405872}
+body.night-theme .actions button:not(.secondary){background:#159fbe;color:#fff;border-color:#159fbe}
+@media(max-width:760px){
+ .top{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding-bottom:14px}
+ .brand{width:100%;text-align:right}
+ .actions{width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:2px 0 8px;gap:7px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ .actions>*{flex:0 0 auto;width:auto;min-width:max-content;min-height:43px;padding:8px 12px;font-size:12px;white-space:nowrap}
+ .actions .small-btn{min-width:44px;padding:8px 11px}
+}
+@media(max-width:390px){
+ .actions{display:flex;flex-wrap:nowrap;overflow-x:auto}
+ .actions>*{flex:0 0 auto;width:auto;min-width:max-content;height:43px;min-height:43px;padding:8px 11px}
+}
+
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
