@@ -399,6 +399,11 @@ button.secondary{color:#24465e}
  .actions>*{font-size:12px;padding:9px 6px}
 }
 
+
+/* Search and map usability improvements */
+.search input{min-width:0;flex:1 1 230px;width:100%;font-size:15px;}
+#globalWeatherMap{min-height:320px;border-radius:16px;overflow:hidden;}
+@media(max-width:600px){.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.search input{grid-column:1/-1;min-height:50px}.search #find{min-height:48px}.global-map-panel{overflow:hidden}#globalWeatherMap{min-height:280px}}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
@@ -594,7 +599,7 @@ en:{favoriteAdd:"Add to favorite cities",favoriteRemove:"Remove from favorites",
 let lang="ps",tempUnit=(()=>{try{return localStorage.getItem("afghanWeatherTempUnit")==="F"?"F":"C"}catch{return "C"}})(),activeLocation={lat:cities["خوست"][0],lon:cities["خوست"][1],name:"خوست، افغانستان"},weatherData=null,selectedDay=0,overviewStarted=false;
 const tr=k=>T[lang][k]??k,fmt=(v,u="",d=0)=>v==null?tr("nochance"):new Intl.NumberFormat(lang==="ps"?"ps-AF-u-nu-arabext":lang==="fa"?"fa-IR":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d}).format(Number(v))+u;
 function localDate(v,opts={}){if(!v)return "—";const raw=String(v),match=raw.match(/^(\d{4})-(\d{2})-(\d{2})/);const d=match?new Date(Date.UTC(+match[1],+match[2]-1,+match[3],12)):new Date(v);if(lang==="ps"){const months=["جنوري","فبروري","مارچ","اپرېل","مې","جون","جولای","اګست","سپټمبر","اکټوبر","نومبر","دسمبر"];const digits=n=>String(n).replace(/\d/g,x=>"۰۱۲۳۴۵۶۷۸۹"[Number(x)]);const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Kabul",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(d);const get=k=>Number(parts.find(x=>x.type===k)?.value||0);const y=get("year"),m=get("month"),day=get("day");return Object.keys(opts).length?digits(day)+" "+months[m-1]+" "+digits(y):digits(day)+"-"+digits(m)+"-"+digits(y)}if(lang==="fa")return new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Kabul",year:"numeric",month:Object.keys(opts).length?"long":"2-digit",day:"2-digit"}).format(d);return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kabul",...(Object.keys(opts).length?opts:{year:"numeric",month:"2-digit",day:"2-digit"})}).format(d)}
-function localTime(v){if(!v)return "—";const d=new Date(v.length===16?v+":00":v);return new Intl.DateTimeFormat(lang==="ps"?"ps-AF-u-nu-arabext":lang==="fa"?"fa-IR":"en-US",{timeZone:"Asia/Kabul",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d)}
+function localTime(v){if(!v)return "—";const raw=String(v);const d=/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$/.test(raw)?new Date(raw+":00+04:30"):new Date(raw);return new Intl.DateTimeFormat(lang==="ps"?"ps-AF-u-nu-arabext":lang==="fa"?"fa-IR":"en-US",{timeZone:"Asia/Kabul",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d)}
 function tempText(v){if(v==null||!Number.isFinite(Number(v)))return tr("nochance");const n=tempUnit==="F"?(Number(v)*9/5+32):Number(v);return fmt(Math.round(n),"°"+tempUnit)}
 function updateUnitButton(){const b=document.getElementById("unit-toggle");if(b){b.textContent="°"+tempUnit;b.setAttribute("aria-label",tempUnit==="C"?"Switch temperature to Fahrenheit":"Switch temperature to Celsius")}}
 function ageLabel(ms){const m=Math.max(0,Math.floor(ms/60000));if(m<1)return lang==="en"?"just now":lang==="fa"?"همین حالا":"همدا اوس";const n=m<60?m:Math.floor(m/60),unit=m<60?(lang==="en"?"minutes":lang==="fa"?"دقیقه":"دقیقې"):(lang==="en"?"hours":lang==="fa"?"ساعت":"ساعته");return fmt(n)+" "+unit+" "+tr("ago")}
@@ -1056,7 +1061,7 @@ let globalWeatherMap=null,globalWeatherMarkers=[];
 function globalMapText(id,key){const el=document.getElementById(id);if(el)el.textContent=tr(key)}
 function initGlobalWeatherMap(){
  const host=document.getElementById("globalWeatherMap");if(!host||typeof L==="undefined")return;
- if(!globalWeatherMap){globalWeatherMap=L.map(host,{worldCopyJump:true,scrollWheelZoom:false}).setView([24,15],2);
+ if(!globalWeatherMap){globalWeatherMap=L.map(host,{worldCopyJump:true,scrollWheelZoom:false}).setView([34.5,67.5],4);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:10,attribution:"© OpenStreetMap"}).addTo(globalWeatherMap);}
  setTimeout(()=>globalWeatherMap.invalidateSize(),150);
  refreshGlobalWeatherMap();
