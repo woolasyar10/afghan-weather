@@ -470,9 +470,26 @@ header.top .actions>*:active{transform:scale(.97)}
  header.top .actions{justify-content:flex-end!important}
 }
 
+
+/* User-controlled light/dark appearance */
+body,body .panel,body .contact,body .overview-card,body .daycard,body .hour,body .detail,body .notice,body .quick-cities button,body select,body input,body .section-head h2,body .panel h3,body .contact h3{transition:background .2s ease,color .2s ease,border-color .2s ease}
+body.dark-mode{--ink:#e7f0f8;--muted:#b0c4de;--line:#31465e;background:linear-gradient(145deg,#0b1b2b,#10263a 55%,#132d43);color:#e7f0f8}
+body.dark-mode .brand,body.dark-mode .section-head h2,body.dark-mode .panel h3,body.dark-mode .contact h3,body.dark-mode .detail strong,body.dark-mode .hour b{color:#f3f8ff!important}
+body.dark-mode .brand small,body.dark-mode .quick-title,body.dark-mode .section-head p,body.dark-mode .panel-sub,body.dark-mode .muted,body.dark-mode .contact p,body.dark-mode .footer{color:#b0c4de!important}
+body.dark-mode .panel,body.dark-mode .contact,body.dark-mode .overview-card,body.dark-mode .daycard,body.dark-mode .hour{background:linear-gradient(145deg,#172d43,#102338)!important;border-color:#36516b!important;color:#edf5fc!important}
+body.dark-mode .detail{background:#1b344b!important;border-color:#3b5871!important}
+body.dark-mode .detail span,body.dark-mode .daycard small,body.dark-mode .hour small{color:#b0c4de!important}
+body.dark-mode .notice{background:#1b344b!important;border-color:#3b5871!important;color:#d5e5f3!important}
+body.dark-mode select,body.dark-mode input{background:#142a40!important;color:#f0f7ff!important;border-color:#45617b!important}
+body.dark-mode .quick-cities button,body.dark-mode button.secondary{background:#1b344b!important;color:#eff7ff!important;border-color:#45617b!important}
+body.dark-mode .quick-cities button.active{background:#075b79!important;color:#fff!important;border-color:#27a9c7!important}
+body.dark-mode .contact a{color:#67d4ee!important}
+body.dark-mode .actions #theme-toggle{background:#087f9f!important;color:#fff!important;border-color:#32b6d2!important}
+#theme-toggle{min-width:44px}
+
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
-<header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
+<header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
 <section class="guide-overlay" id="weatherGuide" aria-hidden="true">
  <div class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
   <div class="guide-heading"><h2 id="guideTitle">د هوا د معلوماتو لارښود</h2><button type="button" class="guide-close" id="guideClose" aria-label="بندول">×</button></div>
@@ -1173,4 +1190,13 @@ line("user",question);qel.value="";status.textContent=a[4];btn.disabled=true;
 const c=weatherData.current,d=weatherData.daily,h=weatherData.hourly,w={city:String(activeLocation.name||"").slice(0,100),language:lang,temperature_c:c.temperature_2m,feels_like_c:c.apparent_temperature,humidity_percent:c.relative_humidity_2m,wind_kmh:c.wind_speed_10m,wind_gust_kmh:c.wind_gusts_10m,weather_code:c.weather_code,is_day:c.is_day,snowfall_cm:c.snowfall,timestamp:c.time,today_high_c:d?.temperature_2m_max?.[0],today_low_c:d?.temperature_2m_min?.[0],precipitation_chance_percent:d?.precipitation_probability_max?.[0],daily_forecast:(d?.time||[]).slice(0,10).map((date,i)=>({date,weather_code:d.weather_code?.[i],condition:tr(wx(d.weather_code?.[i])[1]),temperature_max_c:d.temperature_2m_max?.[i],temperature_min_c:d.temperature_2m_min?.[i],precipitation_probability_percent:d.precipitation_probability_max?.[i],snowfall_cm:d.snowfall_sum?.[i],wind_max_kmh:d.wind_speed_10m_max?.[i],wind_gust_max_kmh:d.wind_gusts_10m_max?.[i],sunrise:d.sunrise?.[i],sunset:d.sunset?.[i]})),hourly_forecast:(()=>{const now=String(c.time||"");let start=(h?.time||[]).findIndex(t=>t>=now);if(start<0)start=0;return (h?.time||[]).slice(start,start+12).map((time,j)=>{const i=start+j;return {time,temperature_c:h.temperature_2m?.[i],weather_code:h.weather_code?.[i],condition:tr(wx(h.weather_code?.[i])[1]),precipitation_probability_percent:h.precipitation_probability?.[i],wind_kmh:h.wind_speed_10m?.[i],snowfall_cm:h.snowfall?.[i]}})})()};
 try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,weather:w})});if(!r.ok)throw Error("request");const data=await r.json();if(!data.answer)throw Error("empty");line("assistant",data.answer);status.textContent=""}catch{status.textContent=a[5]}finally{btn.disabled=false}});
 })();</script>
+
+<script>
+(()=>{const key="afghanWeatherTheme";const btn=document.getElementById("theme-toggle");if(!btn)return;
+const setTheme=mode=>{document.body.classList.toggle("dark-mode",mode==="dark");btn.textContent=mode==="dark"?"☀️":"🌙";btn.setAttribute("aria-label",mode==="dark"?"روښانه حالت فعالول":"تیاره حالت فعالول");btn.title=mode==="dark"?"روښانه حالت":"تیاره حالت";try{localStorage.setItem(key,mode)}catch(e){}};
+let saved="light";try{saved=localStorage.getItem(key)||"light"}catch(e){}setTheme(saved);
+btn.addEventListener("click",()=>setTheme(document.body.classList.contains("dark-mode")?"light":"dark"));
+})();
+</script>
+
 </body></html>
