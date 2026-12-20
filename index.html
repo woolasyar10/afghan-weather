@@ -500,6 +500,24 @@ body.dark-mode #weatherAssistant.open textarea{background:#0d2033;color:#fff;bor
 body.dark-mode #weatherAssistant.open .muted{color:#b0c4de}
 @media(max-width:520px){#weatherAssistant.open{left:8px;right:8px;max-height:76dvh;padding:13px!important}}
 
+
+/* Fix assistant contrast in both themes; override inherited community-card colors */
+#weatherAssistant.open{background:#f7fbff!important;color:#17324a!important}
+#weatherAssistant.open h2,#weatherAssistant.open p,#weatherAssistant.open label,#weatherAssistant.open span,#weatherAssistant.open .status-note{color:#17324a!important}
+#weatherAssistant.open #weatherAssistantLog p{background:#e8eef4!important;color:#17324a!important;border:1px solid #d2dee8!important}
+#weatherAssistant.open #weatherAssistantHint{color:#526b80!important}
+#weatherAssistant.open textarea{background:#fff!important;color:#17324a!important;border:1px solid #a9bdcc!important}
+#weatherAssistant.open textarea::placeholder{color:#657d90!important;opacity:1}
+#weatherAssistant.open #assistantClose{background:#fff!important;color:#17324a!important}
+body.dark-mode #weatherAssistant.open{background:#142a40!important;color:#f2f7fc!important}
+body.dark-mode #weatherAssistant.open h2,body.dark-mode #weatherAssistant.open p,body.dark-mode #weatherAssistant.open label,body.dark-mode #weatherAssistant.open span,body.dark-mode #weatherAssistant.open .status-note{color:#f2f7fc!important}
+body.dark-mode #weatherAssistant.open #weatherAssistantLog p{background:#233b52!important;color:#f2f7fc!important;border:1px solid #3d5871!important}
+body.dark-mode #weatherAssistant.open #weatherAssistantHint{color:#b8cadd!important}
+body.dark-mode #weatherAssistant.open textarea{background:#0d2033!important;color:#fff!important;border:1px solid #45617b!important}
+body.dark-mode #weatherAssistant.open textarea::placeholder{color:#b0c4de!important;opacity:1}
+body.dark-mode #weatherAssistant.open #assistantClose{background:#203b53!important;color:#fff!important}
+#weatherAssistant.open #weatherAssistantSend{background:#079bb8!important;color:#fff!important}
+
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button type="button" class="secondary small-btn" id="assistantToggle" aria-expanded="false" aria-controls="weatherAssistant" title="د هوا مرستیال">🤖</button><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
