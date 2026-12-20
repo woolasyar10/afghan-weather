@@ -487,9 +487,22 @@ body.dark-mode .contact a{color:#67d4ee!important}
 body.dark-mode .actions #theme-toggle{background:#087f9f!important;color:#fff!important;border-color:#32b6d2!important}
 #theme-toggle{min-width:44px}
 
+
+/* Weather assistant: open only from the top-bar toggle */
+#weatherAssistant{display:none}
+#weatherAssistant.open{display:block;position:fixed;z-index:1200;left:12px;right:12px;top:50%;transform:translateY(-50%);width:auto;max-width:560px;max-height:78dvh;overflow:auto;margin:0!important;padding:16px!important;border:1px solid #35b5cf;border-radius:18px;background:#f7fbff;color:#153047;box-shadow:0 18px 60px rgba(0,0,0,.32)}
+.assistant-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.assistant-heading h2{margin:0;font-size:1.08rem}
+#assistantToggle{background:#087f9f;color:#fff;border-color:#32b6d2;font-size:18px}
+body.dark-mode #weatherAssistant.open{background:#142a40;color:#f0f7ff;border-color:#35b5cf}
+body.dark-mode #weatherAssistant.open h2,body.dark-mode #weatherAssistant.open label{color:#f0f7ff}
+body.dark-mode #weatherAssistant.open textarea{background:#0d2033;color:#fff;border-color:#45617b}
+body.dark-mode #weatherAssistant.open .muted{color:#b0c4de}
+@media(max-width:520px){#weatherAssistant.open{left:8px;right:8px;max-height:76dvh;padding:13px!important}}
+
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
-<header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
+<header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button type="button" class="secondary small-btn" id="assistantToggle" aria-expanded="false" aria-controls="weatherAssistant" title="د هوا مرستیال">🤖</button><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
 <section class="guide-overlay" id="weatherGuide" aria-hidden="true">
  <div class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
   <div class="guide-heading"><h2 id="guideTitle">د هوا د معلوماتو لارښود</h2><button type="button" class="guide-close" id="guideClose" aria-label="بندول">×</button></div>
@@ -665,8 +678,8 @@ body.dark-mode .actions #theme-toggle{background:#087f9f!important;color:#fff!im
     </div>
   </div>
 </section>
-<section id="weatherAssistant" class="community-card" style="margin:18px 0;padding:16px;border-radius:16px">
-<h2>🌤️ د افغان موسم د هوا مرستیال</h2><p id="weatherAssistantHint" class="muted">د ټاکل شوي ښار د اوسني موسم په اړه پوښتنه وکړئ.</p>
+<section id="weatherAssistant" class="community-card" aria-hidden="true" style="margin:18px 0;padding:16px;border-radius:16px">
+<div class="assistant-heading"><h2>🌤️ د افغان موسم د هوا مرستیال</h2><button type="button" class="secondary small-btn" id="assistantClose" aria-label="مرستیال بندول">×</button></div><p id="weatherAssistantHint" class="muted">د ټاکل شوي ښار د اوسني موسم په اړه پوښتنه وکړئ.</p>
 <div id="weatherAssistantLog" role="log" aria-live="polite" style="display:grid;gap:10px;margin:12px 0"></div>
 <form id="weatherAssistantForm"><label id="weatherAssistantLabel" for="weatherAssistantQuestion">ستاسې پوښتنه</label>
 <textarea id="weatherAssistantQuestion" rows="2" maxlength="600" required style="width:100%;margin:6px 0;padding:12px;border-radius:10px" placeholder="ایا نن باران کېږي؟"></textarea>
@@ -1196,6 +1209,16 @@ try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"applica
 const setTheme=mode=>{document.body.classList.toggle("dark-mode",mode==="dark");btn.textContent=mode==="dark"?"☀️":"🌙";btn.setAttribute("aria-label",mode==="dark"?"روښانه حالت فعالول":"تیاره حالت فعالول");btn.title=mode==="dark"?"روښانه حالت":"تیاره حالت";try{localStorage.setItem(key,mode)}catch(e){}};
 let saved="light";try{saved=localStorage.getItem(key)||"light"}catch(e){}setTheme(saved);
 btn.addEventListener("click",()=>setTheme(document.body.classList.contains("dark-mode")?"light":"dark"));
+})();
+</script>
+
+
+<script>
+(()=>{const panel=document.getElementById("weatherAssistant"),toggle=document.getElementById("assistantToggle"),close=document.getElementById("assistantClose");if(!panel||!toggle||!close)return;
+function setOpen(open){panel.classList.toggle("open",open);panel.setAttribute("aria-hidden",String(!open));toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"✕":"🤖";if(open)document.getElementById("weatherAssistantQuestion")?.focus();}
+toggle.addEventListener("click",()=>setOpen(!panel.classList.contains("open")));
+close.addEventListener("click",()=>setOpen(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open"))setOpen(false)});
 })();
 </script>
 
