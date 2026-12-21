@@ -556,6 +556,26 @@ body.dark-mode #weatherAssistant.open *,body.night-theme #weatherAssistant.open 
 body.dark-mode #weatherAssistant.open #weatherAssistantLog p,body.night-theme #weatherAssistant.open #weatherAssistantLog p{color:#f4f8ff!important}
 body.dark-mode #weatherAssistant.open #weatherAssistantHint,body.night-theme #weatherAssistant.open #weatherAssistantHint{color:#c2d1e0!important}
 
+
+/* Admin panel: preserve readable text and controls in both themes */
+#adminPanel{color:#17344d!important}
+#adminPanel :is(h1,h2,h3,h4,h5,h6,p,span,label,strong,b,small,li,dt,dd,summary,legend,output){color:#17344d!important}
+#adminPanel .admin-box{background:linear-gradient(145deg,#ffffff,#edf6fb)!important;color:#17344d!important;border-color:#c9deea!important}
+#adminPanel .admin-box .muted{color:#526b80!important}
+#adminPanel .status-note{color:#80550b!important}
+#adminPanel :is(input,textarea,select){background:#fff!important;color:#17344d!important;border:1px solid #a9bdcc!important}
+#adminPanel :is(input,textarea,select)::placeholder{color:#657d90!important;opacity:1}
+#adminPanel button{color:#fff!important}
+#adminPanel button.secondary{background:#e8f1f7!important;color:#17344d!important;border-color:#c3d5e2!important}
+body.dark-mode #adminPanel,body.night-theme #adminPanel{color:#f3f7fc!important}
+body.dark-mode #adminPanel :is(h1,h2,h3,h4,h5,h6,p,span,label,strong,b,small,li,dt,dd,summary,legend,output),body.night-theme #adminPanel :is(h1,h2,h3,h4,h5,h6,p,span,label,strong,b,small,li,dt,dd,summary,legend,output){color:#f3f7fc!important}
+body.dark-mode #adminPanel .admin-box,body.night-theme #adminPanel .admin-box{background:linear-gradient(145deg,#1b3048,#14263b)!important;color:#f3f7fc!important;border-color:#3b5570!important}
+body.dark-mode #adminPanel .admin-box .muted,body.night-theme #adminPanel .admin-box .muted{color:#bdcddd!important}
+body.dark-mode #adminPanel .status-note,body.night-theme #adminPanel .status-note{color:#ffd68a!important}
+body.dark-mode #adminPanel :is(input,textarea,select),body.night-theme #adminPanel :is(input,textarea,select){background:#0e2034!important;color:#f5f9ff!important;border-color:#49637e!important}
+body.dark-mode #adminPanel :is(input,textarea,select)::placeholder,body.night-theme #adminPanel :is(input,textarea,select)::placeholder{color:#b8c9da!important;opacity:1}
+body.dark-mode #adminPanel button.secondary,body.night-theme #adminPanel button.secondary{background:#29445e!important;color:#f5f9ff!important;border-color:#506b86!important}
+
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button type="button" class="secondary small-btn" id="assistantToggle" aria-expanded="false" aria-controls="weatherAssistant" title="د هوا مرستیال">د هوا مرستیال</button><button class="secondary" id="locate">زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
