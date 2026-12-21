@@ -586,6 +586,19 @@ body.night-theme #adminPanel h1,body.night-theme #adminPanel h2,body.night-theme
 body.dark-mode #adminPanel .admin-head p,body.dark-mode #adminPanel .admin-box>p,
 body.night-theme #adminPanel .admin-head p,body.night-theme #adminPanel .admin-box>p{color:#c5d6e6!important}
 
+
+/* Admin dashboard statistics: clearer colorful cards in both themes */
+#adminPanel .admin-stat-grid .admin-stat:nth-child(1){background:linear-gradient(135deg,#e0f2fe,#bae6fd);border-color:#7dd3fc}
+#adminPanel .admin-stat-grid .admin-stat:nth-child(1) strong{color:#075985}
+#adminPanel .admin-stat-grid .admin-stat:nth-child(2){background:linear-gradient(135deg,#dcfce7,#bbf7d0);border-color:#86efac}
+#adminPanel .admin-stat-grid .admin-stat:nth-child(2) strong{color:#166534}
+#adminPanel .admin-stat-grid .admin-stat:nth-child(3){background:linear-gradient(135deg,#fef3c7,#fde68a);border-color:#fcd34d}
+#adminPanel .admin-stat-grid .admin-stat:nth-child(3) strong{color:#92400e}
+#adminPanel .admin-stat-grid .admin-stat:nth-child(4){background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-color:#c4b5fd}
+#adminPanel .admin-stat-grid .admin-stat:nth-child(4) strong{color:#5b21b6}
+#adminPanel .admin-stat-grid .admin-stat span{color:#263b50}
+body.dark-mode #adminPanel .admin-stat-grid .admin-stat{filter:brightness(.82);border-color:#526b82}
+body.dark-mode #adminPanel .admin-stat-grid .admin-stat span{color:#102b3f}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button type="button" class="secondary small-btn" id="assistantToggle" aria-expanded="false" aria-controls="weatherAssistant" title="د هوا مرستیال">د هوا مرستیال</button><button class="secondary" id="locate">زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
