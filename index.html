@@ -646,6 +646,22 @@ body.dark-mode #topAlerts .alert-item.warning,body.night-theme #topAlerts .alert
 body.dark-mode .top-alerts .alert-item.warning,body.night-theme .top-alerts .alert-item.warning{background:#493718!important;border-color:#a47a2b!important}
 body.dark-mode #topAlerts .alert-item.danger,body.night-theme #topAlerts .alert-item.danger,
 body.dark-mode .top-alerts .alert-item.danger,body.night-theme .top-alerts .alert-item.danger{background:#4a252d!important;border-color:#a94b5b!important}
+
+/* Alert severity labels: visible pill badges in dark mode */
+body.dark-mode #topAlerts .alert-level,body.night-theme #topAlerts .alert-level,
+body.dark-mode .top-alerts .alert-level,body.night-theme .top-alerts .alert-level{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ padding:4px 11px!important;border-radius:999px!important;
+ background:#31516b!important;color:#ffffff!important;
+ border:1px solid #7192ad!important;font-weight:850!important;
+ opacity:1!important;visibility:visible!important
+}
+body.dark-mode #topAlerts .alert-item.info .alert-level,
+body.night-theme #topAlerts .alert-item.info .alert-level{background:#075985!important;border-color:#38bdf8!important;color:#fff!important}
+body.dark-mode #topAlerts .alert-item.warning .alert-level,
+body.night-theme #topAlerts .alert-item.warning .alert-level{background:#854d0e!important;border-color:#facc15!important;color:#fff!important}
+body.dark-mode #topAlerts .alert-item.danger .alert-level,
+body.night-theme #topAlerts .alert-item.danger .alert-level{background:#991b1b!important;border-color:#fb7185!important;color:#fff!important}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button type="button" class="secondary small-btn" id="assistantToggle" aria-expanded="false" aria-controls="weatherAssistant" title="د هوا مرستیال">د هوا مرستیال</button><button class="secondary" id="locate">زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
