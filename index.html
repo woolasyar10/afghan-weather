@@ -518,9 +518,34 @@ body.dark-mode #weatherAssistant.open textarea::placeholder{color:#b0c4de!import
 body.dark-mode #weatherAssistant.open #assistantClose{background:#203b53!important;color:#fff!important}
 #weatherAssistant.open #weatherAssistantSend{background:#079bb8!important;color:#fff!important}
 
+
+/* Refined, consistent day and night themes */
+body{transition:background .25s ease,color .25s ease}
+body:not(.night-theme){background:linear-gradient(145deg,#eaf6fc 0%,#d9edf7 52%,#f4f9fc 100%)!important;color:#142f45!important}
+body:not(.night-theme) .panel,body:not(.night-theme) .community-card,body:not(.night-theme) .contact{background:linear-gradient(145deg,#ffffff,#f4faff)!important;color:#17344d!important;border-color:#d5e5ef!important}
+body:not(.night-theme) .section-head h2,body:not(.night-theme) .panel h3,body:not(.night-theme) .community-card h2,body:not(.night-theme) .contact h3{color:#123a55!important}
+body:not(.night-theme) .section-head p,body:not(.night-theme) .muted,body:not(.night-theme) .panel-sub,body:not(.night-theme) .contact p{color:#587187!important}
+body:not(.night-theme) .actions button,body:not(.night-theme) .search button{font-weight:750}
+body.night-theme,body.dark-mode{background:radial-gradient(ellipse at top,#1b3550 0%,#0b1728 55%,#081321 100%)!important;color:#f3f7fc!important;color-scheme:dark}
+body.night-theme :is(h1,h2,h3,h4,h5,h6,p,span,label,strong,b,small,li,dt,dd,summary,figcaption),body.dark-mode :is(h1,h2,h3,h4,h5,h6,p,span,label,strong,b,small,li,dt,dd,summary,figcaption){color:inherit}
+body.night-theme .wrap,body.dark-mode .wrap{color:#f3f7fc!important}
+body.night-theme .top,body.dark-mode .top{border-color:#30465e!important}
+body.night-theme .brand,body.night-theme .section-head h2,body.night-theme .panel h3,body.night-theme .community-card h2,body.night-theme .contact h3,body.dark-mode .brand,body.dark-mode .section-head h2,body.dark-mode .panel h3,body.dark-mode .community-card h2,body.dark-mode .contact h3{color:#f5f9ff!important}
+body.night-theme .brand small,body.night-theme .section-head p,body.night-theme .quick-title,body.night-theme .muted,body.night-theme .panel-sub,body.night-theme .contact p,body.dark-mode .brand small,body.dark-mode .section-head p,body.dark-mode .quick-title,body.dark-mode .muted,body.dark-mode .panel-sub,body.dark-mode .contact p{color:#b9cadd!important}
+body.night-theme .panel,body.night-theme .contact,body.night-theme .community-card,body.night-theme .overview-card,body.night-theme .daycard,body.night-theme .hour,body.night-theme .comment-item,body.night-theme #commentForm,body.dark-mode .panel,body.dark-mode .contact,body.dark-mode .community-card,body.dark-mode .overview-card,body.dark-mode .daycard,body.dark-mode .hour,body.dark-mode .comment-item,body.dark-mode #commentForm{background:linear-gradient(145deg,#1a2e45,#12243a)!important;border-color:#344d67!important;color:#f3f7fc!important}
+body.night-theme button.secondary,body.dark-mode button.secondary{background:#203a54!important;color:#f5f9ff!important;border-color:#48627d!important}
+body.night-theme input,body.night-theme textarea,body.night-theme select,body.dark-mode input,body.dark-mode textarea,body.dark-mode select{background:#102238!important;color:#f5f9ff!important;border-color:#49637e!important}
+body.night-theme input::placeholder,body.night-theme textarea::placeholder,body.dark-mode input::placeholder,body.dark-mode textarea::placeholder{color:#aebfd1!important;opacity:1}
+body.night-theme a,body.dark-mode a{color:#70d8f0}
+body.night-theme .detail,body.dark-mode .detail{background:#203850!important;border-color:#3b5873!important}
+body.night-theme .detail strong,body.night-theme .detail span,body.dark-mode .detail strong,body.dark-mode .detail span{color:#f3f7fc!important}
+body.night-theme .favorites-empty,body.dark-mode .favorites-empty{background:#172b42!important;color:#dce8f4!important;border-color:#49627a!important}
+#assistantToggle{min-width:112px!important;padding:10px 13px!important;font-size:14px!important;white-space:nowrap}
+#locate{white-space:nowrap}
+
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
-<header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button type="button" class="secondary small-btn" id="assistantToggle" aria-expanded="false" aria-controls="weatherAssistant" title="د هوا مرستیال">🤖</button><button class="secondary" id="locate">📍 زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
+<header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button type="button" class="secondary small-btn" id="assistantToggle" aria-expanded="false" aria-controls="weatherAssistant" title="د هوا مرستیال">د هوا مرستیال</button><button class="secondary" id="locate">زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
 <section class="guide-overlay" id="weatherGuide" aria-hidden="true">
  <div class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
   <div class="guide-heading"><h2 id="guideTitle">د هوا د معلوماتو لارښود</h2><button type="button" class="guide-close" id="guideClose" aria-label="بندول">×</button></div>
@@ -1224,7 +1249,7 @@ try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"applica
 
 <script>
 (()=>{const key="afghanWeatherTheme";const btn=document.getElementById("theme-toggle");if(!btn)return;
-const setTheme=mode=>{document.body.classList.toggle("dark-mode",mode==="dark");btn.textContent=mode==="dark"?"☀️":"🌙";btn.setAttribute("aria-label",mode==="dark"?"روښانه حالت فعالول":"تیاره حالت فعالول");btn.title=mode==="dark"?"روښانه حالت":"تیاره حالت";try{localStorage.setItem(key,mode)}catch(e){}};
+const setTheme=mode=>{document.body.classList.toggle("dark-mode",mode==="dark");document.body.classList.toggle("night-theme",mode==="dark");btn.textContent=mode==="dark"?"☀️":"🌙";btn.setAttribute("aria-label",mode==="dark"?"روښانه حالت فعالول":"تیاره حالت فعالول");btn.title=mode==="dark"?"روښانه حالت":"تیاره حالت";try{localStorage.setItem(key,mode)}catch(e){}};
 let saved="light";try{saved=localStorage.getItem(key)||"light"}catch(e){}setTheme(saved);
 btn.addEventListener("click",()=>setTheme(document.body.classList.contains("dark-mode")?"light":"dark"));
 })();
