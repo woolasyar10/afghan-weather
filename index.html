@@ -599,6 +599,34 @@ body.night-theme #adminPanel .admin-head p,body.night-theme #adminPanel .admin-b
 #adminPanel .admin-stat-grid .admin-stat span{color:#263b50}
 body.dark-mode #adminPanel .admin-stat-grid .admin-stat{filter:brightness(.82);border-color:#526b82}
 body.dark-mode #adminPanel .admin-stat-grid .admin-stat span{color:#102b3f}
+
+/* Night theme: keep published public content readable */
+body.dark-mode #publicAlerts,body.night-theme #publicAlerts,
+body.dark-mode #publicMedia,body.night-theme #publicMedia,
+body.dark-mode #publicRoads,body.night-theme #publicRoads,
+body.dark-mode #publicAlerts .alert-item,body.night-theme #publicAlerts .alert-item,
+body.dark-mode #publicMedia .media-item,body.night-theme #publicMedia .media-item,
+body.dark-mode #publicRoads .road-item,body.night-theme #publicRoads .road-item{
+ background:#1b3048!important;color:#f4f8ff!important;border-color:#45617b!important
+}
+body.dark-mode #publicAlerts :is(h1,h2,h3,h4,p,span,strong,b,small,li),
+body.night-theme #publicAlerts :is(h1,h2,h3,h4,p,span,strong,b,small,li),
+body.dark-mode #publicMedia :is(h1,h2,h3,h4,p,span,strong,b,small,li),
+body.night-theme #publicMedia :is(h1,h2,h3,h4,p,span,strong,b,small,li),
+body.dark-mode #publicRoads :is(h1,h2,h3,h4,p,span,strong,b,small,li),
+body.night-theme #publicRoads :is(h1,h2,h3,h4,p,span,strong,b,small,li){color:#f4f8ff!important}
+body.dark-mode #adminPanel .admin-stat-grid .admin-stat,
+body.night-theme #adminPanel .admin-stat-grid .admin-stat{filter:none!important}
+body.dark-mode #adminPanel .admin-stat-grid .admin-stat:nth-child(1),
+body.night-theme #adminPanel .admin-stat-grid .admin-stat:nth-child(1){background:linear-gradient(135deg,#164567,#12344f)!important;border-color:#3278a5!important}
+body.dark-mode #adminPanel .admin-stat-grid .admin-stat:nth-child(2),
+body.night-theme #adminPanel .admin-stat-grid .admin-stat:nth-child(2){background:linear-gradient(135deg,#15513d,#103c2e)!important;border-color:#318b65!important}
+body.dark-mode #adminPanel .admin-stat-grid .admin-stat:nth-child(3),
+body.night-theme #adminPanel .admin-stat-grid .admin-stat:nth-child(3){background:linear-gradient(135deg,#634719,#493512)!important;border-color:#a77a2b!important}
+body.dark-mode #adminPanel .admin-stat-grid .admin-stat:nth-child(4),
+body.night-theme #adminPanel .admin-stat-grid .admin-stat:nth-child(4){background:linear-gradient(135deg,#49366f,#35264f)!important;border-color:#8061b2!important}
+body.dark-mode #adminPanel .admin-stat-grid .admin-stat :is(strong,span),
+body.night-theme #adminPanel .admin-stat-grid .admin-stat :is(strong,span){color:#f7fbff!important}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button type="button" class="secondary small-btn" id="assistantToggle" aria-expanded="false" aria-controls="weatherAssistant" title="د هوا مرستیال">د هوا مرستیال</button><button class="secondary" id="locate">زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
