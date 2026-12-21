@@ -576,6 +576,16 @@ body.dark-mode #adminPanel :is(input,textarea,select),body.night-theme #adminPan
 body.dark-mode #adminPanel :is(input,textarea,select)::placeholder,body.night-theme #adminPanel :is(input,textarea,select)::placeholder{color:#b8c9da!important;opacity:1}
 body.dark-mode #adminPanel button.secondary,body.night-theme #adminPanel button.secondary{background:#29445e!important;color:#f5f9ff!important;border-color:#506b86!important}
 
+
+/* Admin headings: force high-contrast color, including nested headings */
+#adminPanel h1,#adminPanel h2,#adminPanel h3,#adminPanel h4,#adminPanel h5,#adminPanel h6,
+#adminPanel .admin-head h2,#adminPanel .admin-box h3{color:#123a55!important;opacity:1!important;text-shadow:none!important}
+#adminPanel .admin-head p,#adminPanel .admin-box>p{color:#526b80!important}
+body.dark-mode #adminPanel h1,body.dark-mode #adminPanel h2,body.dark-mode #adminPanel h3,body.dark-mode #adminPanel h4,body.dark-mode #adminPanel h5,body.dark-mode #adminPanel h6,
+body.night-theme #adminPanel h1,body.night-theme #adminPanel h2,body.night-theme #adminPanel h3,body.night-theme #adminPanel h4,body.night-theme #adminPanel h5,body.night-theme #adminPanel h6{color:#ffffff!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
+body.dark-mode #adminPanel .admin-head p,body.dark-mode #adminPanel .admin-box>p,
+body.night-theme #adminPanel .admin-head p,body.night-theme #adminPanel .admin-box>p{color:#c5d6e6!important}
+
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button type="button" class="secondary small-btn" id="assistantToggle" aria-expanded="false" aria-controls="weatherAssistant" title="د هوا مرستیال">د هوا مرستیال</button><button class="secondary" id="locate">زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
