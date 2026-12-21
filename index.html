@@ -740,6 +740,7 @@ body.night-theme #adminPanel .admin-head p,body.night-theme #adminPanel .admin-b
         <div class="inline-fields"><div class="field"><label>له نېټې</label><input id="mediaFrom" type="datetime-local"></div><div class="field"><label>تر نېټې</label><input id="mediaUntil" type="datetime-local"></div></div>
         <button type="submit">انځور خپور کړه</button><div id="mediaStatus" class="status-note"></div>
       </form>
+      <h3 style="margin-top:18px">ثبت شوي انځورونه</h3><p class="muted">انځورونه پټ، بېرته ښکاره یا د تل لپاره حذف کړئ.</p><div id="adminMediaList" class="comment-list"><p class="muted">انځورونه بارېږي...</p></div>
     </div>
     <div class="admin-box admin-secure">
        <h3>د هوا خبرتیا خپرول</h3>
@@ -1044,14 +1045,22 @@ async function refreshAdmin(){
  if(userError||!user){panel.classList.remove("authenticated");document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");return}
  const {data:role,error}=await sb.from("site_admins").select("role").eq("user_id",user.id).maybeSingle();
  if(error||!role){panel.classList.remove("authenticated");document.querySelectorAll(".admin-only").forEach(x=>x.classList.add("hidden"));$("adminLogin").classList.remove("hidden");setNote("loginStatus",error?"د مدیر د اجازې لوستل ناکام شول: "+error.message:"دا ایمیل د مدیرانو په لېست کې نشته.");return}
- panel.classList.add("authenticated");window.currentAdminRole=role.role;document.querySelectorAll(".admin-only").forEach(x=>x.classList.remove("hidden"));$("adminLogin").classList.add("hidden");await loadPending();await loadAdminFeedbackReports();await loadAdminTools();await loadAdminAlerts();await loadSiteSettingsAdmin();await loadDesignSettingsAdmin();await loadAdminCities();await loadAdminRoads();
+ panel.classList.add("authenticated");window.currentAdminRole=role.role;document.querySelectorAll(".admin-only").forEach(x=>x.classList.remove("hidden"));$("adminLogin").classList.add("hidden");await loadPending();await loadAdminFeedbackReports();await loadAdminTools();await loadAdminAlerts();await loadSiteSettingsAdmin();await loadDesignSettingsAdmin();await loadAdminCities();await loadAdminRoads();await loadAdminMedia();
+}
+async function loadAdminMedia(){
+ const box=$("adminMediaList");if(!box)return;
+ const {data,error}=await sb.from("weather_media").select("id,title,description,image_path,is_published,created_at").order("created_at",{ascending:false}).limit(100);
+ if(error){box.innerHTML='<p class="muted">د انځورونو لېست ونه لوستل شو: '+safe(error.message)+'</p>';return}
+ box.innerHTML=data.length?data.map(m=>'<article class="comment-item"><strong>'+safe(m.title)+'</strong><p class="muted">'+(m.is_published?"خپور شوی":"پټ شوی")+' · '+kabulDateTime(m.created_at)+'</p><div class="admin-actions"><button type="button" class="small-btn" data-media-toggle="'+m.id+'" data-published="'+(!m.is_published)+'">'+(m.is_published?"پټ یې کړه":"بېرته ښکاره کړه")+'</button><button type="button" class="secondary small-btn" data-media-delete="'+m.id+'" data-path="'+safe(m.image_path)+'">تل لپاره حذف</button></div></article>').join(""):'<p class="muted">تر اوسه انځور نه دی ثبت شوی.</p>';
+ box.querySelectorAll("[data-media-toggle]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await sb.from("weather_media").update({is_published:b.dataset.published==="true"}).eq("id",b.dataset.mediaToggle);if(error){setNote("mediaStatus","د انځور حالت بدل نه شو: "+error.message);return}await loadAdminMedia();await loadPublicContent()}));
+ box.querySelectorAll("[data-media-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("دا انځور او د هغه فایل د تل لپاره حذف شي؟"))return;const id=b.dataset.mediaDelete,path=b.dataset.path;const {error}=await sb.from("weather_media").delete().eq("id",id);if(error){setNote("mediaStatus","انځور حذف نه شو: "+error.message);return}const removed=await sb.storage.from("weather-media").remove([path]);if(removed.error)console.warn("Image row deleted; storage cleanup failed",removed.error.message);await loadAdminMedia();await loadPublicContent()}));
 }
 async function loadAdminAlerts(){
  const {data,error}=await sb.from("weather_alerts").select("id,title,severity,is_published,created_at").order("created_at",{ascending:false}).limit(50);
  const box=$("adminAlertList");if(!box)return;
  if(error){box.innerHTML='<p class="muted">د خبرتیاوو لېست نه لوستل کېږي: '+safe(error.message)+'</p>';return}
- box.innerHTML=data.length?data.map(a=>'<article class="comment-item"><strong>'+safe(a.title)+'</strong><p class="muted">'+(a.is_published?"خپر شوې":"ناخپر شوې")+' · '+safe(a.severity||"info")+'</p><div class="alert-admin-actions"><button class="secondary small-btn" data-alert-hide="'+a.id+'">له خپرېدو بندول</button><button class="small-btn" style="background:#b83232" data-alert-delete="'+a.id+'">حذفول</button></div></article>').join(""):'<p class="muted">ثبت شوې خبرتیا نشته.</p>';
- box.querySelectorAll("[data-alert-hide]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("دا خبرتیا له عامه پاڼې پټه شي؟"))return;const {error}=await sb.from("weather_alerts").update({is_published:false}).eq("id",b.dataset.alertHide);if(error){alert("بدلون ونه شو: "+error.message);return}await loadAdminAlerts();await loadPublicContent()}));
+ box.innerHTML=data.length?data.map(a=>'<article class="comment-item"><strong>'+safe(a.title)+'</strong><p class="muted">'+(a.is_published?"خپر شوې":"پټه شوې")+' · '+safe(a.severity||"info")+'</p><div class="alert-admin-actions"><button class="secondary small-btn" data-alert-toggle="'+a.id+'" data-published="'+(!a.is_published)+'">'+(a.is_published?"پټه یې کړه":"بېرته خپره کړه")+'</button><button class="small-btn" style="background:#b83232" data-alert-delete="'+a.id+'">تل لپاره حذف</button></div></article>').join(""):'<p class="muted">ثبت شوې خبرتیا نشته.</p>';
+ box.querySelectorAll("[data-alert-toggle]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await sb.from("weather_alerts").update({is_published:b.dataset.published==="true"}).eq("id",b.dataset.alertToggle);if(error){alert("بدلون ونه شو: "+error.message);return}await loadAdminAlerts();await loadPublicContent()}));
  box.querySelectorAll("[data-alert-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("دا خبرتیا د تل لپاره حذف شي؟ دا کار بېرته نه راګرځي."))return;const {error}=await sb.from("weather_alerts").delete().eq("id",b.dataset.alertDelete);if(error){alert("حذف ونه شو. د ډیټابېس DELETE اجازه وګورئ: "+error.message);return}await loadAdminAlerts();await loadPublicContent()}));
 }
 async function loadAdminTools(){
@@ -1088,7 +1097,7 @@ async function loadPending(){
   if(error){alert("د تبصرې حالت بدل نه شو: "+error.message);return}
   await loadPending();await loadPublicContent();
  }));
- document.querySelectorAll("#approvedComments [data-comment-delete],#hiddenComments [data-comment-delete]").forEach(b=>b.addEventListener("click",async()=>{
+ document.querySelectorAll("#pendingComments [data-comment-delete],#approvedComments [data-comment-delete],#hiddenComments [data-comment-delete]").forEach(b=>b.addEventListener("click",async()=>{
   if(!confirm("دا تبصره د تل لپاره حذف شي؟ دا کار بېرته نه راګرځي."))return;
   const {error}=await sb.from("site_comments").delete().eq("id",b.dataset.commentDelete);
   if(error){alert("تبصره حذف نه شوه: "+error.message);return}
