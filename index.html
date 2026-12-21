@@ -627,6 +627,25 @@ body.dark-mode #adminPanel .admin-stat-grid .admin-stat:nth-child(4),
 body.night-theme #adminPanel .admin-stat-grid .admin-stat:nth-child(4){background:linear-gradient(135deg,#49366f,#35264f)!important;border-color:#8061b2!important}
 body.dark-mode #adminPanel .admin-stat-grid .admin-stat :is(strong,span),
 body.night-theme #adminPanel .admin-stat-grid .admin-stat :is(strong,span){color:#f7fbff!important}
+
+/* Published weather alerts: readable in dark mode */
+body.dark-mode #topAlerts .alert-item,body.night-theme #topAlerts .alert-item,
+body.dark-mode .top-alerts .alert-item,body.night-theme .top-alerts .alert-item{
+ background:#20364d!important;border:1px solid #52718c!important;color:#f7fbff!important;
+ box-shadow:0 3px 12px rgba(0,0,0,.18)!important
+}
+body.dark-mode #topAlerts .alert-item :is(.alert-top,.alert-top strong,p,.alert-meta,.alert-meta span,.alert-level),
+body.night-theme #topAlerts .alert-item :is(.alert-top,.alert-top strong,p,.alert-meta,.alert-meta span,.alert-level),
+body.dark-mode .top-alerts .alert-item :is(.alert-top,.alert-top strong,p,.alert-meta,.alert-meta span,.alert-level),
+body.night-theme .top-alerts .alert-item :is(.alert-top,.alert-top strong,p,.alert-meta,.alert-meta span,.alert-level){
+ color:#f7fbff!important;opacity:1!important
+}
+body.dark-mode #topAlerts .alert-item.info,body.night-theme #topAlerts .alert-item.info,
+body.dark-mode .top-alerts .alert-item.info,body.night-theme .top-alerts .alert-item.info{background:#173b52!important;border-color:#3985a4!important}
+body.dark-mode #topAlerts .alert-item.warning,body.night-theme #topAlerts .alert-item.warning,
+body.dark-mode .top-alerts .alert-item.warning,body.night-theme .top-alerts .alert-item.warning{background:#493718!important;border-color:#a47a2b!important}
+body.dark-mode #topAlerts .alert-item.danger,body.night-theme #topAlerts .alert-item.danger,
+body.dark-mode .top-alerts .alert-item.danger,body.night-theme .top-alerts .alert-item.danger{background:#4a252d!important;border-color:#a94b5b!important}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button type="button" class="secondary small-btn" id="assistantToggle" aria-expanded="false" aria-controls="weatherAssistant" title="د هوا مرستیال">د هوا مرستیال</button><button class="secondary" id="locate">زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
