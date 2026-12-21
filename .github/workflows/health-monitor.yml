@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   health:
-    name: Check both GitHub repos and Supabase
+    name: Check canonical GitHub repo and Supabase
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -60,7 +60,7 @@ jobs:
           print("Website files and required UI/database hooks are present.")
           PY
 
-      - name: Check both GitHub repositories
+      - name: Check canonical GitHub repository
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
