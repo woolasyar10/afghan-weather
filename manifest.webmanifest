@@ -1,16 +1,19 @@
 {
-  "name": "Afghan Weather",
-  "short_name": "Afghan Weather",
+  "name": "افغان موسم",
+  "short_name": "افغان موسم",
+  "id": "./",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#07182d",
   "theme_color": "#102b4e",
+  "description": "د افغانستان او نړۍ د هوا تازه معلومات او وړاندوینه",
   "icons": [
     {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
