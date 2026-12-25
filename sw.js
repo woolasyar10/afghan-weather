@@ -1,4 +1,4 @@
-const CACHE='afghan-weather-v24';
+const CACHE='afghan-weather-v25';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 async function cacheSuccessfulResponse(request,response){
@@ -6,9 +6,7 @@ async function cacheSuccessfulResponse(request,response){
  try{
   const cache=await caches.open(CACHE);
   await cache.put(request,response.clone());
- }catch(error){
-  // A cache failure must never turn a successful network response into a failed page load.
- }
+ }catch(error){}
 }
 
 self.addEventListener('install',event=>event.waitUntil(
@@ -24,23 +22,13 @@ self.addEventListener('activate',event=>event.waitUntil(
 self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET'||new URL(request.url).origin!==location.origin)return;
-
  const isPage=request.mode==='navigate'||request.url.endsWith('/index.html')||request.url.endsWith('/');
  if(isPage){
-  event.respondWith(
-   fetch(request)
-    .then(response=>cacheSuccessfulResponse(request,response).then(()=>response))
-    .catch(()=>caches.match(request).then(cached=>cached||caches.match('./index.html')))
-  );
+  event.respondWith(fetch(request).then(response=>cacheSuccessfulResponse(request,response).then(()=>response)).catch(()=>caches.match(request).then(cached=>cached||caches.match('./index.html'))));
   return;
  }
-
- event.respondWith(
-  caches.match(request).then(cached=>{
-   if(cached)return cached;
-   return fetch(request).then(response=>
-    cacheSuccessfulResponse(request,response).then(()=>response)
-   );
-  })
- );
+ event.respondWith(caches.match(request).then(cached=>{
+  if(cached)return cached;
+  return fetch(request).then(response=>cacheSuccessfulResponse(request,response).then(()=>response));
+ }));
 });
