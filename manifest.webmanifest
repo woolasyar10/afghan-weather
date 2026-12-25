@@ -9,6 +9,8 @@
   "background_color": "#07182d",
   "theme_color": "#102b4e",
   "description": "د افغانستان او نړۍ د هوا تازه معلومات او وړاندوینه",
+  "dir": "rtl",
+  "lang": "ps",
   "categories": [
     "weather",
     "utilities"
@@ -25,6 +27,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
