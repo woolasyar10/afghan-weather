@@ -1,4 +1,4 @@
-const CACHE='afghan-weather-v23';
+const CACHE='afghan-weather-v24';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 async function cacheSuccessfulResponse(request,response){
