@@ -662,7 +662,7 @@ body.dark-mode #topAlerts .alert-item.warning .alert-level,
 body.night-theme #topAlerts .alert-item.warning .alert-level{background:#854d0e!important;border-color:#facc15!important;color:#fff!important}
 body.dark-mode #topAlerts .alert-item.danger .alert-level,
 body.night-theme #topAlerts .alert-item.danger .alert-level{background:#991b1b!important;border-color:#fb7185!important;color:#fff!important}
-</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
+\n/* Creator contact details */\n#creatorContact p{margin:9px 0;line-height:1.9}#creatorContact a{display:inline-block;direction:ltr;unicode-bidi:isolate;font-weight:700}#creatorContact strong{color:var(--blue)}\n</style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><span id="adminWeatherTrigger" role="button" tabindex="0" aria-label="د اډمین پټ کنټرول" title="د اډمین لپاره درې ځله کلیک">🌤️</span> <span>افغان</span> موسم<small>د افغانستان هوا او وړاندوینه</small></div><div class="actions"><button type="button" class="secondary small-btn" id="unit-toggle" aria-label="د تودوخې واحد بدلول">°C</button><button type="button" class="secondary small-btn" id="refresh-weather" aria-label="د هوا معلومات تازه کول" title="تازه کول">⟳</button><button type="button" class="secondary small-btn" id="theme-toggle" aria-label="د ورځې او شپې بڼه بدلول" title="د ورځې/شپې بڼه">🌙</button><button type="button" class="secondary small-btn" id="assistantToggle" aria-expanded="false" aria-controls="weatherAssistant" title="د هوا مرستیال">د هوا مرستیال</button><button class="secondary" id="locate">زما موقعیت</button><button id="install">＋ نصب</button><button type="button" class="secondary small-btn guide-btn" id="guideToggle" aria-expanded="false" aria-controls="weatherGuide">ⓘ د هوا لارښود</button></div></header>
 <section class="guide-overlay" id="weatherGuide" aria-hidden="true">
@@ -694,13 +694,11 @@ body.night-theme #topAlerts .alert-item.danger .alert-level{background:#991b1b!i
 <div class="metric"><span id="feelsLabel">🌡️ احساس کېدونکې تودوخه</span><strong id="feels">--°</strong></div>
 <div class="metric"><span id="snowLabel">❄️ واوره</span><strong id="snow">-- cm</strong></div>
 </div><div class="updated" id="updated">د معلوماتو د تازه کېدو وخت: —</div></div><div id="icon" class="hero-art">🌤️</div></section>
-<section class="panel global-map-panel"><h3 id="globalMapTitle">د نړۍ د هوا ژوندۍ نقشه</h3><p class="panel-sub" id="globalMapHint">د افغانستان، ګاونډیو او د نړۍ د لرې هېوادونو د ښارونو تازه هوا وګورئ؛ پر نښه کلیک وکړئ چې بشپړ راپور خلاص شي.</p><div class="global-map-actions"><button type="button" class="secondary" id="globalMapRefresh">↻ تازه کول</button><span class="global-map-status" id="globalMapStatus" role="status" aria-live="polite">د نقشې معلومات ترلاسه کېږي...</span></div><div id="globalWeatherMap" role="application" aria-label="د نړۍ د هوا نقشه"></div></section>
-
 <div class="section-head"><h2 id="dayTitle">د راتلونکو ۱۰ ورځو وړاندوینه</h2><p id="dayHint">د هرې ورځې د جزیاتو لپاره کارت وټاکئ</p></div><section class="days" id="days"></section>
 <section class="panel"><h3 id="detailTitle">د ورځې تفصیلي معلومات</h3><p class="panel-sub" id="detailDesc">د یوې ورځې کارت وټاکئ.</p><div class="detailgrid" id="detailGrid"></div></section>
 <div class="section-head"><h2 id="hourTitle">د ټاکل شوې ورځې د ساعتونو هوا</h2><p id="hourHint">د تودوخې، باد او اورښت چانس</p></div><section class="hours" id="hours"></section>
 <div class="notice" id="disclaimer">یادونه: دا د هوا د ماډلونو پر بنسټ وړاندوینه ده، نه د هوا پېژندنې د محلي سټېشن ژوندۍ اندازه. د غرنیو سیمو او ناڅاپي بدلونونو پر مهال وړاندوینه توپیر لرلای شي. سرچینه: Open‑Meteo.</div>
-<section class="contact"><h3 id="contactTitle">د جوړوونکي معلومات</h3><p>جوړوونکی: <strong id="contactCreator">محمدشاه ولس يار</strong></p></section>
+<section class="contact" id="creatorContact"><h3 id="contactTitle">زما په اړه او د اړیکې معلومات</h3><p>جوړوونکی: <strong id="contactCreator">محمدشاه ولس يار</strong></p><p>د اوسېدو ځای: <strong>د خوست ولایت، د نادرشاه کوټ ولسوالۍ</strong></p><p>برېښنالیک: <a href="mailto:mshahwoolasyar@gmail.com">mshahwoolasyar@gmail.com</a></p><p>د اړیکې شمېرې: <a href="tel:0764848687">0764848687</a> · <a href="tel:0776114626">0776114626</a></p></section>
 
 <section class="community-card hidden" id="publicRoadsPanel" style="margin-top:16px"><h2>د سړکونو او لارو اوسنی حالت</h2><p class="muted">یوازې هغه معلومات ښودل کېږي چې اداره یې خپروي.</p><div id="publicRoadsList" class="comment-list"><p class="muted">د لارو معلومات بارېږي...</p></div></section>
 <section class="community-grid" aria-label="ټولنیز معلومات">
@@ -872,9 +870,23 @@ const cityNamesDari={"خوست":"خوست","کابل":"کابل","کندهار":
 const cityNamesEnglish={"خوست":"Khost","کابل":"Kabul","کندهار":"Kandahar","هرات":"Herat","مزارشریف":"Mazar-i-Sharif","جلال‌آباد":"Jalalabad","غزني":"Ghazni","بامیان":"Bamyan","فیض‌آباد":"Faizabad","لشکرګاه":"Lashkar Gah","بدخشان":"Badakhshan","بادغیس":"Badghis","بغلان":"Baghlan","دایکندي":"Daykundi","فراه":"Farah","فاریاب":"Faryab","غور":"Ghor","جوزجان":"Jowzjan","کاپیسا":"Kapisa","کنړ":"Kunar","کندز":"Kunduz","لغمان":"Laghman","لوګر":"Logar","میدان وردګ":"Maidan Wardak","نیمروز":"Nimroz","نورستان":"Nuristan","پکتیکا":"Paktika","پکتیا":"Paktia","پنجشېر":"Panjshir","پروان":"Parwan","سمنګان":"Samangan","سرپل":"Sar-e Pol","تخار":"Takhar","ارزګان":"Uruzgan","زابل":"Zabul"};
 function localizedPlaceName(name){if(lang==="ps")return Object.entries(cityNamesEnglish).find(([ps,en])=>en.toLowerCase()===String(name).toLowerCase())?.[0]||name;if(lang==="fa")return cityNamesDari[name]||name;return cityNamesEnglish[name]||name}
 async function loadOverview(){
+ overviewStarted=true;
  const box=document.getElementById("overview");
- box.innerHTML="";
+ if(!box)return;
  let entries=Object.entries(cities).map(([name,xy])=>[name,xy,null]);
+ const drawCards=(withData=false,results=[])=>{
+  box.innerHTML="";
+  entries.forEach(([name,coordinates,icon],index)=>{
+   const displayName=localizedPlaceName(name),current=results[index],button=document.createElement("button");
+   button.type="button";button.className="overview-card";button.dataset.city=name;
+   if(!withData){button.innerHTML="<strong>"+safe(displayName)+"</strong><small>د هوا معلومات...</small>";}
+   else if(!current){button.innerHTML="<strong>"+safe(displayName)+"</strong><small>"+tr("nochance")+"</small>";}
+   else{const condition=dayNightWx(current.weather_code,current.is_day);button.innerHTML='<strong>'+safe(displayName)+'</strong><div class="ico">'+(icon?safe(icon):condition[0])+'</div><strong>'+tempText(current.temperature_2m)+'</strong><small>'+tr(condition[1])+'</small>';}
+   button.addEventListener("click",()=>load(coordinates[0],coordinates[1],name.includes(",")?name:name+", افغانستان"));
+   box.appendChild(button);
+  });
+ };
+ drawCards(false);
  if(sb){
   try{
    const {data,error}=await sb.from("weather_cities").select("name,latitude,longitude,icon").eq("is_visible",true).order("sort_order").order("name");
@@ -885,40 +897,21 @@ async function loadOverview(){
    }
   }catch(error){console.warn("Managed city list unavailable; using built-in city list",error)}
  }
- const results=new Array(entries.length).fill(null);
- const makeUrl=group=>{
-  const lat=group.map(x=>x[1][0]).join(",");
-  const lon=group.map(x=>x[1][1]).join(",");
-  return "https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,weather_code,is_day&timezone=auto";
- };
- for(let offset=0;offset<entries.length;offset+=5){
-  const group=entries.slice(offset,offset+5);
+ drawCards(false);
+ const results=new Array(entries.length).fill(null),groups=[];
+ for(let offset=0;offset<entries.length;offset+=10)groups.push({offset,items:entries.slice(offset,offset+10)});
+ await Promise.all(groups.map(async group=>{
   try{
-   const response=await fetch(makeUrl(group));
+   const lat=group.items.map(x=>x[1][0]).join(","),lon=group.items.map(x=>x[1][1]).join(",");
+   const url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,weather_code,is_day&timezone=auto";
+   const response=await fetch(url,{cache:"no-store"});
    if(!response.ok)throw new Error("weather request failed");
-   const payload=await response.json();
-   const rows=Array.isArray(payload)?payload:[payload];
-   if(rows.length!==group.length)throw new Error("unexpected weather response");
-   rows.forEach((row,index)=>{if(row&&row.current)results[offset+index]=row.current});
-  }catch(error){
-   console.warn("City overview batch failed",offset,error);
-  }
- }
- entries.forEach(([name,coordinates],index)=>{
-  const displayName=localizedPlaceName(name);
-  const current=results[index],button=document.createElement("button");
-  button.type="button";
-  button.className="overview-card";
-  if(!current){
-   button.innerHTML="<strong>"+safe(displayName)+"</strong><small>"+tr("nochance")+"</small>";
-  }else{
-   const condition=dayNightWx(current.weather_code,current.is_day);
-   button.innerHTML='<strong>'+safe(displayName)+'</strong><div class="ico">'+(entries[index][2]?safe(entries[index][2]):condition[0])+'</div><strong>'+tempText(current.temperature_2m)+'</strong><small>'+tr(condition[1])+'</small>';
-  }
-  button.addEventListener("click",()=>load(coordinates[0],coordinates[1],name.includes(",")?name:name+", افغانستان"));
-  button.dataset.city=name;
-  if(!box.querySelector('.overview-card[data-city="'+name+'"]'))box.appendChild(button);
- });
+   const payload=await response.json(),rows=Array.isArray(payload)?payload:[payload];
+   if(rows.length!==group.items.length)throw new Error("unexpected weather response");
+   rows.forEach((row,index)=>{if(row&&row.current)results[group.offset+index]=row.current});
+  }catch(error){console.warn("City overview batch failed",group.offset,error)}
+ }));
+ drawCards(true,results);
 }
 function getFavoriteCities(){try{const v=JSON.parse(localStorage.getItem("afghanWeatherFavorites")||"[]");return Array.isArray(v)?v.filter(x=>x&&typeof x.name==="string"&&Number.isFinite(Number(x.lat))&&Number.isFinite(Number(x.lon))):[]}catch{return []}}
 function isFavoriteLocation(location){return getFavoriteCities().some(x=>Math.abs(Number(x.lat)-Number(location.lat))<0.0001&&Math.abs(Number(x.lon)-Number(location.lon))<0.0001)}
@@ -973,7 +966,7 @@ async function load(lat,lon,name){setText("status",tr("loading"));document.getEl
 async function findCity(){const q=document.getElementById("city").value.trim();if(!q)return;const known=Object.entries(cities).find(([n])=>n===q);if(known){load(known[1][0],known[1][1],q+", افغانستان");return}setText("status",tr("loading"));try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=8&language="+(lang==="fa"?"fa":"en")+"&format=json");const data=await r.json(),results=data.results||[];if(!results.length)throw Error("not found");const choices=results.slice(0,6);if(choices.length===1){const x=choices[0];load(x.latitude,x.longitude,[x.name,x.admin1,x.country].filter(Boolean).map(localizedPlaceName).join(", "));return}const old=document.getElementById("cityChoice");if(old)old.remove();const sel=document.createElement("select");sel.id="cityChoice";sel.setAttribute("aria-label",tr("choose"));sel.innerHTML='<option value="">'+tr("choose")+'</option>'+choices.map((x,i)=>'<option value="'+i+'">'+[x.name,x.admin1,x.country].filter(Boolean).map(localizedPlaceName).join(", ")+'</option>').join("");document.querySelector(".search").appendChild(sel);sel.addEventListener("change",()=>{const x=choices[Number(sel.value)];if(x){load(x.latitude,x.longitude,[x.name,x.admin1,x.country].filter(Boolean).map(localizedPlaceName).join(", "));sel.remove()}});setText("status",tr("choose"))}catch(e){setText("status",tr("notfound"))}}
 document.getElementById("find").addEventListener("click",findCity);document.getElementById("city").addEventListener("keydown",e=>{if(e.key==="Enter")findCity()});
 document.getElementById("unit-toggle").addEventListener("click",()=>{tempUnit=tempUnit==="C"?"F":"C";try{localStorage.setItem("afghanWeatherTempUnit",tempUnit)}catch{}updateUnitButton();if(weatherData){renderCurrent();renderDays();selectDay(selectedDay)}loadOverview()});updateUnitButton();
-document.getElementById("refresh-weather").addEventListener("click",()=>{const b=document.getElementById("refresh-weather");b.disabled=true;b.textContent="…";load(activeLocation.lat,activeLocation.lon,activeLocation.name).finally(()=>{b.disabled=false;b.textContent="⟳"})});
+document.getElementById("refresh-weather").addEventListener("click",async()=>{const b=document.getElementById("refresh-weather");if(b.disabled)return;b.disabled=true;b.textContent="…";try{await Promise.allSettled([load(activeLocation.lat,activeLocation.lon,activeLocation.name),loadOverview()]);}finally{b.disabled=false;b.textContent="⟳"}});
 const gpsPlaceTranslations={"Nadir Shah Kot":"نادرشاه کوټ","Khost":"خوست","Afghanistan":"افغانستان","Kabul":"کابل","Kandahar":"کندهار","Herat":"هرات","Mazar-i-Sharif":"مزار شریف","Jalalabad":"جلال‌آباد","Ghazni":"غزني","Gardez":"ګردېز","Lashkar Gah":"لښکرګاه","Fayzabad":"فیض‌آباد","Faizabad":"فیض‌آباد","Kunduz":"کندز","Taloqan":"تالقان","Bamyan":"بامیان","Bamyan":"بامیان","Charikar":"چاریکار","Pul-e-Khumri":"پلخمري","Sheberghan":"شبرغان","Zaranj":"زرنج","Farah":"فراه","Maymana":"میمنه","Asadabad":"اسعدآباد","Mahmud Raqi":"محمودراقي","Parun":"پارون","Nili":"نیلي","Tarin Kowt":"ترینکوټ","Qalat":"قلات","Sharan":"ښرنه","Mehtarlam":"مهترلام","Aybak":"ایبک","Samangan":"سمنګان","Khost Province":"خوست"};const translateGpsPart=value=>gpsPlaceTranslations[String(value||"").trim()]||String(value||"").trim();document.getElementById("locate").addEventListener("click",()=>{if(!navigator.geolocation){setText("status",tr("gpsUnsupported"));return}setText("status",tr("loading"));navigator.geolocation.getCurrentPosition(async pos=>{const {latitude,longitude}=pos.coords;let name="";try{const r=await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+latitude+"&longitude="+longitude+"&localityLanguage=ps",{cache:"no-store"});if(!r.ok)throw Error("reverse geocoding failed");const g=await r.json();name=[g.city,g.locality,g.principalSubdivision,g.countryName].filter((v,i,a)=>v&&a.indexOf(v)===i).slice(0,3).map(translateGpsPart).join("، ")}catch{}if(!name){const nearest=Object.entries(cities).map(([city,xy])=>({city,distance:Math.hypot((xy[0]-latitude)*111,(xy[1]-longitude)*90)})).sort((a,b)=>a.distance-b.distance)[0];name=nearest&&nearest.distance<100?nearest.city+"، افغانستان":(lang==="en"?"Nearby area":lang==="fa"?"منطقه نزدیک":"نږدې سیمه")}load(latitude,longitude,name)},()=>setText("status",tr("locationDenied")),{enableHighAccuracy:true,timeout:15000,maximumAge:300000})});
 let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("install").style.display="inline-block"});document.getElementById("install").addEventListener("click",async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else alert(tr("installHelp"))});
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
@@ -1285,79 +1278,9 @@ async function recordVisit(){
  try{sessionStorage.setItem(key,"1")}catch(e){}
 }
 
-/* Global weather map: live city markers powered by Open-Meteo. */
-const globalWeatherCities=[
-{name:"کابل، افغانستان",lat:34.5553,lon:69.2075},
-{name:"کندهار، افغانستان",lat:31.6289,lon:65.7372},
-{name:"هرات، افغانستان",lat:34.3529,lon:62.2040},
-{name:"مزارشریف، افغانستان",lat:36.7090,lon:67.1109},
-{name:"جلال‌آباد، افغانستان",lat:34.4342,lon:70.4478},
-{name:"تهران، ایران",lat:35.6892,lon:51.3890},
-{name:"مشهد، ایران",lat:36.2972,lon:59.6067},
-{name:"دوشنبه، تاجکستان",lat:38.5598,lon:68.7870},
-{name:"تاشکند، ازبکستان",lat:41.2995,lon:69.2401},
-{name:"عشق‌آباد، ترکمنستان",lat:37.9601,lon:58.3261},
-{name:"الماتي، قزاقستان",lat:43.2383,lon:76.9450},
-{name:"ډوبۍ، متحده عربي امارات",lat:25.2048,lon:55.2708},
-{name:"ابوظبي، متحده عربي امارات",lat:24.4539,lon:54.3773},
-{name:"دوحه، قطر",lat:25.2854,lon:51.5310},
-{name:"ریاض، سعودي عربستان",lat:24.7136,lon:46.6753},
-{name:"مسقط، عمان",lat:23.5880,lon:58.3829},
-{name:"بغداد، عراق",lat:33.3152,lon:44.3661},
-{name:"انقره، ترکیه",lat:39.9334,lon:32.8597},
-{name:"استانبول، ترکیه",lat:41.0082,lon:28.9784},
-{name:"باکو، اذربایجان",lat:40.4093,lon:49.8671},
-{name:"بیجینګ، چین",lat:39.9042,lon:116.4074},
-{name:"ډهلي، هند",lat:28.6139,lon:77.2090},
-{name:"ډاکه، بنګله‌دېش",lat:23.8103,lon:90.4125},
-{name:"کولمبو، سریلانکا",lat:6.9271,lon:79.8612},
-{name:"لندن، بریتانیا",lat:51.5072,lon:-0.1276},
-{name:"پاریس، فرانسه",lat:48.8566,lon:2.3522},
-{name:"برلین، جرمني",lat:52.5200,lon:13.4050},
-{name:"مسکو، روسیه",lat:55.7558,lon:37.6173},
-{name:"قاهره، مصر",lat:30.0444,lon:31.2357},
-{name:"نیویارک، امریکا",lat:40.7128,lon:-74.0060},
-{name:"تورنتو، کاناډا",lat:43.6532,lon:-79.3832},
-{name:"توکیو، جاپان",lat:35.6762,lon:139.6503},
-{name:"سډني، استرالیا",lat:-33.8688,lon:151.2093},
-{name:"ساؤپولو، برازیل",lat:-23.5505,lon:-46.6333},
-{name:"نایروبي، کینیا",lat:-1.2921,lon:36.8219},
-{name:"کیپ‌ټاون، جنوبي افریقا",lat:-33.9249,lon:18.4241}
-];
-let globalWeatherMap=null,globalWeatherMarkers=[];
-function globalMapText(id,key){const el=document.getElementById(id);if(el)el.textContent=tr(key)}
-function initGlobalWeatherMap(){
- const host=document.getElementById("globalWeatherMap");if(!host||typeof L==="undefined")return;
- if(!globalWeatherMap){globalWeatherMap=L.map(host,{worldCopyJump:true,scrollWheelZoom:false}).setView([34.5,67.5],4);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:10,attribution:"© OpenStreetMap"}).addTo(globalWeatherMap);}
- setTimeout(()=>globalWeatherMap.invalidateSize(),150);
- refreshGlobalWeatherMap();
-}
-async function refreshGlobalWeatherMap(){
- const status=document.getElementById("globalMapStatus");if(status)status.textContent=tr("mapLoading");
- if(!globalWeatherMap||typeof L==="undefined")return;
- const results=await Promise.all(globalWeatherCities.map(async city=>{
-  try{const u=new URL("https://api.open-meteo.com/v1/forecast");u.search=new URLSearchParams({latitude:city.lat,longitude:city.lon,current:"temperature_2m,weather_code,wind_speed_10m",timezone:"auto"}).toString();
-   const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw Error("weather");const j=await r.json();return {...city,current:j.current};}catch{return {...city,current:null};}
- }));
- globalWeatherMarkers.forEach(m=>globalWeatherMap.removeLayer(m));globalWeatherMarkers=[];
- results.forEach(city=>{
-  const temp=city.current?.temperature_2m;
-  const label=temp==null?"—":Math.round(temp)+"°";
-  const icon=L.divIcon({className:"global-weather-pin-wrap",html:'<span class="global-weather-pin">'+label+'</span>',iconSize:[52,32],iconAnchor:[26,16]});
-  const marker=L.marker([city.lat,city.lon],{icon}).addTo(globalWeatherMap);
-  const info=city.current?city.name+" · "+label+" · "+Math.round(city.current.wind_speed_10m)+" km/h":city.name+" · "+tr("mapNoData");
-  marker.bindPopup('<strong>'+info.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</strong><br><button type="button" class="map-city-open">'+tr("mapOpenCity")+'</button>');
-  marker.on("popupopen",()=>{const btn=marker.getPopup().getElement()?.querySelector(".map-city-open");if(btn)btn.addEventListener("click",()=>load(city.lat,city.lon,city.name),{once:true})});
-  globalWeatherMarkers.push(marker);
- });
- if(status)status.textContent=tr("mapUpdated")+" · "+new Date().toLocaleTimeString(lang==="en"?"en":"fa-AF",{hour:"2-digit",minute:"2-digit"});
-}
-
-document.getElementById("globalMapRefresh")?.addEventListener("click",refreshGlobalWeatherMap);
 setText("year",new Date().getFullYear());applyLanguage();let savedCity=null;try{savedCity=JSON.parse(localStorage.getItem("afghanWeatherSelectedCity")||"null")}catch{}if(savedCity&&Number.isFinite(savedCity.lat)&&Number.isFinite(savedCity.lon)&&savedCity.name){activeLocation=savedCity;load(savedCity.lat,savedCity.lon,savedCity.name)}else{load(cities["کابل"][0],cities["کابل"][1],"کابل، افغانستان")}
 if(sb){recordVisit();loadDesignSettings();refreshAdmin();subscribeVisitorUpdates();sb.auth.onAuthStateChange(()=>setTimeout(refreshAdmin,0))}
-setTimeout(initGlobalWeatherMap,350);
+loadOverview();
 
 /* Toggle the weather guide with the header button or close controls. */
 (()=>{const toggle=document.getElementById("guideToggle"),overlay=document.getElementById("weatherGuide"),close=document.getElementById("guideClose");if(!toggle||!overlay||!close)return;const setOpen=open=>{overlay.classList.toggle("open",open);overlay.setAttribute("aria-hidden",String(!open));toggle.setAttribute("aria-expanded",String(open));if(open)close.focus();else toggle.focus()};toggle.addEventListener("click",()=>setOpen(!overlay.classList.contains("open")));close.addEventListener("click",()=>setOpen(false));overlay.addEventListener("click",e=>{if(e.target===overlay)setOpen(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("open"))setOpen(false)})})();
