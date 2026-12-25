@@ -1,5 +1,5 @@
-const CACHE='afghan-weather-v26';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='afghan-weather-v27';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 async function cacheSuccessfulResponse(request,response){
  if(!response||!response.ok||response.type==='opaque')return;
  try{const cache=await caches.open(CACHE);await cache.put(request,response.clone());}catch(error){}
